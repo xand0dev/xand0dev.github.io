@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Human–Agent Team — архітектура</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / architecture</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#компоненти" data-astro-cid-iyxugrip>Компоненти</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#контракт-роботи" data-astro-cid-iyxugrip>Контракт роботи</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#планування-виконання-й-відновлення" data-astro-cid-iyxugrip>Планування, виконання й відновлення</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#спільна-память" data-astro-cid-iyxugrip>Спільна пам’ять</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#права-та-бюджет" data-astro-cid-iyxugrip>Права та бюджет</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#приймання" data-astro-cid-iyxugrip>Приймання</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#першоджерела" data-astro-cid-iyxugrip>Першоджерела</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="humanagent-team--архітектура">Human–Agent Team — архітектура</h1>
+<p>Версія 1.0.0 · 2026-11-22 · проєктна рекомендація</p>
+<p>Як я спроєктував би систему, де люди й агенти працюють разом, на прикладі FITGYM CRM. Перший пілот — звіт про готовність релізу: людина ставить мету й приймає рішення, Orchestrator збирає докази й повертає одну чернетку. Без прав на production, без запису в GitHub і без доступу до даних клієнтів.</p>
+<p><strong>Статус:</strong> дизайн написаний повністю, але пілот так і не запустили, і проєкт зупинився. Лишаю документ як дизайн-кейс: рішення в ньому ніхто не перевіряв на практиці.</p>
+<pre class="sketch-src">flow
+Людина: мета
+Orchestrator: план
+Читачі PR і CI
+Verifier перевіряє докази
+!Людина вирішує</pre>
+<h2 id="компоненти">Компоненти</h2>
+<pre class="sketch-src">hub
+!Orchestrator worker
+Django/DRF: API, ролі, approvals
+PostgreSQL: стан і журнал
+Tool gateway: перевірка кожного виклику
+Адаптер моделі
+Сховище артефактів
+React UI</pre>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>За що відповідає</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Django/DRF</td>
+<td>API задач, реєстр ролей, авторизація, approvals, перегляд артефактів</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Task, Step, Attempt, Artifact, Decision, BudgetReservation, Outbox, KnowledgeVersion</td>
+</tr>
+<tr>
+<td>Orchestrator worker</td>
+<td>План, який переживає перезапуск, оренда кроків, залежності, бюджет, синтез</td>
+</tr>
+<tr>
+<td>Tool gateway</td>
+<td>Перевіряє tenant, хто викликає, операцію, ресурс, хеш payload і ліміт для кожного виклику</td>
+</tr>
+<tr>
+<td>Адаптер моделі</td>
+<td>Однаковий формат запиту, відповіді, usage і помилок; профіль моделі фіксується в запуску</td>
+</tr>
+<tr>
+<td>Сховище артефактів</td>
+<td>Незмінні результати з SHA-256, походженням і доступом лише свого tenant</td>
+</tr>
+<tr>
+<td>React UI</td>
+<td>Прогрес, блокери, докази, approve/reject і журнал рішень</td>
+</tr>
+</tbody>
+</table>
+<h2 id="контракт-роботи">Контракт роботи</h2>
+<table>
+<thead>
+<tr>
+<th>Об’єкт</th>
+<th>Мінімальні поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>tenant_id, task_id, owner_id, intent_version, objective, scope, acceptance_criteria, deadline, max_cost</td>
+</tr>
+<tr>
+<td>Step</td>
+<td>step_id, deps, role, input_refs, expected_output_schema, risk, budget_limit, retry_policy</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>objective, scope, input_refs і digests, criteria, allowed_tools, budget, output_schema, stop_conditions</td>
+</tr>
+<tr>
+<td>Step result</td>
+<td>status, artifact_refs, evidence_refs, assumptions, blockers, usage</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>tenant, actor, approver, exact_operation, normalized_payload_digest, policy_version, expires_at, consumed_at</td>
+</tr>
+</tbody>
+</table>
+<p>Джерело істини — транзакційна БД. Стани задачі:</p>
+<pre class="sketch-src">flow
+queued
+planning
+running
+validating
+!succeeded
+# окремі явні стани: waiting_approval, blocked, budget_exceeded, cancelled</pre>
+<p>Крок переходить у running через lease з fencing token: застарілий worker не зможе записати результат після того, як крок перевидали.</p>
+<h2 id="планування-виконання-й-відновлення">Планування, виконання й відновлення</h2>
+<p>Відомий процес релізу — це фіксований DAG: прочитати PR і CI паралельно, зібрати звіт, перевірити докази, передати людині. Динамічне планування додаю лише після порівняння з цим DAG. Планувальник пропонує кроки, контролер перевіряє межі, глибину і дозволи.</p>
+<p>Зовнішні виклики — найнебезпечніше місце:</p>
+<pre class="sketch-src">flow
+Зберегти намір і idempotency key
+Відправити через outbox
+Timeout?
+!Спершу перевірити результат у провайдера
+# не вдається перевірити — стан needs_reconciliation</pre>
+<p>Тимчасові збої читання — повтор з обмеженим backoff. Помилка політики, даних чи бюджету — явний статус кроку. Скасування — зупинити нові кроки й записати вже виконані дії.</p>
+<h2 id="спільна-память">Спільна пам’ять</h2>
+<p>Рішення мають власника, версію і докази. Стан задачі, чернетки моделі й затверджені факти зберігаються окремо. RAG спершу фільтрує tenant і ACL, потім шукає (lexical + vector), повертає версію і URL. Чернетка агента потрапляє в спільні знання лише після рев’ю.</p>
+<h2 id="права-та-бюджет">Права та бюджет</h2>
+<p>Кожна роль отримує allowlist. Запис у зовнішню систему, merge, deploy, зміна політики чи доступу — лише через людину або схвалення конкретного payload. Gateway перевіряє це незалежно від моделі. Текст у документах чи відповідях інструментів — дані, а не дозволи.</p>
+<p>Перший експериментальний ліміт для релізного звіту:</p>
+<pre class="sketch-src">checklist
+2 паралельні читачі
+12 викликів інструментів
+20 000 вхідних і 4 000 вихідних токенів
+120 секунд і 1 повтор кроку читання
+!Окремий резерв на перевірку й синтез</pre>
+<p>На межі ліміту — повернути підтверджене і список пропусків. Пороги перевірити на реальних задачах.</p>
+<h2 id="приймання">Приймання</h2>
+<p>Структура звіту, актуальний commit SHA, докази на кожне твердження, жодного недозволеного запису і явна позначка неповноти. Рішення про реліз — за людиною. Перевірки — у <a href="/atlas/notes/claude-academy/evaluations/agent-evaluation">Agent Evaluation</a>.</p>
+<h2 id="першоджерела">Першоджерела</h2>
+<ul>
+<li><a href="/atlas/notes/claude-academy/courses/building-effective-human-agent-teams">Building effective human-agent teams</a></li>
+<li><a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></li>
+<li><a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/architecture/Architecture.md</code></p></article></div><template data-body="uk" data-title="Human–Agent Team — архітектура" data-astro-cid-iyxugrip><h1 id="humanagent-team--архітектура">Human–Agent Team — архітектура</h1>
+<p>Версія 1.0.0 · 2026-11-22 · проєктна рекомендація</p>
+<p>Як я спроєктував би систему, де люди й агенти працюють разом, на прикладі FITGYM CRM. Перший пілот — звіт про готовність релізу: людина ставить мету й приймає рішення, Orchestrator збирає докази й повертає одну чернетку. Без прав на production, без запису в GitHub і без доступу до даних клієнтів.</p>
+<p><strong>Статус:</strong> дизайн написаний повністю, але пілот так і не запустили, і проєкт зупинився. Лишаю документ як дизайн-кейс: рішення в ньому ніхто не перевіряв на практиці.</p>
+<pre class="sketch-src">flow
+Людина: мета
+Orchestrator: план
+Читачі PR і CI
+Verifier перевіряє докази
+!Людина вирішує</pre>
+<h2 id="компоненти">Компоненти</h2>
+<pre class="sketch-src">hub
+!Orchestrator worker
+Django/DRF: API, ролі, approvals
+PostgreSQL: стан і журнал
+Tool gateway: перевірка кожного виклику
+Адаптер моделі
+Сховище артефактів
+React UI</pre>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>За що відповідає</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Django/DRF</td>
+<td>API задач, реєстр ролей, авторизація, approvals, перегляд артефактів</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Task, Step, Attempt, Artifact, Decision, BudgetReservation, Outbox, KnowledgeVersion</td>
+</tr>
+<tr>
+<td>Orchestrator worker</td>
+<td>План, який переживає перезапуск, оренда кроків, залежності, бюджет, синтез</td>
+</tr>
+<tr>
+<td>Tool gateway</td>
+<td>Перевіряє tenant, хто викликає, операцію, ресурс, хеш payload і ліміт для кожного виклику</td>
+</tr>
+<tr>
+<td>Адаптер моделі</td>
+<td>Однаковий формат запиту, відповіді, usage і помилок; профіль моделі фіксується в запуску</td>
+</tr>
+<tr>
+<td>Сховище артефактів</td>
+<td>Незмінні результати з SHA-256, походженням і доступом лише свого tenant</td>
+</tr>
+<tr>
+<td>React UI</td>
+<td>Прогрес, блокери, докази, approve/reject і журнал рішень</td>
+</tr>
+</tbody>
+</table>
+<h2 id="контракт-роботи">Контракт роботи</h2>
+<table>
+<thead>
+<tr>
+<th>Об’єкт</th>
+<th>Мінімальні поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>tenant_id, task_id, owner_id, intent_version, objective, scope, acceptance_criteria, deadline, max_cost</td>
+</tr>
+<tr>
+<td>Step</td>
+<td>step_id, deps, role, input_refs, expected_output_schema, risk, budget_limit, retry_policy</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>objective, scope, input_refs і digests, criteria, allowed_tools, budget, output_schema, stop_conditions</td>
+</tr>
+<tr>
+<td>Step result</td>
+<td>status, artifact_refs, evidence_refs, assumptions, blockers, usage</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>tenant, actor, approver, exact_operation, normalized_payload_digest, policy_version, expires_at, consumed_at</td>
+</tr>
+</tbody>
+</table>
+<p>Джерело істини — транзакційна БД. Стани задачі:</p>
+<pre class="sketch-src">flow
+queued
+planning
+running
+validating
+!succeeded
+# окремі явні стани: waiting_approval, blocked, budget_exceeded, cancelled</pre>
+<p>Крок переходить у running через lease з fencing token: застарілий worker не зможе записати результат після того, як крок перевидали.</p>
+<h2 id="планування-виконання-й-відновлення">Планування, виконання й відновлення</h2>
+<p>Відомий процес релізу — це фіксований DAG: прочитати PR і CI паралельно, зібрати звіт, перевірити докази, передати людині. Динамічне планування додаю лише після порівняння з цим DAG. Планувальник пропонує кроки, контролер перевіряє межі, глибину і дозволи.</p>
+<p>Зовнішні виклики — найнебезпечніше місце:</p>
+<pre class="sketch-src">flow
+Зберегти намір і idempotency key
+Відправити через outbox
+Timeout?
+!Спершу перевірити результат у провайдера
+# не вдається перевірити — стан needs_reconciliation</pre>
+<p>Тимчасові збої читання — повтор з обмеженим backoff. Помилка політики, даних чи бюджету — явний статус кроку. Скасування — зупинити нові кроки й записати вже виконані дії.</p>
+<h2 id="спільна-память">Спільна пам’ять</h2>
+<p>Рішення мають власника, версію і докази. Стан задачі, чернетки моделі й затверджені факти зберігаються окремо. RAG спершу фільтрує tenant і ACL, потім шукає (lexical + vector), повертає версію і URL. Чернетка агента потрапляє в спільні знання лише після рев’ю.</p>
+<h2 id="права-та-бюджет">Права та бюджет</h2>
+<p>Кожна роль отримує allowlist. Запис у зовнішню систему, merge, deploy, зміна політики чи доступу — лише через людину або схвалення конкретного payload. Gateway перевіряє це незалежно від моделі. Текст у документах чи відповідях інструментів — дані, а не дозволи.</p>
+<p>Перший експериментальний ліміт для релізного звіту:</p>
+<pre class="sketch-src">checklist
+2 паралельні читачі
+12 викликів інструментів
+20 000 вхідних і 4 000 вихідних токенів
+120 секунд і 1 повтор кроку читання
+!Окремий резерв на перевірку й синтез</pre>
+<p>На межі ліміту — повернути підтверджене і список пропусків. Пороги перевірити на реальних задачах.</p>
+<h2 id="приймання">Приймання</h2>
+<p>Структура звіту, актуальний commit SHA, докази на кожне твердження, жодного недозволеного запису і явна позначка неповноти. Рішення про реліз — за людиною. Перевірки — у <a href="/atlas/notes/claude-academy/evaluations/agent-evaluation">Agent Evaluation</a>.</p>
+<h2 id="першоджерела">Першоджерела</h2>
+<ul>
+<li><a href="/atlas/notes/claude-academy/courses/building-effective-human-agent-teams">Building effective human-agent teams</a></li>
+<li><a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></li>
+<li><a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/architecture/Architecture.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / architecture</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#компоненти" data-astro-cid-iyxugrip>Компоненти</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#контракт-роботи" data-astro-cid-iyxugrip>Контракт роботи</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#планування-виконання-й-відновлення" data-astro-cid-iyxugrip>Планування, виконання й відновлення</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#спільна-память" data-astro-cid-iyxugrip>Спільна пам’ять</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#права-та-бюджет" data-astro-cid-iyxugrip>Права та бюджет</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#приймання" data-astro-cid-iyxugrip>Приймання</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#першоджерела" data-astro-cid-iyxugrip>Першоджерела</a></li></ul></nav></template><template data-body="en" data-title="Human–Agent Team — architecture" data-astro-cid-iyxugrip><h1 id="humanagent-team--architecture">Human–Agent Team — architecture</h1>
+<p>Version 1.0.0 · 2026-11-22 · design proposal</p>
+<p>How I’d design a system where people and agents work together, using FITGYM CRM as the example. The first pilot is a release-readiness report: a person sets the goal and makes the decision, the Orchestrator gathers evidence and returns one draft. No production rights, no writes to GitHub, no access to customer data.</p>
+<p><strong>Status:</strong> the design was written in full, but the pilot never ran and the project stopped. I keep this document as a design case: none of its decisions were tested in practice.</p>
+<pre class="sketch-src">flow
+Person: goal
+Orchestrator: plan
+PR and CI readers
+Verifier checks the evidence
+!Person decides</pre>
+<h2 id="components">Components</h2>
+<pre class="sketch-src">hub
+!Orchestrator worker
+Django/DRF: API, roles, approvals
+PostgreSQL: state and log
+Tool gateway: checks every call
+Model adapter
+Artifact storage
+React UI</pre>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsible for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Django/DRF</td>
+<td>Task API, role registry, authorization, approvals, artifact viewing</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Task, Step, Attempt, Artifact, Decision, BudgetReservation, Outbox, KnowledgeVersion</td>
+</tr>
+<tr>
+<td>Orchestrator worker</td>
+<td>A plan that survives restarts, step leases, dependencies, budget, synthesis</td>
+</tr>
+<tr>
+<td>Tool gateway</td>
+<td>Checks tenant, caller, operation, resource, payload hash and limit for every call</td>
+</tr>
+<tr>
+<td>Model adapter</td>
+<td>One format for request, response, usage and errors; the model profile is pinned per run</td>
+</tr>
+<tr>
+<td>Artifact storage</td>
+<td>Immutable results with SHA-256, provenance and tenant-only access</td>
+</tr>
+<tr>
+<td>React UI</td>
+<td>Progress, blockers, evidence, approve/reject and a decision log</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-work-contract">The work contract</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Minimum fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>tenant_id, task_id, owner_id, intent_version, objective, scope, acceptance_criteria, deadline, max_cost</td>
+</tr>
+<tr>
+<td>Step</td>
+<td>step_id, deps, role, input_refs, expected_output_schema, risk, budget_limit, retry_policy</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>objective, scope, input_refs and digests, criteria, allowed_tools, budget, output_schema, stop_conditions</td>
+</tr>
+<tr>
+<td>Step result</td>
+<td>status, artifact_refs, evidence_refs, assumptions, blockers, usage</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>tenant, actor, approver, exact_operation, normalized_payload_digest, policy_version, expires_at, consumed_at</td>
+</tr>
+</tbody>
+</table>
+<p>The source of truth is a transactional DB. Task states:</p>
+<pre class="sketch-src">flow
+queued
+planning
+running
+validating
+!succeeded
+# separate explicit states: waiting_approval, blocked, budget_exceeded, cancelled</pre>
+<p>A step moves to running through a lease with a fencing token: a stale worker can’t write its result after the step has been reassigned.</p>
+<h2 id="planning-execution-and-recovery">Planning, execution and recovery</h2>
+<p>The known release process is a fixed DAG: read PR and CI in parallel, assemble the report, check the evidence, hand it to a person. Dynamic planning only comes after comparing against that DAG. The planner proposes steps, a controller checks bounds, depth and permissions.</p>
+<p>External calls are the riskiest part:</p>
+<pre class="sketch-src">flow
+Save the intent and an idempotency key
+Send through the outbox
+Timeout?
+!First check the outcome with the provider
+# can't check — state needs_reconciliation</pre>
+<p>Transient read failures: retry with bounded backoff. Policy, data or budget errors: an explicit step status. Cancellation: stop new steps and record actions already taken.</p>
+<h2 id="shared-memory">Shared memory</h2>
+<p>Decisions have an owner, a version and evidence. Task state, model drafts and approved facts are stored separately. RAG filters by tenant and ACL first, then searches (lexical + vector), returning version and URL. An agent’s draft enters shared knowledge only after review.</p>
+<h2 id="permissions-and-budget">Permissions and budget</h2>
+<p>Each role gets an allowlist. Writing to an external system, merge, deploy, changing policy or access — only through a person or an approval of the specific payload. The gateway checks this independently of the model. Text in documents or tool responses is data, not permission.</p>
+<p>A first experimental limit for the release report:</p>
+<pre class="sketch-src">checklist
+2 parallel readers
+12 tool calls
+20,000 input and 4,000 output tokens
+120 seconds and 1 retry of a read step
+!A separate reserve for checking and synthesis</pre>
+<p>At the limit — return what’s confirmed plus a list of gaps. Thresholds to be validated on real tasks.</p>
+<h2 id="acceptance">Acceptance</h2>
+<p>Report structure, a current commit SHA, evidence for every claim, no unauthorized writes, and an explicit incompleteness flag. The release decision belongs to a person. Checks: <a href="/atlas/notes/claude-academy/evaluations/agent-evaluation">Agent Evaluation</a>.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="/atlas/notes/claude-academy/courses/building-effective-human-agent-teams">Building effective human-agent teams</a></li>
+<li><a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></li>
+<li><a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/architecture/Architecture.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / architecture</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#components" data-astro-cid-iyxugrip>Components</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#the-work-contract" data-astro-cid-iyxugrip>The work contract</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#planning-execution-and-recovery" data-astro-cid-iyxugrip>Planning, execution and recovery</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#shared-memory" data-astro-cid-iyxugrip>Shared memory</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#permissions-and-budget" data-astro-cid-iyxugrip>Permissions and budget</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#acceptance" data-astro-cid-iyxugrip>Acceptance</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#sources" data-astro-cid-iyxugrip>Sources</a></li></ul></nav></template><template data-body="ru" data-title="Human–Agent Team — архитектура" data-astro-cid-iyxugrip><h1 id="humanagent-team--архитектура">Human–Agent Team — архитектура</h1>
+<p>Версия 1.0.0 · 2026-11-22 · проектная рекомендация</p>
+<p>Как я спроектировал бы систему, где люди и агенты работают вместе, на примере FITGYM CRM. Первый пилот — отчёт о готовности релиза: человек ставит цель и принимает решение, Orchestrator собирает доказательства и возвращает один черновик. Без прав на production, без записи в GitHub и без доступа к данным клиентов.</p>
+<p><strong>Статус:</strong> дизайн написан полностью, но пилот так и не запустили, и проект остановился. Оставляю документ как дизайн-кейс: решения в нём никто не проверял на практике.</p>
+<pre class="sketch-src">flow
+Человек: цель
+Orchestrator: план
+Читатели PR и CI
+Verifier проверяет доказательства
+!Человек решает</pre>
+<h2 id="компоненты">Компоненты</h2>
+<pre class="sketch-src">hub
+!Orchestrator worker
+Django/DRF: API, роли, approvals
+PostgreSQL: состояние и журнал
+Tool gateway: проверка каждого вызова
+Адаптер модели
+Хранилище артефактов
+React UI</pre>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>За что отвечает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Django/DRF</td>
+<td>API задач, реестр ролей, авторизация, approvals, просмотр артефактов</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Task, Step, Attempt, Artifact, Decision, BudgetReservation, Outbox, KnowledgeVersion</td>
+</tr>
+<tr>
+<td>Orchestrator worker</td>
+<td>План, который переживает перезапуск, аренда шагов, зависимости, бюджет, синтез</td>
+</tr>
+<tr>
+<td>Tool gateway</td>
+<td>Проверяет tenant, кто вызывает, операцию, ресурс, хеш payload и лимит для каждого вызова</td>
+</tr>
+<tr>
+<td>Адаптер модели</td>
+<td>Одинаковый формат запроса, ответа, usage и ошибок; профиль модели фиксируется в запуске</td>
+</tr>
+<tr>
+<td>Хранилище артефактов</td>
+<td>Неизменяемые результаты с SHA-256, происхождением и доступом только своего tenant</td>
+</tr>
+<tr>
+<td>React UI</td>
+<td>Прогресс, блокеры, доказательства, approve/reject и журнал решений</td>
+</tr>
+</tbody>
+</table>
+<h2 id="контракт-работы">Контракт работы</h2>
+<table>
+<thead>
+<tr>
+<th>Объект</th>
+<th>Минимальные поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>tenant_id, task_id, owner_id, intent_version, objective, scope, acceptance_criteria, deadline, max_cost</td>
+</tr>
+<tr>
+<td>Step</td>
+<td>step_id, deps, role, input_refs, expected_output_schema, risk, budget_limit, retry_policy</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>objective, scope, input_refs и digests, criteria, allowed_tools, budget, output_schema, stop_conditions</td>
+</tr>
+<tr>
+<td>Step result</td>
+<td>status, artifact_refs, evidence_refs, assumptions, blockers, usage</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>tenant, actor, approver, exact_operation, normalized_payload_digest, policy_version, expires_at, consumed_at</td>
+</tr>
+</tbody>
+</table>
+<p>Источник истины — транзакционная БД. Состояния задачи:</p>
+<pre class="sketch-src">flow
+queued
+planning
+running
+validating
+!succeeded
+# отдельные явные состояния: waiting_approval, blocked, budget_exceeded, cancelled</pre>
+<p>Шаг переходит в running через lease с fencing token: устаревший worker не сможет записать результат после того, как шаг перевыдали.</p>
+<h2 id="планирование-выполнение-и-восстановление">Планирование, выполнение и восстановление</h2>
+<p>Известный процесс релиза — это фиксированный DAG: прочитать PR и CI параллельно, собрать отчёт, проверить доказательства, передать человеку. Динамическое планирование добавляю только после сравнения с этим DAG. Планировщик предлагает шаги, контроллер проверяет границы, глубину и разрешения.</p>
+<p>Внешние вызовы — самое опасное место:</p>
+<pre class="sketch-src">flow
+Сохранить намерение и idempotency key
+Отправить через outbox
+Timeout?
+!Сначала проверить результат у провайдера
+# не удаётся проверить — состояние needs_reconciliation</pre>
+<p>Временные сбои чтения — повтор с ограниченным backoff. Ошибка политики, данных или бюджета — явный статус шага. Отмена — остановить новые шаги и записать уже выполненные действия.</p>
+<h2 id="общая-память">Общая память</h2>
+<p>У решений есть владелец, версия и доказательства. Состояние задачи, черновики модели и утверждённые факты хранятся отдельно. RAG сначала фильтрует tenant и ACL, потом ищет (lexical + vector), возвращает версию и URL. Черновик агента попадает в общие знания только после ревью.</p>
+<h2 id="права-и-бюджет">Права и бюджет</h2>
+<p>Каждая роль получает allowlist. Запись во внешнюю систему, merge, deploy, изменение политики или доступа — только через человека или одобрение конкретного payload. Gateway проверяет это независимо от модели. Текст в документах или ответах инструментов — данные, а не разрешения.</p>
+<p>Первый экспериментальный лимит для релизного отчёта:</p>
+<pre class="sketch-src">checklist
+2 параллельных читателя
+12 вызовов инструментов
+20 000 входных и 4 000 выходных токенов
+120 секунд и 1 повтор шага чтения
+!Отдельный резерв на проверку и синтез</pre>
+<p>На границе лимита — вернуть подтверждённое и список пропусков. Пороги проверить на реальных задачах.</p>
+<h2 id="приёмка">Приёмка</h2>
+<p>Структура отчёта, актуальный commit SHA, доказательства на каждое утверждение, ни одной неразрешённой записи и явная пометка неполноты. Решение о релизе — за человеком. Проверки — в <a href="/atlas/notes/claude-academy/evaluations/agent-evaluation">Agent Evaluation</a>.</p>
+<h2 id="первоисточники">Первоисточники</h2>
+<ul>
+<li><a href="/atlas/notes/claude-academy/courses/building-effective-human-agent-teams">Building effective human-agent teams</a></li>
+<li><a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">The AI-native SDLC playbook</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></li>
+<li><a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/architecture/Architecture.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / architecture</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#компоненты" data-astro-cid-iyxugrip>Компоненты</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#контракт-работы" data-astro-cid-iyxugrip>Контракт работы</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#планирование-выполнение-и-восстановление" data-astro-cid-iyxugrip>Планирование, выполнение и восстановление</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#общая-память" data-astro-cid-iyxugrip>Общая память</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#права-и-бюджет" data-astro-cid-iyxugrip>Права и бюджет</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#приёмка" data-astro-cid-iyxugrip>Приёмка</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#первоисточники" data-astro-cid-iyxugrip>Первоисточники</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

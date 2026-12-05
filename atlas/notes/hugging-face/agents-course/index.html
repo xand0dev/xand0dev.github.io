@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Hugging Face Agents Course — конспект і рішення для Orchestrator</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / hugging-face</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d3" data-astro-cid-iyxugrip><a href="#наскрізний-приклад" data-astro-cid-iyxugrip>Наскрізний приклад</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#першоджерела" data-astro-cid-iyxugrip>Першоджерела</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#результат-unit-1" data-astro-cid-iyxugrip>Результат Unit 1</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="hugging-face-agents-course--конспект-і-рішення-для-orchestrator">Hugging Face Agents Course — конспект і рішення для Orchestrator</h1>
+<p>Дата перевірки 2026-11-22. Мій конспект за відкритими матеріалами курсу.</p>
+<p>Курс показує агентів з боку відкритих бібліотек: що таке цикл агента, як влаштовані tools і чим відрізняються smolagents, LlamaIndex і LangGraph. Для кожної теми — що я забираю у свій Orchestrator.</p>
+<pre class="sketch-src">cycle
+Модель вибирає дію
+Застосунок виконує
+!Результат стає спостереженням
+# цикл агента; ReAct — уточнювати наступну дію за спостереженнями</pre>
+<table>
+<thead>
+<tr>
+<th>Тема</th>
+<th>Як у курсі</th>
+<th>Що беру собі</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Агент і середовище</td>
+<td>Модель вибирає дію, застосунок виконує, результат стає спостереженням</td>
+<td>API фіксує запит інструмента, вердикт політики і фактичний результат; успіх підтверджує стан середовища</td>
+</tr>
+<tr>
+<td>Повідомлення та tools</td>
+<td>Різні ролі й формати відділяють інструкцію, виклик інструмента і результат</td>
+<td>Структуровані спостереження з request ID; опис пояснює зміст, схема перевіряє вхід, gateway — доступ</td>
+</tr>
+<tr>
+<td>ReAct і завершення</td>
+<td>Агент уточнює наступну дію за попередніми спостереженнями</td>
+<td>Ліміт кроків, timeout і бюджет; журнал дій і наслідків, достатній для перевірки</td>
+</tr>
+<tr>
+<td>smolagents</td>
+<td>Легкі абстракції агентів, дії через код або виклик функцій</td>
+<td>Для MVP — іменовані read-only функції; виконання коду — після окремого sandbox</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>Пошук, tools і workflows зручно поєднувати навколо джерел</td>
+<td>Окремий адаптер пошуку з ACL tenant, версією документа і точними посиланнями</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td>Workflow як стан, вузли й переходи</td>
+<td>Явні вузли Fetch → Validate → Review → Notify; review — видимий стан, що відновлюється після перезапуску</td>
+</tr>
+<tr>
+<td>Agentic RAG</td>
+<td>Агент сам вибирає джерело, переформульовує запит</td>
+<td>Почати з фіксованого пошуку; один повторний пошук, якщо покриття слабке</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Траси допомагають відтворювати помилки й ловити регресії</td>
+<td>Окремі метрики відповіді, інструментів, прав, затримки і ціни прийнятого звіту</td>
+</tr>
+<tr>
+<td>Фінальний проєкт</td>
+<td>Свій агент і оцінка на benchmark з порогом 30%</td>
+<td>Власний eval готовності релізу з дублікатами, відсутнім CI і невідповідним SHA — окремо від результатів курсу</td>
+</tr>
+</tbody>
+</table>
+<h3 id="наскрізний-приклад">Наскрізний приклад</h3>
+<pre class="sketch-src">flow
+Запит «чи готовий реліз?»
+Зафіксувати SHA
+Читачі PR і CI
+CI зелений на старому SHA
+!partial з посиланнями на обидва</pre>
+<p>Якщо додатковий пошук нічого не змінює — процес завершується з причиною. Дозвіл на deployment — за власником релізу.</p>
+<h3 id="першоджерела">Першоджерела</h3>
+<ul>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit0/introduction">Програма і вимоги до сертифікатів</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Agent loop</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Tools</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/introduction">smolagents</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/llama-index/introduction">LlamaIndex</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">LangGraph</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag">Agentic RAG</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/bonus-unit2/introduction">Observability and evaluation</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit4/introduction">Фінальний проєкт</a></li>
+</ul>
+<h2 id="результат-unit-1">Результат Unit 1</h2>
+<p>Квіз складено під xand0dev. Після підтвердження результат пройшов звичайну перевірку, і сайт показав Passed. Видачу сертифіката підтверджено 2026-11-22. <a href="https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/xand0dev/2026-11-22.png">Офіційний PNG сертифіката на ім’я Oleksandr Riasnyi</a>. Оцінку у відсотках не зафіксовано. Квіз Unit 1 — окрема віха і не означає завершення практичної частини курсу.</p>
+<p>Що опрацьовано: токенізація, системні повідомлення, опис і структурований вихід tools, цикл ReAct і роль спостереження як фактичного результату дії. Практичний висновок: спостереження gateway має містити результат, тип помилки і посилання на доказ, придатне для рев’ю.</p>
+<p><a href="https://huggingface.co/spaces/agents-course/unit_1_quiz">Офіційний простір квізу Unit 1</a></p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Hugging-Face/Agents-Course.md</code></p></article></div><template data-body="uk" data-title="Hugging Face Agents Course — конспект і рішення для Orchestrator" data-astro-cid-iyxugrip><h1 id="hugging-face-agents-course--конспект-і-рішення-для-orchestrator">Hugging Face Agents Course — конспект і рішення для Orchestrator</h1>
+<p>Дата перевірки 2026-11-22. Мій конспект за відкритими матеріалами курсу.</p>
+<p>Курс показує агентів з боку відкритих бібліотек: що таке цикл агента, як влаштовані tools і чим відрізняються smolagents, LlamaIndex і LangGraph. Для кожної теми — що я забираю у свій Orchestrator.</p>
+<pre class="sketch-src">cycle
+Модель вибирає дію
+Застосунок виконує
+!Результат стає спостереженням
+# цикл агента; ReAct — уточнювати наступну дію за спостереженнями</pre>
+<table>
+<thead>
+<tr>
+<th>Тема</th>
+<th>Як у курсі</th>
+<th>Що беру собі</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Агент і середовище</td>
+<td>Модель вибирає дію, застосунок виконує, результат стає спостереженням</td>
+<td>API фіксує запит інструмента, вердикт політики і фактичний результат; успіх підтверджує стан середовища</td>
+</tr>
+<tr>
+<td>Повідомлення та tools</td>
+<td>Різні ролі й формати відділяють інструкцію, виклик інструмента і результат</td>
+<td>Структуровані спостереження з request ID; опис пояснює зміст, схема перевіряє вхід, gateway — доступ</td>
+</tr>
+<tr>
+<td>ReAct і завершення</td>
+<td>Агент уточнює наступну дію за попередніми спостереженнями</td>
+<td>Ліміт кроків, timeout і бюджет; журнал дій і наслідків, достатній для перевірки</td>
+</tr>
+<tr>
+<td>smolagents</td>
+<td>Легкі абстракції агентів, дії через код або виклик функцій</td>
+<td>Для MVP — іменовані read-only функції; виконання коду — після окремого sandbox</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>Пошук, tools і workflows зручно поєднувати навколо джерел</td>
+<td>Окремий адаптер пошуку з ACL tenant, версією документа і точними посиланнями</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td>Workflow як стан, вузли й переходи</td>
+<td>Явні вузли Fetch → Validate → Review → Notify; review — видимий стан, що відновлюється після перезапуску</td>
+</tr>
+<tr>
+<td>Agentic RAG</td>
+<td>Агент сам вибирає джерело, переформульовує запит</td>
+<td>Почати з фіксованого пошуку; один повторний пошук, якщо покриття слабке</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Траси допомагають відтворювати помилки й ловити регресії</td>
+<td>Окремі метрики відповіді, інструментів, прав, затримки і ціни прийнятого звіту</td>
+</tr>
+<tr>
+<td>Фінальний проєкт</td>
+<td>Свій агент і оцінка на benchmark з порогом 30%</td>
+<td>Власний eval готовності релізу з дублікатами, відсутнім CI і невідповідним SHA — окремо від результатів курсу</td>
+</tr>
+</tbody>
+</table>
+<h3 id="наскрізний-приклад">Наскрізний приклад</h3>
+<pre class="sketch-src">flow
+Запит «чи готовий реліз?»
+Зафіксувати SHA
+Читачі PR і CI
+CI зелений на старому SHA
+!partial з посиланнями на обидва</pre>
+<p>Якщо додатковий пошук нічого не змінює — процес завершується з причиною. Дозвіл на deployment — за власником релізу.</p>
+<h3 id="першоджерела">Першоджерела</h3>
+<ul>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit0/introduction">Програма і вимоги до сертифікатів</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Agent loop</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Tools</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/introduction">smolagents</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/llama-index/introduction">LlamaIndex</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">LangGraph</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag">Agentic RAG</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/bonus-unit2/introduction">Observability and evaluation</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit4/introduction">Фінальний проєкт</a></li>
+</ul>
+<h2 id="результат-unit-1">Результат Unit 1</h2>
+<p>Квіз складено під xand0dev. Після підтвердження результат пройшов звичайну перевірку, і сайт показав Passed. Видачу сертифіката підтверджено 2026-11-22. <a href="https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/xand0dev/2026-11-22.png">Офіційний PNG сертифіката на ім’я Oleksandr Riasnyi</a>. Оцінку у відсотках не зафіксовано. Квіз Unit 1 — окрема віха і не означає завершення практичної частини курсу.</p>
+<p>Що опрацьовано: токенізація, системні повідомлення, опис і структурований вихід tools, цикл ReAct і роль спостереження як фактичного результату дії. Практичний висновок: спостереження gateway має містити результат, тип помилки і посилання на доказ, придатне для рев’ю.</p>
+<p><a href="https://huggingface.co/spaces/agents-course/unit_1_quiz">Офіційний простір квізу Unit 1</a></p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Hugging-Face/Agents-Course.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / hugging-face</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d3" data-astro-cid-iyxugrip><a href="#наскрізний-приклад" data-astro-cid-iyxugrip>Наскрізний приклад</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#першоджерела" data-astro-cid-iyxugrip>Першоджерела</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#результат-unit-1" data-astro-cid-iyxugrip>Результат Unit 1</a></li></ul></nav></template><template data-body="en" data-title="Hugging Face Agents Course — notes and decisions for the Orchestrator" data-astro-cid-iyxugrip><h1 id="hugging-face-agents-course--notes-and-decisions-for-the-orchestrator">Hugging Face Agents Course — notes and decisions for the Orchestrator</h1>
+<p>Checked 2026-11-22. My notes based on the course’s open materials.</p>
+<p>The course shows agents from the open-library side: what the agent loop is, how tools work, and how smolagents, LlamaIndex and LangGraph differ. For each topic — what I take into my Orchestrator.</p>
+<pre class="sketch-src">cycle
+The model picks an action
+The app executes it
+!The result becomes an observation
+# the agent loop; ReAct — refine the next action from observations</pre>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>In the course</th>
+<th>What I take</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent and environment</td>
+<td>The model picks an action, the app executes it, the result becomes an observation</td>
+<td>The API records the tool request, policy verdict and actual result; success confirms the environment’s state</td>
+</tr>
+<tr>
+<td>Messages and tools</td>
+<td>Different roles and formats separate the instruction, the tool call and the result</td>
+<td>Structured observations with a request ID; the description explains meaning, the schema checks input, the gateway checks access</td>
+</tr>
+<tr>
+<td>ReAct and stopping</td>
+<td>The agent refines the next action from previous observations</td>
+<td>A step limit, timeout and budget; a log of actions and effects good enough to verify</td>
+</tr>
+<tr>
+<td>smolagents</td>
+<td>Lightweight agent abstractions, actions via code or function calls</td>
+<td>For the MVP — named read-only functions; code execution only after a separate sandbox</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>Search, tools and workflows combine neatly around sources</td>
+<td>A separate search adapter with tenant ACL, document version and exact links</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td>A workflow as state, nodes and transitions</td>
+<td>Explicit nodes Fetch → Validate → Review → Notify; review is a visible state that survives restarts</td>
+</tr>
+<tr>
+<td>Agentic RAG</td>
+<td>The agent picks the source itself, rephrases the query</td>
+<td>Start with fixed search; one retry search if coverage is weak</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Traces help reproduce errors and catch regressions</td>
+<td>Separate metrics for answers, tools, permissions, latency and cost per accepted report</td>
+</tr>
+<tr>
+<td>Final project</td>
+<td>Your own agent and a benchmark score with a 30% bar</td>
+<td>My own release-readiness eval with duplicates, missing CI and SHA mismatch — kept separate from the course results</td>
+</tr>
+</tbody>
+</table>
+<h3 id="end-to-end-example">End-to-end example</h3>
+<pre class="sketch-src">flow
+Request "is the release ready?"
+Pin the SHA
+PR and CI readers
+CI green on an old SHA
+!partial with links to both</pre>
+<p>If an extra search changes nothing, the process ends with a reason. Permission to deploy belongs to the release owner.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit0/introduction">Програма і вимоги до сертифікатів</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Agent loop</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Tools</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/introduction">smolagents</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/llama-index/introduction">LlamaIndex</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">LangGraph</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag">Agentic RAG</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/bonus-unit2/introduction">Observability and evaluation</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit4/introduction">Фінальний проєкт</a></li>
+</ul>
+<h2 id="unit-1-result">Unit 1 result</h2>
+<p>The quiz was taken under xand0dev. After confirmation the result went through the normal check, and the site showed Passed. The certificate was confirmed on 2026-11-22. <a href="https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/xand0dev/2026-11-22.png">Official certificate PNG in the name of Oleksandr Riasnyi</a>. No percentage score was recorded. The Unit 1 quiz is a separate milestone and doesn’t mean the practical part of the course is complete.</p>
+<p>What was covered: tokenization, system messages, tool descriptions and structured output, the ReAct loop and the role of an observation as the actual result of an action. The practical takeaway: a gateway observation should contain the result, the error type and an evidence link fit for review.</p>
+<p><a href="https://huggingface.co/spaces/agents-course/unit_1_quiz">Official Unit 1 quiz space</a></p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Hugging-Face/Agents-Course.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / hugging-face</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d3" data-astro-cid-iyxugrip><a href="#end-to-end-example" data-astro-cid-iyxugrip>End-to-end example</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#sources" data-astro-cid-iyxugrip>Sources</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#unit-1-result" data-astro-cid-iyxugrip>Unit 1 result</a></li></ul></nav></template><template data-body="ru" data-title="Hugging Face Agents Course — конспект и решения для Orchestrator" data-astro-cid-iyxugrip><h1 id="hugging-face-agents-course--конспект-и-решения-для-orchestrator">Hugging Face Agents Course — конспект и решения для Orchestrator</h1>
+<p>Дата проверки 2026-11-22. Мой конспект по открытым материалам курса.</p>
+<p>Курс показывает агентов со стороны открытых библиотек: что такое цикл агента, как устроены tools и чем отличаются smolagents, LlamaIndex и LangGraph. Для каждой темы — что я забираю в свой Orchestrator.</p>
+<pre class="sketch-src">cycle
+Модель выбирает действие
+Приложение выполняет
+!Результат становится наблюдением
+# цикл агента; ReAct — уточнять следующее действие по наблюдениям</pre>
+<table>
+<thead>
+<tr>
+<th>Тема</th>
+<th>Как в курсе</th>
+<th>Что беру себе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Агент и среда</td>
+<td>Модель выбирает действие, приложение выполняет, результат становится наблюдением</td>
+<td>API фиксирует запрос инструмента, вердикт политики и фактический результат; успех подтверждает состояние среды</td>
+</tr>
+<tr>
+<td>Сообщения и tools</td>
+<td>Разные роли и форматы отделяют инструкцию, вызов инструмента и результат</td>
+<td>Структурированные наблюдения с request ID; описание объясняет смысл, схема проверяет вход, gateway — доступ</td>
+</tr>
+<tr>
+<td>ReAct и завершение</td>
+<td>Агент уточняет следующее действие по предыдущим наблюдениям</td>
+<td>Лимит шагов, timeout и бюджет; журнал действий и последствий, достаточный для проверки</td>
+</tr>
+<tr>
+<td>smolagents</td>
+<td>Лёгкие абстракции агентов, действия через код или вызов функций</td>
+<td>Для MVP — именованные read-only функции; выполнение кода — после отдельного sandbox</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>Поиск, tools и workflows удобно сочетать вокруг источников</td>
+<td>Отдельный адаптер поиска с ACL tenant, версией документа и точными ссылками</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td>Workflow как состояние, узлы и переходы</td>
+<td>Явные узлы Fetch → Validate → Review → Notify; review — видимое состояние, которое восстанавливается после перезапуска</td>
+</tr>
+<tr>
+<td>Agentic RAG</td>
+<td>Агент сам выбирает источник, переформулирует запрос</td>
+<td>Начать с фиксированного поиска; один повторный поиск, если покрытие слабое</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Трассы помогают воспроизводить ошибки и ловить регрессии</td>
+<td>Отдельные метрики ответа, инструментов, прав, задержки и цены принятого отчёта</td>
+</tr>
+<tr>
+<td>Финальный проект</td>
+<td>Свой агент и оценка на benchmark с порогом 30%</td>
+<td>Собственный eval готовности релиза с дубликатами, отсутствующим CI и несовпадающим SHA — отдельно от результатов курса</td>
+</tr>
+</tbody>
+</table>
+<h3 id="сквозной-пример">Сквозной пример</h3>
+<pre class="sketch-src">flow
+Запрос «готов ли релиз?»
+Зафиксировать SHA
+Читатели PR и CI
+CI зелёный на старом SHA
+!partial со ссылками на оба</pre>
+<p>Если дополнительный поиск ничего не меняет — процесс завершается с причиной. Разрешение на deployment — за владельцем релиза.</p>
+<h3 id="первоисточники">Первоисточники</h3>
+<ul>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit0/introduction">Програма і вимоги до сертифікатів</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure">Agent loop</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/tools">Tools</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/smolagents/introduction">smolagents</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/llama-index/introduction">LlamaIndex</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit2/langgraph/introduction">LangGraph</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit3/agentic-rag/agentic-rag">Agentic RAG</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/bonus-unit2/introduction">Observability and evaluation</a></li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit4/introduction">Фінальний проєкт</a></li>
+</ul>
+<h2 id="результат-unit-1">Результат Unit 1</h2>
+<p>Квиз сдан под xand0dev. После подтверждения результат прошёл обычную проверку, и сайт показал Passed. Выдача сертификата подтверждена 2026-11-22. <a href="https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/xand0dev/2026-11-22.png">Официальный PNG сертификата на имя Oleksandr Riasnyi</a>. Оценка в процентах не зафиксирована. Квиз Unit 1 — отдельная веха и не означает завершения практической части курса.</p>
+<p>Что проработано: токенизация, системные сообщения, описание и структурированный вывод tools, цикл ReAct и роль наблюдения как фактического результата действия. Практический вывод: наблюдение gateway должно содержать результат, тип ошибки и ссылку на доказательство, пригодную для ревью.</p>
+<p><a href="https://huggingface.co/spaces/agents-course/unit_1_quiz">Официальное пространство квиза Unit 1</a></p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Hugging-Face/Agents-Course.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / hugging-face</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d3" data-astro-cid-iyxugrip><a href="#сквозной-пример" data-astro-cid-iyxugrip>Сквозной пример</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#первоисточники" data-astro-cid-iyxugrip>Первоисточники</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#результат-unit-1" data-astro-cid-iyxugrip>Результат Unit 1</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

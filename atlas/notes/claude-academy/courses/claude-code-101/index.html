@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Claude Code 101</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#what-is-claude-code" data-astro-cid-iyxugrip>What is Claude Code?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-is-claude-code" data-astro-cid-iyxugrip>1. What is Claude Code?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-how-claude-code-works" data-astro-cid-iyxugrip>2. How Claude Code works</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#your-first-prompt" data-astro-cid-iyxugrip>Your first prompt</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-installing-claude-code" data-astro-cid-iyxugrip>3. Installing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-your-first-prompt" data-astro-cid-iyxugrip>4. Your first prompt</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#daily-workflows" data-astro-cid-iyxugrip>Daily workflows</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-the-explore--plan--code--commit-workflow" data-astro-cid-iyxugrip>5. The explore → plan → code → commit workflow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-context-management" data-astro-cid-iyxugrip>6. Context management</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-code-review" data-astro-cid-iyxugrip>7. Code review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#customizing-claude-code" data-astro-cid-iyxugrip>Customizing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-the-claudemd-file" data-astro-cid-iyxugrip>8. The CLAUDE.md file</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-subagents" data-astro-cid-iyxugrip>9. Subagents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-skills" data-astro-cid-iyxugrip>10. Skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-mcp" data-astro-cid-iyxugrip>11. MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-hooks" data-astro-cid-iyxugrip>12. Hooks</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="claude-code-101">Claude Code 101</h1>
+<p>12 уроків · 90 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101">Сторінка курсу</a></p>
+<p>Базовий курс: що таке Claude Code, як він працює і як з ним жити щодня. Нічого складного, але тут уперше складаються в одну картину plan mode, контекст, CLAUDE.md, subagents, skills, MCP і hooks.</p>
+<pre class="sketch-src">cycle
+Ти даєш задачу
+Claude збирає контекст
+Claude діє: правка, команда
+!Claude перевіряє результат
+# цикл агента: повторюється, поки задача не готова</pre>
+<h2 id="what-is-claude-code">What is Claude Code?</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-is-claude-code">1. What is Claude Code?</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/what-is-claude-code">Першоджерело</a></p>
+<p>Claude Code читає твій код, змінює файли, запускає команди й шукає документацію. Працює в терміналі, VS Code, JetBrains, десктопному застосунку й у вебі.</p>
+<p>Агент тут — це модель, яка працює в циклі з інструментами. Курс одразу називає три речі, які треба розуміти: контекст (робоча пам’ять, у яку не влазить увесь проєкт), режими дозволів і те, що Claude може помилитись, внести баг або переускладнити.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-how-claude-code-works">2. How Claude Code works</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/how-claude-code-works">Першоджерело</a></p>
+<p>Цикл простий: ти пишеш задачу → Claude збирає контекст → діє → перевіряє → або закінчує, або йде на нове коло. Втрутитись можна будь-коли. Коли контекст заповнюється, він автоматично стискається.</p>
+<p>Режими дозволів — від «питай про все» до «роби сам»:</p>
+<pre class="sketch-src">ladder
+Manual: питає перед правками й командами
+Accept edits: правки й mkdir, mv, rm без питань
+Plan: тільки читає й складає план
+!Auto: класифікатор блокує небезпечне</pre>
+<ul>
+<li><strong>Перевірка</strong> · Що менше питань задає агент, то пізніше ти помітиш помилку. Курс прямо попереджає: пропуск дозволів робить помилки важчими для виявлення.</li>
+</ul>
+<h2 id="your-first-prompt">Your first prompt</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-installing-claude-code">3. Installing Claude Code</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/installing-claude-code">Першоджерело</a></p>
+<p>Потрібен платний план (Pro, Max, Ultra, Team, Enterprise), акаунт Console або хмарний провайдер типу Bedrock. На безкоштовному плані немає.</p>
+<p>Встановлення: <code>curl -fsSL https://claude.ai/install.sh | bash</code> на macOS і Linux, <code>brew install --cask claude-code</code> через Homebrew. Потім <code>claude</code> у папці проєкту — і він бачить цю папку з підпапками.</p>
+<p>Курс радить термінал: нові функції з’являються там першими. Через Homebrew і winget автооновлення за замовчуванням немає.</p>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-your-first-prompt">4. Your first prompt</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/your-first-prompt">Першоджерело</a></p>
+<p><code>Shift + Tab</code> перемикає режими. Перша задача — у plan mode: Claude читає файли, задає уточнювальні питання і повертає план, нічого не змінюючи.</p>
+<p>Приклад: перемикач темної теми в шапці сайту.</p>
+<ul>
+<li><strong>Перевірка</strong> · Порада з курсу, яка реально працює: перш ніж прийняти план, подивись, чи названі там ті файли, які ти очікував. Якщо ні — агент зрозумів задачу інакше.</li>
+</ul>
+<h2 id="daily-workflows">Daily workflows</h2>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-the-explore--plan--code--commit-workflow">5. The explore → plan → code → commit workflow</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow">Першоджерело</a></p>
+<pre class="sketch-src">flow
+Explore: Claude читає код
+Plan: план, який можна правити
+!Code: з критерієм успіху й тестами
+Commit: review і повідомлення</pre>
+<p>Приклад: додати конвертацію у WebP до завантаження картинок.</p>
+<p>Поради для етапу коду: назви критерій успіху, дай інструменти (розширення Claude in Chrome дозволяє тестувати інтерфейс у браузері), майте надійні тести. Перед комітом — subagent-reviewer зі свіжим поглядом, потім повідомлення коміту в твоєму стилі.</p>
+<ul>
+<li><strong>Застосування</strong> · Для SkillForge «критерій успіху» = три сценарії: нормальний PDF, порожній PDF, помилка парсингу. Без них агент вважає задачу виконаною надто рано.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-context-management">6. Context management</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/context-management">Першоджерело</a></p>
+<p>Усе, що Claude прочитав чи запустив, займає місце в контексті. Три команди:</p>
+<pre class="sketch-src">compare
+/compact | стиснути посеред фічі; пам'ять про зроблене лишається; можуть загубитись деталі
+!/clear | почати з нуля; для нової фічі; щоб старе не впливало</pre>
+<p><code>/context</code> показує, що саме займає місце. Те, що має жити між сесіями, — у CLAUDE.md.</p>
+<p>Ще дві поради: вимикати MCP-сервери, якими не користуєшся (їхні інструменти займають контекст), і віддавати дослідження subagent’ам — назад повертається лише підсумок.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-code-review">7. Code review</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/code-review">Першоджерело</a></p>
+<p>Зміни перевіряй двічі: спершу сам читаєш diff (<code>/diff</code>), потім просиш review з чистого контексту (<code>/code-review</code>, можна з <code>low</code> чи <code>high</code>).</p>
+<p>На що дивитись: зміни, яких не просили; ослаблені тести; нові пакети чи захардкоджені значення. Кожну знахідку — в одну з трьох купок: виправити зараз, спитати чому, залишити.</p>
+<p><code>/rewind</code> (або двічі Esc) відкочує правки Claude, але не те, що змінили shell-команди, наприклад встановлення пакетів.</p>
+<ul>
+<li><strong>Перевірка</strong> · «Ослаблений тест» — найпідступніше. Агент, якому треба зелений результат, може змінити не код, а очікування в тесті.</li>
+</ul>
+<h2 id="customizing-claude-code">Customizing Claude Code</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-the-claudemd-file">8. The CLAUDE.md file</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/the-claude-md-file">Першоджерело</a></p>
+<p>CLAUDE.md лежить у корені проєкту й читається на початку кожної сесії. Якщо його немає, Claude Code читає AGENTS.md.</p>
+<p>Що туди класти: команди (<code>pnpm dev</code>, <code>pnpm test</code>), стиль коду, важливі домовленості. Імпорт іншого файлу — <code>@README.md</code>, але він теж вантажиться щоразу, тож імпортуй тільки потрібне завжди.</p>
+<p>Порада курсу: почни без CLAUDE.md, потім запусти <code>/init</code> і додавай туди виправлення, які доводиться повторювати.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-subagents">9. Subagents</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/subagents">Першоджерело</a></p>
+<p>Subagent працює у власному контексті й повертає головному агенту лише підсумок. Створити найпростіше проханням: «створи в .claude/agents/ subagent code-reviewer, що шукає баги й проблеми з читабельністю, тільки для читання».</p>
+<p>Проєктні — в <code>.claude/agents/</code>, особисті — в <code>~/.claude/agents/</code>. Детально — у <a href="/atlas/notes/claude-academy/courses/introduction-to-subagents">Introduction to subagents</a>.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-skills">10. Skills</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/skills">Першоджерело</a></p>
+<p>Skill — інструкція в <code>SKILL.md</code>, яку Claude бере, коли запит підходить під опис. Спершу вантажаться лише назва й опис.</p>
+<pre class="sketch-src">compare
+CLAUDE.md | вантажиться завжди; загальні правила проєкту
+!Skill | вантажиться, коли потрібен; конкретна процедура</pre>
+<p>Кастомні команди злили зі skills: <code>/name</code> запускає і те, і те. Щоб Claude не запускав skill сам, додай <code>disable-model-invocation: true</code>. Детально — у <a href="/atlas/notes/claude-academy/courses/introduction-to-agent-skills">Introduction to agent skills</a>.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-mcp">11. MCP</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/mcp">Першоджерело</a></p>
+<p>MCP підключає до Claude Code зовнішні інструменти: Linear для задач, Context7 для свіжої документації. Додати — <code>claude mcp add</code>, стан — <code>/mcp</code>.</p>
+<p>Три рівні: локально (цей проєкт, тільки ти), для користувача (усі проєкти), для проєкту (<code>.mcp.json</code> у git).</p>
+<p>Цікава думка курсу: CLI на кшталт <code>gh</code> чи <code>aws</code> часто економніші за MCP-сервер, бо підключений сервер займає контекст навіть без використання. Tool search за замовчуванням увімкнений і ховає повні описи інструментів, поки вони не потрібні.</p>
+<ul>
+<li><strong>Застосування</strong> · Для GitHub спробую <code>gh</code> замість MCP-сервера: за курсом, CLI економить контекст, бо підключений сервер займає його навіть без використання.</li>
+</ul>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-hooks">12. Hooks</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/hooks">Першоджерело</a></p>
+<p>Hook — команда, яка спрацьовує на подію. На відміну від CLAUDE.md, вона виконується завжди. Приклади: автоформатування, лог команд, блокування небезпечних дій, сповіщення.</p>
+<p>Приклад з курсу: після кожного Edit чи Write запускати prettier на змінений файл.</p>
+<p>Коди виходу для PreToolUse:</p>
+<pre class="sketch-src">flow
+0: дія йде далі
+!2: дію заблоковано, stderr іде до Claude
+інше: помилка, але дія не блокується</pre>
+<ul>
+<li><strong>Перевірка</strong> · Hook на Edit|Write не бачить змін, зроблених через <code>sed</code> у shell. Якщо правило критичне, його треба дублювати в CI.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<p>Офіційний quiz є, після нього бейдж. Далі — <a href="/atlas/notes/claude-academy/courses/claude-code-in-action">Claude Code in Action</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-code-101.md</code></p></article></div><template data-body="uk" data-title="Claude Code 101" data-astro-cid-iyxugrip><h1 id="claude-code-101">Claude Code 101</h1>
+<p>12 уроків · 90 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101">Сторінка курсу</a></p>
+<p>Базовий курс: що таке Claude Code, як він працює і як з ним жити щодня. Нічого складного, але тут уперше складаються в одну картину plan mode, контекст, CLAUDE.md, subagents, skills, MCP і hooks.</p>
+<pre class="sketch-src">cycle
+Ти даєш задачу
+Claude збирає контекст
+Claude діє: правка, команда
+!Claude перевіряє результат
+# цикл агента: повторюється, поки задача не готова</pre>
+<h2 id="what-is-claude-code">What is Claude Code?</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-is-claude-code">1. What is Claude Code?</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/what-is-claude-code">Першоджерело</a></p>
+<p>Claude Code читає твій код, змінює файли, запускає команди й шукає документацію. Працює в терміналі, VS Code, JetBrains, десктопному застосунку й у вебі.</p>
+<p>Агент тут — це модель, яка працює в циклі з інструментами. Курс одразу називає три речі, які треба розуміти: контекст (робоча пам’ять, у яку не влазить увесь проєкт), режими дозволів і те, що Claude може помилитись, внести баг або переускладнити.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-how-claude-code-works">2. How Claude Code works</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/how-claude-code-works">Першоджерело</a></p>
+<p>Цикл простий: ти пишеш задачу → Claude збирає контекст → діє → перевіряє → або закінчує, або йде на нове коло. Втрутитись можна будь-коли. Коли контекст заповнюється, він автоматично стискається.</p>
+<p>Режими дозволів — від «питай про все» до «роби сам»:</p>
+<pre class="sketch-src">ladder
+Manual: питає перед правками й командами
+Accept edits: правки й mkdir, mv, rm без питань
+Plan: тільки читає й складає план
+!Auto: класифікатор блокує небезпечне</pre>
+<ul>
+<li><strong>Перевірка</strong> · Що менше питань задає агент, то пізніше ти помітиш помилку. Курс прямо попереджає: пропуск дозволів робить помилки важчими для виявлення.</li>
+</ul>
+<h2 id="your-first-prompt">Your first prompt</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-installing-claude-code">3. Installing Claude Code</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/installing-claude-code">Першоджерело</a></p>
+<p>Потрібен платний план (Pro, Max, Ultra, Team, Enterprise), акаунт Console або хмарний провайдер типу Bedrock. На безкоштовному плані немає.</p>
+<p>Встановлення: <code>curl -fsSL https://claude.ai/install.sh | bash</code> на macOS і Linux, <code>brew install --cask claude-code</code> через Homebrew. Потім <code>claude</code> у папці проєкту — і він бачить цю папку з підпапками.</p>
+<p>Курс радить термінал: нові функції з’являються там першими. Через Homebrew і winget автооновлення за замовчуванням немає.</p>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-your-first-prompt">4. Your first prompt</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/your-first-prompt">Першоджерело</a></p>
+<p><code>Shift + Tab</code> перемикає режими. Перша задача — у plan mode: Claude читає файли, задає уточнювальні питання і повертає план, нічого не змінюючи.</p>
+<p>Приклад: перемикач темної теми в шапці сайту.</p>
+<ul>
+<li><strong>Перевірка</strong> · Порада з курсу, яка реально працює: перш ніж прийняти план, подивись, чи названі там ті файли, які ти очікував. Якщо ні — агент зрозумів задачу інакше.</li>
+</ul>
+<h2 id="daily-workflows">Daily workflows</h2>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-the-explore--plan--code--commit-workflow">5. The explore → plan → code → commit workflow</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow">Першоджерело</a></p>
+<pre class="sketch-src">flow
+Explore: Claude читає код
+Plan: план, який можна правити
+!Code: з критерієм успіху й тестами
+Commit: review і повідомлення</pre>
+<p>Приклад: додати конвертацію у WebP до завантаження картинок.</p>
+<p>Поради для етапу коду: назви критерій успіху, дай інструменти (розширення Claude in Chrome дозволяє тестувати інтерфейс у браузері), майте надійні тести. Перед комітом — subagent-reviewer зі свіжим поглядом, потім повідомлення коміту в твоєму стилі.</p>
+<ul>
+<li><strong>Застосування</strong> · Для SkillForge «критерій успіху» = три сценарії: нормальний PDF, порожній PDF, помилка парсингу. Без них агент вважає задачу виконаною надто рано.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-context-management">6. Context management</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/context-management">Першоджерело</a></p>
+<p>Усе, що Claude прочитав чи запустив, займає місце в контексті. Три команди:</p>
+<pre class="sketch-src">compare
+/compact | стиснути посеред фічі; пам'ять про зроблене лишається; можуть загубитись деталі
+!/clear | почати з нуля; для нової фічі; щоб старе не впливало</pre>
+<p><code>/context</code> показує, що саме займає місце. Те, що має жити між сесіями, — у CLAUDE.md.</p>
+<p>Ще дві поради: вимикати MCP-сервери, якими не користуєшся (їхні інструменти займають контекст), і віддавати дослідження subagent’ам — назад повертається лише підсумок.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-code-review">7. Code review</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/code-review">Першоджерело</a></p>
+<p>Зміни перевіряй двічі: спершу сам читаєш diff (<code>/diff</code>), потім просиш review з чистого контексту (<code>/code-review</code>, можна з <code>low</code> чи <code>high</code>).</p>
+<p>На що дивитись: зміни, яких не просили; ослаблені тести; нові пакети чи захардкоджені значення. Кожну знахідку — в одну з трьох купок: виправити зараз, спитати чому, залишити.</p>
+<p><code>/rewind</code> (або двічі Esc) відкочує правки Claude, але не те, що змінили shell-команди, наприклад встановлення пакетів.</p>
+<ul>
+<li><strong>Перевірка</strong> · «Ослаблений тест» — найпідступніше. Агент, якому треба зелений результат, може змінити не код, а очікування в тесті.</li>
+</ul>
+<h2 id="customizing-claude-code">Customizing Claude Code</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-the-claudemd-file">8. The CLAUDE.md file</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/the-claude-md-file">Першоджерело</a></p>
+<p>CLAUDE.md лежить у корені проєкту й читається на початку кожної сесії. Якщо його немає, Claude Code читає AGENTS.md.</p>
+<p>Що туди класти: команди (<code>pnpm dev</code>, <code>pnpm test</code>), стиль коду, важливі домовленості. Імпорт іншого файлу — <code>@README.md</code>, але він теж вантажиться щоразу, тож імпортуй тільки потрібне завжди.</p>
+<p>Порада курсу: почни без CLAUDE.md, потім запусти <code>/init</code> і додавай туди виправлення, які доводиться повторювати.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-subagents">9. Subagents</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/subagents">Першоджерело</a></p>
+<p>Subagent працює у власному контексті й повертає головному агенту лише підсумок. Створити найпростіше проханням: «створи в .claude/agents/ subagent code-reviewer, що шукає баги й проблеми з читабельністю, тільки для читання».</p>
+<p>Проєктні — в <code>.claude/agents/</code>, особисті — в <code>~/.claude/agents/</code>. Детально — у <a href="/atlas/notes/claude-academy/courses/introduction-to-subagents">Introduction to subagents</a>.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-skills">10. Skills</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/skills">Першоджерело</a></p>
+<p>Skill — інструкція в <code>SKILL.md</code>, яку Claude бере, коли запит підходить під опис. Спершу вантажаться лише назва й опис.</p>
+<pre class="sketch-src">compare
+CLAUDE.md | вантажиться завжди; загальні правила проєкту
+!Skill | вантажиться, коли потрібен; конкретна процедура</pre>
+<p>Кастомні команди злили зі skills: <code>/name</code> запускає і те, і те. Щоб Claude не запускав skill сам, додай <code>disable-model-invocation: true</code>. Детально — у <a href="/atlas/notes/claude-academy/courses/introduction-to-agent-skills">Introduction to agent skills</a>.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-mcp">11. MCP</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/mcp">Першоджерело</a></p>
+<p>MCP підключає до Claude Code зовнішні інструменти: Linear для задач, Context7 для свіжої документації. Додати — <code>claude mcp add</code>, стан — <code>/mcp</code>.</p>
+<p>Три рівні: локально (цей проєкт, тільки ти), для користувача (усі проєкти), для проєкту (<code>.mcp.json</code> у git).</p>
+<p>Цікава думка курсу: CLI на кшталт <code>gh</code> чи <code>aws</code> часто економніші за MCP-сервер, бо підключений сервер займає контекст навіть без використання. Tool search за замовчуванням увімкнений і ховає повні описи інструментів, поки вони не потрібні.</p>
+<ul>
+<li><strong>Застосування</strong> · Для GitHub спробую <code>gh</code> замість MCP-сервера: за курсом, CLI економить контекст, бо підключений сервер займає його навіть без використання.</li>
+</ul>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-hooks">12. Hooks</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/hooks">Першоджерело</a></p>
+<p>Hook — команда, яка спрацьовує на подію. На відміну від CLAUDE.md, вона виконується завжди. Приклади: автоформатування, лог команд, блокування небезпечних дій, сповіщення.</p>
+<p>Приклад з курсу: після кожного Edit чи Write запускати prettier на змінений файл.</p>
+<p>Коди виходу для PreToolUse:</p>
+<pre class="sketch-src">flow
+0: дія йде далі
+!2: дію заблоковано, stderr іде до Claude
+інше: помилка, але дія не блокується</pre>
+<ul>
+<li><strong>Перевірка</strong> · Hook на Edit|Write не бачить змін, зроблених через <code>sed</code> у shell. Якщо правило критичне, його треба дублювати в CI.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<p>Офіційний quiz є, після нього бейдж. Далі — <a href="/atlas/notes/claude-academy/courses/claude-code-in-action">Claude Code in Action</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-code-101.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#what-is-claude-code" data-astro-cid-iyxugrip>What is Claude Code?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-is-claude-code" data-astro-cid-iyxugrip>1. What is Claude Code?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-how-claude-code-works" data-astro-cid-iyxugrip>2. How Claude Code works</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#your-first-prompt" data-astro-cid-iyxugrip>Your first prompt</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-installing-claude-code" data-astro-cid-iyxugrip>3. Installing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-your-first-prompt" data-astro-cid-iyxugrip>4. Your first prompt</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#daily-workflows" data-astro-cid-iyxugrip>Daily workflows</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-the-explore--plan--code--commit-workflow" data-astro-cid-iyxugrip>5. The explore → plan → code → commit workflow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-context-management" data-astro-cid-iyxugrip>6. Context management</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-code-review" data-astro-cid-iyxugrip>7. Code review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#customizing-claude-code" data-astro-cid-iyxugrip>Customizing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-the-claudemd-file" data-astro-cid-iyxugrip>8. The CLAUDE.md file</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-subagents" data-astro-cid-iyxugrip>9. Subagents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-skills" data-astro-cid-iyxugrip>10. Skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-mcp" data-astro-cid-iyxugrip>11. MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-hooks" data-astro-cid-iyxugrip>12. Hooks</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template><template data-body="en" data-title="Claude Code 101" data-astro-cid-iyxugrip><h1 id="claude-code-101">Claude Code 101</h1>
+<p>12 lessons · 90 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101">Course page</a></p>
+<p>The basics: what Claude Code is, how it works and how to live with it day to day. Nothing hard, but this is where plan mode, context, CLAUDE.md, subagents, skills, MCP and hooks first come together into one picture.</p>
+<pre class="sketch-src">cycle
+You give a task
+Claude gathers context
+Claude acts: an edit, a command
+!Claude checks the result
+# the agent loop: repeats until the task is done</pre>
+<h2 id="what-is-claude-code">What is Claude Code?</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-is-claude-code">1. What is Claude Code?</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/what-is-claude-code">Source</a></p>
+<p>Claude Code reads your code, changes files, runs commands and looks up docs. It works in the terminal, VS Code, JetBrains, the desktop app and on the web.</p>
+<p>An agent here is a model working in a loop with tools. The course names three things to understand from the start: context (working memory the whole project won’t fit into), permission modes, and the fact that Claude can misunderstand, introduce a bug or over-engineer.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-how-claude-code-works">2. How Claude Code works</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/how-claude-code-works">Source</a></p>
+<p>The loop is simple: you write a task → Claude gathers context → acts → checks → either finishes or goes round again. You can step in at any time. When the context fills up, it’s compacted automatically.</p>
+<p>Permission modes, from “ask about everything” to “just do it”:</p>
+<pre class="sketch-src">ladder
+Manual: asks before edits and commands
+Accept edits: edits and mkdir, mv, rm without asking
+Plan: only reads and writes a plan
+!Auto: a classifier blocks dangerous actions</pre>
+<ul>
+<li><strong>Check</strong> · The fewer questions the agent asks, the later you’ll notice a mistake. The course warns plainly: skipping permissions makes mistakes harder to catch.</li>
+</ul>
+<h2 id="your-first-prompt">Your first prompt</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-installing-claude-code">3. Installing Claude Code</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/installing-claude-code">Source</a></p>
+<p>You need a paid plan (Pro, Max, Ultra, Team, Enterprise), a Console account or a cloud provider like Bedrock. It’s not on the free plan.</p>
+<p>Install: <code>curl -fsSL https://claude.ai/install.sh | bash</code> on macOS and Linux, <code>brew install --cask claude-code</code> with Homebrew. Then <code>claude</code> in the project folder, and it sees that folder and its subfolders.</p>
+<p>The course recommends the terminal: new features land there first. Homebrew and winget don’t auto-update by default.</p>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-your-first-prompt">4. Your first prompt</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/your-first-prompt">Source</a></p>
+<p><code>Shift + Tab</code> switches modes. The first task goes in plan mode: Claude reads files, asks clarifying questions and returns a plan without changing anything.</p>
+<p>Example: a dark mode toggle in the site header.</p>
+<ul>
+<li><strong>Check</strong> · A tip from the course that really works: before accepting a plan, check whether it names the files you expected. If not, the agent understood the task differently.</li>
+</ul>
+<h2 id="daily-workflows">Daily workflows</h2>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-the-explore--plan--code--commit-workflow">5. The explore → plan → code → commit workflow</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow">Source</a></p>
+<pre class="sketch-src">flow
+Explore: Claude reads the code
+Plan: a plan you can edit
+!Code: with a success criterion and tests
+Commit: review and a message</pre>
+<p>Example: add WebP conversion to image uploads.</p>
+<p>Tips for the coding step: name the success criterion, give tools (the Claude in Chrome extension lets it test the UI in a browser), have reliable tests. Before committing, a reviewer subagent with fresh eyes, then a commit message in your style.</p>
+<ul>
+<li><strong>Application</strong> · For SkillForge, “success criterion” = three scenarios: a normal PDF, an empty PDF, a parsing error. Without them the agent calls the task done too early.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-context-management">6. Context management</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/context-management">Source</a></p>
+<p>Everything Claude read or ran takes up room in the context. Three commands:</p>
+<pre class="sketch-src">compare
+/compact | compress mid-feature; memory of the work stays; details can get lost
+!/clear | start from zero; for a new feature; so old work doesn't bias it</pre>
+<p><code>/context</code> shows what exactly takes up the room. Whatever should live between sessions goes into CLAUDE.md.</p>
+<p>Two more tips: turn off MCP servers you don’t use (their tools take up context), and hand research to subagents, so only a summary comes back.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-code-review">7. Code review</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/code-review">Source</a></p>
+<p>Check changes twice: first read the diff yourself (<code>/diff</code>), then ask for a clean-context review (<code>/code-review</code>, optionally with <code>low</code> or <code>high</code>).</p>
+<p>What to look for: changes nobody asked for; weakened tests; new packages or hard-coded values. Put each finding in one of three piles: fix now, ask why, leave it.</p>
+<p><code>/rewind</code> (or Esc twice) rolls back Claude’s edits, but not what shell commands changed, such as package installs.</p>
+<ul>
+<li><strong>Check</strong> · A “weakened test” is the sneakiest. An agent that needs a green result can change the test’s expectation instead of the code.</li>
+</ul>
+<h2 id="customizing-claude-code">Customizing Claude Code</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-the-claudemd-file">8. The CLAUDE.md file</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/the-claude-md-file">Source</a></p>
+<p>CLAUDE.md sits in the project root and is read at the start of every session. If it’s missing, Claude Code reads AGENTS.md.</p>
+<p>What goes in: commands (<code>pnpm dev</code>, <code>pnpm test</code>), code style, important conventions. Import another file with <code>@README.md</code>, but it also loads every time, so import only what’s always needed.</p>
+<p>The course’s advice: start without CLAUDE.md, then run <code>/init</code> and add the corrections you keep repeating.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-subagents">9. Subagents</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/subagents">Source</a></p>
+<p>A subagent works in its own context and returns only a summary to the main agent. The easiest way to create one is to ask: “create a code-reviewer subagent in .claude/agents/ that looks for bugs and readability issues, read-only”.</p>
+<p>Project ones go in <code>.claude/agents/</code>, personal ones in <code>~/.claude/agents/</code>. Details in <a href="/atlas/notes/claude-academy/courses/introduction-to-subagents">Introduction to subagents</a>.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-skills">10. Skills</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/skills">Source</a></p>
+<p>A skill is an instruction in <code>SKILL.md</code> that Claude picks up when a request matches its description. Only the name and description load at first.</p>
+<pre class="sketch-src">compare
+CLAUDE.md | always loaded; general project rules
+!Skill | loaded when needed; a specific procedure</pre>
+<p>Custom commands were merged into skills: <code>/name</code> runs either. To stop Claude from running a skill on its own, add <code>disable-model-invocation: true</code>. Details in <a href="/atlas/notes/claude-academy/courses/introduction-to-agent-skills">Introduction to agent skills</a>.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-mcp">11. MCP</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/mcp">Source</a></p>
+<p>MCP connects external tools to Claude Code: Linear for tasks, Context7 for fresh docs. Add one with <code>claude mcp add</code>, check status with <code>/mcp</code>.</p>
+<p>Three scopes: local (this project, just you), user (all projects), project (<code>.mcp.json</code> in git).</p>
+<p>An interesting point from the course: CLIs like <code>gh</code> or <code>aws</code> are often more economical than an MCP server, because a connected server takes up context even when unused. Tool search is on by default and hides full tool descriptions until they’re needed.</p>
+<ul>
+<li><strong>Application</strong> · For GitHub I’ll try <code>gh</code> instead of an MCP server: per the course, a CLI saves context, because a connected server takes it up even when unused.</li>
+</ul>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-hooks">12. Hooks</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/hooks">Source</a></p>
+<p>A hook is a command that fires on an event. Unlike CLAUDE.md, it always runs. Examples: auto-formatting, logging commands, blocking dangerous actions, notifications.</p>
+<p>The course’s example: run prettier on the changed file after every Edit or Write.</p>
+<p>Exit codes for PreToolUse:</p>
+<pre class="sketch-src">flow
+0: the action goes ahead
+!2: the action is blocked, stderr goes to Claude
+anything else: an error, but nothing is blocked</pre>
+<ul>
+<li><strong>Check</strong> · A hook on Edit|Write doesn’t see changes made with <code>sed</code> in a shell. If the rule is critical, duplicate it in CI.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<p>There’s an official quiz, and a badge after it. Next: <a href="/atlas/notes/claude-academy/courses/claude-code-in-action">Claude Code in Action</a>.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-code-101.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#what-is-claude-code" data-astro-cid-iyxugrip>What is Claude Code?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-is-claude-code" data-astro-cid-iyxugrip>1. What is Claude Code?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-how-claude-code-works" data-astro-cid-iyxugrip>2. How Claude Code works</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#your-first-prompt" data-astro-cid-iyxugrip>Your first prompt</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-installing-claude-code" data-astro-cid-iyxugrip>3. Installing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-your-first-prompt" data-astro-cid-iyxugrip>4. Your first prompt</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#daily-workflows" data-astro-cid-iyxugrip>Daily workflows</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-the-explore--plan--code--commit-workflow" data-astro-cid-iyxugrip>5. The explore → plan → code → commit workflow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-context-management" data-astro-cid-iyxugrip>6. Context management</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-code-review" data-astro-cid-iyxugrip>7. Code review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#customizing-claude-code" data-astro-cid-iyxugrip>Customizing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-the-claudemd-file" data-astro-cid-iyxugrip>8. The CLAUDE.md file</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-subagents" data-astro-cid-iyxugrip>9. Subagents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-skills" data-astro-cid-iyxugrip>10. Skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-mcp" data-astro-cid-iyxugrip>11. MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-hooks" data-astro-cid-iyxugrip>12. Hooks</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template><template data-body="ru" data-title="Claude Code 101" data-astro-cid-iyxugrip><h1 id="claude-code-101">Claude Code 101</h1>
+<p>12 уроков · 90 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101">Страница курса</a></p>
+<p>Базовый курс: что такое Claude Code, как он работает и как с ним жить каждый день. Ничего сложного, но тут впервые складываются в одну картину plan mode, контекст, CLAUDE.md, subagents, skills, MCP и hooks.</p>
+<pre class="sketch-src">cycle
+Ты даёшь задачу
+Claude собирает контекст
+Claude действует: правка, команда
+!Claude проверяет результат
+# цикл агента: повторяется, пока задача не готова</pre>
+<h2 id="what-is-claude-code">What is Claude Code?</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-is-claude-code">1. What is Claude Code?</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/what-is-claude-code">Первоисточник</a></p>
+<p>Claude Code читает твой код, меняет файлы, запускает команды и ищет документацию. Работает в терминале, VS Code, JetBrains, десктопном приложении и в вебе.</p>
+<p>Агент тут — это модель, которая работает в цикле с инструментами. Курс сразу называет три вещи, которые нужно понимать: контекст (рабочая память, в которую не влезает весь проект), режимы разрешений и то, что Claude может ошибиться, внести баг или переусложнить.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-how-claude-code-works">2. How Claude Code works</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/how-claude-code-works">Первоисточник</a></p>
+<p>Цикл простой: ты пишешь задачу → Claude собирает контекст → действует → проверяет → либо заканчивает, либо идёт на новый круг. Вмешаться можно в любой момент. Когда контекст заполняется, он автоматически сжимается.</p>
+<p>Режимы разрешений — от «спрашивай обо всём» до «делай сам»:</p>
+<pre class="sketch-src">ladder
+Manual: спрашивает перед правками и командами
+Accept edits: правки и mkdir, mv, rm без вопросов
+Plan: только читает и составляет план
+!Auto: классификатор блокирует опасное</pre>
+<ul>
+<li><strong>Проверка</strong> · Чем меньше вопросов задаёт агент, тем позже ты заметишь ошибку. Курс прямо предупреждает: пропуск разрешений делает ошибки труднее для обнаружения.</li>
+</ul>
+<h2 id="your-first-prompt">Your first prompt</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-installing-claude-code">3. Installing Claude Code</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/installing-claude-code">Первоисточник</a></p>
+<p>Нужен платный план (Pro, Max, Ultra, Team, Enterprise), аккаунт Console или облачный провайдер вроде Bedrock. На бесплатном плане нет.</p>
+<p>Установка: <code>curl -fsSL https://claude.ai/install.sh | bash</code> на macOS и Linux, <code>brew install --cask claude-code</code> через Homebrew. Потом <code>claude</code> в папке проекта — и он видит эту папку с подпапками.</p>
+<p>Курс советует терминал: новые функции появляются там первыми. Через Homebrew и winget автообновления по умолчанию нет.</p>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-your-first-prompt">4. Your first prompt</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/your-first-prompt">Первоисточник</a></p>
+<p><code>Shift + Tab</code> переключает режимы. Первая задача — в plan mode: Claude читает файлы, задаёт уточняющие вопросы и возвращает план, ничего не меняя.</p>
+<p>Пример: переключатель тёмной темы в шапке сайта.</p>
+<ul>
+<li><strong>Проверка</strong> · Совет из курса, который реально работает: прежде чем принять план, посмотри, названы ли там те файлы, которые ты ожидал. Если нет — агент понял задачу иначе.</li>
+</ul>
+<h2 id="daily-workflows">Daily workflows</h2>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-the-explore--plan--code--commit-workflow">5. The explore → plan → code → commit workflow</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow">Первоисточник</a></p>
+<pre class="sketch-src">flow
+Explore: Claude читает код
+Plan: план, который можно править
+!Code: с критерием успеха и тестами
+Commit: review и сообщение</pre>
+<p>Пример: добавить конвертацию в WebP к загрузке картинок.</p>
+<p>Советы для этапа кода: назови критерий успеха, дай инструменты (расширение Claude in Chrome позволяет тестировать интерфейс в браузере), имей надёжные тесты. Перед коммитом — subagent-reviewer со свежим взглядом, потом сообщение коммита в твоём стиле.</p>
+<ul>
+<li><strong>Применение</strong> · Для SkillForge «критерий успеха» = три сценария: нормальный PDF, пустой PDF, ошибка парсинга. Без них агент считает задачу выполненной слишком рано.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-context-management">6. Context management</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/context-management">Первоисточник</a></p>
+<p>Всё, что Claude прочитал или запустил, занимает место в контексте. Три команды:</p>
+<pre class="sketch-src">compare
+/compact | сжать посреди фичи; память о сделанном остаётся; могут потеряться детали
+!/clear | начать с нуля; для новой фичи; чтобы старое не влияло</pre>
+<p><code>/context</code> показывает, что именно занимает место. То, что должно жить между сессиями, — в CLAUDE.md.</p>
+<p>Ещё два совета: выключать MCP-серверы, которыми не пользуешься (их инструменты занимают контекст), и отдавать исследование subagent’ам — назад возвращается только итог.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-code-review">7. Code review</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/code-review">Первоисточник</a></p>
+<p>Изменения проверяй дважды: сначала сам читаешь diff (<code>/diff</code>), потом просишь review с чистого контекста (<code>/code-review</code>, можно с <code>low</code> или <code>high</code>).</p>
+<p>На что смотреть: изменения, которых не просили; ослабленные тесты; новые пакеты или захардкоженные значения. Каждую находку — в одну из трёх кучек: исправить сейчас, спросить почему, оставить.</p>
+<p><code>/rewind</code> (или дважды Esc) откатывает правки Claude, но не то, что поменяли shell-команды, например установка пакетов.</p>
+<ul>
+<li><strong>Проверка</strong> · «Ослабленный тест» — самое коварное. Агент, которому нужен зелёный результат, может поменять не код, а ожидание в тесте.</li>
+</ul>
+<h2 id="customizing-claude-code">Customizing Claude Code</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-the-claudemd-file">8. The CLAUDE.md file</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/the-claude-md-file">Первоисточник</a></p>
+<p>CLAUDE.md лежит в корне проекта и читается в начале каждой сессии. Если его нет, Claude Code читает AGENTS.md.</p>
+<p>Что туда класть: команды (<code>pnpm dev</code>, <code>pnpm test</code>), стиль кода, важные договорённости. Импорт другого файла — <code>@README.md</code>, но он тоже грузится каждый раз, так что импортируй только то, что нужно всегда.</p>
+<p>Совет курса: начни без CLAUDE.md, потом запусти <code>/init</code> и добавляй туда исправления, которые приходится повторять.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-subagents">9. Subagents</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/subagents">Первоисточник</a></p>
+<p>Subagent работает в собственном контексте и возвращает главному агенту только итог. Создать проще всего просьбой: «создай в .claude/agents/ subagent code-reviewer, который ищет баги и проблемы с читаемостью, только для чтения».</p>
+<p>Проектные — в <code>.claude/agents/</code>, личные — в <code>~/.claude/agents/</code>. Подробно — в <a href="/atlas/notes/claude-academy/courses/introduction-to-subagents">Introduction to subagents</a>.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-skills">10. Skills</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/skills">Первоисточник</a></p>
+<p>Skill — инструкция в <code>SKILL.md</code>, которую Claude берёт, когда запрос подходит под описание. Сначала грузятся только название и описание.</p>
+<pre class="sketch-src">compare
+CLAUDE.md | грузится всегда; общие правила проекта
+!Skill | грузится, когда нужен; конкретная процедура</pre>
+<p>Кастомные команды слили со skills: <code>/name</code> запускает и то, и другое. Чтобы Claude не запускал skill сам, добавь <code>disable-model-invocation: true</code>. Подробно — в <a href="/atlas/notes/claude-academy/courses/introduction-to-agent-skills">Introduction to agent skills</a>.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-mcp">11. MCP</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/mcp">Первоисточник</a></p>
+<p>MCP подключает к Claude Code внешние инструменты: Linear для задач, Context7 для свежей документации. Добавить — <code>claude mcp add</code>, состояние — <code>/mcp</code>.</p>
+<p>Три уровня: локально (этот проект, только ты), для пользователя (все проекты), для проекта (<code>.mcp.json</code> в git).</p>
+<p>Интересная мысль курса: CLI вроде <code>gh</code> или <code>aws</code> часто экономнее MCP-сервера, потому что подключённый сервер занимает контекст даже без использования. Tool search по умолчанию включён и прячет полные описания инструментов, пока они не нужны.</p>
+<ul>
+<li><strong>Применение</strong> · Для GitHub попробую <code>gh</code> вместо MCP-сервера: по курсу, CLI экономит контекст, потому что подключённый сервер занимает его даже без использования.</li>
+</ul>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-hooks">12. Hooks</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-101/hooks">Первоисточник</a></p>
+<p>Hook — команда, которая срабатывает на событие. В отличие от CLAUDE.md, она выполняется всегда. Примеры: автоформатирование, лог команд, блокировка опасных действий, уведомления.</p>
+<p>Пример из курса: после каждого Edit или Write запускать prettier на изменённый файл.</p>
+<p>Коды выхода для PreToolUse:</p>
+<pre class="sketch-src">flow
+0: действие идёт дальше
+!2: действие заблокировано, stderr идёт к Claude
+другое: ошибка, но действие не блокируется</pre>
+<ul>
+<li><strong>Проверка</strong> · Hook на Edit|Write не видит изменений, сделанных через <code>sed</code> в shell. Если правило критичное, его нужно дублировать в CI.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<p>Официальный quiz есть, после него бейдж. Дальше — <a href="/atlas/notes/claude-academy/courses/claude-code-in-action">Claude Code in Action</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-code-101.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#what-is-claude-code" data-astro-cid-iyxugrip>What is Claude Code?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-is-claude-code" data-astro-cid-iyxugrip>1. What is Claude Code?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-how-claude-code-works" data-astro-cid-iyxugrip>2. How Claude Code works</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#your-first-prompt" data-astro-cid-iyxugrip>Your first prompt</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-installing-claude-code" data-astro-cid-iyxugrip>3. Installing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-your-first-prompt" data-astro-cid-iyxugrip>4. Your first prompt</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#daily-workflows" data-astro-cid-iyxugrip>Daily workflows</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-the-explore--plan--code--commit-workflow" data-astro-cid-iyxugrip>5. The explore → plan → code → commit workflow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-context-management" data-astro-cid-iyxugrip>6. Context management</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-code-review" data-astro-cid-iyxugrip>7. Code review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#customizing-claude-code" data-astro-cid-iyxugrip>Customizing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-the-claudemd-file" data-astro-cid-iyxugrip>8. The CLAUDE.md file</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-subagents" data-astro-cid-iyxugrip>9. Subagents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-skills" data-astro-cid-iyxugrip>10. Skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-mcp" data-astro-cid-iyxugrip>11. MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-hooks" data-astro-cid-iyxugrip>12. Hooks</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

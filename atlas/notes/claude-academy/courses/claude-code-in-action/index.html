@@ -1,0 +1,647 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Claude Code in action</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#steer-the-work" data-astro-cid-iyxugrip>Steer the work</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-steering-long-sessions" data-astro-cid-iyxugrip>1. Steering long sessions</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#configure-claude" data-astro-cid-iyxugrip>Configure Claude</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-a-claudemd-that-follows" data-astro-cid-iyxugrip>2. A CLAUDE.md that follows</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-verification-skills" data-astro-cid-iyxugrip>3. Verification skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-permission-modes" data-astro-cid-iyxugrip>4. Permission modes</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-hooks" data-astro-cid-iyxugrip>5. Hooks</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#automate-repeat-work" data-astro-cid-iyxugrip>Automate repeat work</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-scheduled-tasks-and-headless" data-astro-cid-iyxugrip>6. Scheduled tasks and headless</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-github-actions-and-code-review" data-astro-cid-iyxugrip>7. GitHub Actions and Code Review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#verify-and-share" data-astro-cid-iyxugrip>Verify and share</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-trust-it-verifying-unsupervised-runs" data-astro-cid-iyxugrip>8. Trust it: Verifying unsupervised runs</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-plugins" data-astro-cid-iyxugrip>9. Plugins</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="claude-code-in-action">Claude Code in action</h1>
+<p>9 уроків · 60 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action">Сторінка курсу</a></p>
+<p>Друга сходинка після <a href="/atlas/notes/claude-academy/courses/claude-code-101">Claude Code 101</a>. Тут уже не «як почати», а як працювати довго, налаштувати Claude під команду, автоматизувати повторювану роботу і довіряти тому, що він зробив без тебе.</p>
+<p>Головна думка, яка проходить через увесь курс:</p>
+<pre class="sketch-src">ladder
+CLAUDE.md: порада
+Skill: процедура
+!Hook: код, який не пропустиш
+# що важливіше правило, то вище воно має стояти</pre>
+<h2 id="steer-the-work">Steer the work</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-steering-long-sessions">1. Steering long sessions</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions">Першоджерело</a></p>
+<p>Довга сесія — це спершу правильно поставити задачу, а потім підправляти по ходу. Інструменти:</p>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Навіщо</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan mode</td>
+<td>дослідити без правок і уважно прочитати план</td>
+</tr>
+<tr>
+<td><code>/compact Focus on ...</code></td>
+<td>стиснути, але сказати, що зберегти</td>
+</tr>
+<tr>
+<td>Esc двічі</td>
+<td>rewind: повернутись до будь-якого свого повідомлення</td>
+</tr>
+<tr>
+<td><code>/goal умова</code></td>
+<td>працювати, поки умова не виконається</td>
+</tr>
+<tr>
+<td><code>/loop</code></td>
+<td>повторювати за розкладом</td>
+</tr>
+<tr>
+<td><code>claude --worktree назва</code></td>
+<td>паралельна сесія в окремій копії репо</td>
+</tr>
+</tbody>
+</table>
+<p>Нюанс <code>/goal</code>: перевірка читає тільки транскрипт, тому умова має бути видна з виводу. «Усі тести в src/billing проходять» — так. «Код став кращим» — ні.</p>
+<p><code>.worktreeinclude</code> у корені репо — список ігнорованих git файлів (наприклад <code>.env</code>), які треба скопіювати в кожен worktree.</p>
+<ul>
+<li><strong>Перевірка</strong> · <code>/compact</code> без підказки може викинути саме те, що важливо. Перед стисканням варто прямо сказати, що лишити: критерії приймання, що вже пробували і не спрацювало, відкриті питання.</li>
+</ul>
+<h2 id="configure-claude">Configure Claude</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-a-claudemd-that-follows">2. A CLAUDE.md that follows</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows">Першоджерело</a></p>
+<p>CLAUDE.md — порада, а не налаштування, яке хтось примусово виконує. Тому коротко. Тверді правила на кшталт «ніколи не пушити в main» — у hook.</p>
+<p>Чотири місця, усі вантажаться на старті: політика компанії, користувацький <code>~/.claude/CLAUDE.md</code>, проєктний (у git) і локальний <code>CLAUDE.local.md</code> (додати в <code>.gitignore</code>).</p>
+<p>Як писати правила, щоб їх виконували:</p>
+<pre class="sketch-src">compare
+Погано | «дотримуйся best practices»; «не використовуй default export»; IMPORTANT, YOU MUST
+!Добре | «нові API-маршрути в src/api/handlers, по одному на файл»; «named exports, а не default»; спокійний конкретний тон</pre>
+<p>Правило має бути перевіряним і називати, <strong>що робити замість</strong>.</p>
+<p>Імпорти (<code>@.claude/conventions/code-style.md</code>) розгортаються на старті повністю: файл стає охайнішим, але контекст не економиться.</p>
+<p>Коли Claude помилився — це баг-репорт: попроси його самого дописати правило.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-verification-skills">3. Verification skills</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/verification-skills">Першоджерело</a></p>
+<p>Перший skill, який варто зробити, — перевірочний. Спрацьовує після змін: запускає тести, читає diff, перевіряє, що жоден тест не ослабили, і звітує «пройшло / не пройшло» з доказами.</p>
+<p>Будова skill: <code>SKILL.md</code> з назвою, описом-тригером і процедурою. Важкі матеріали — в окремих файлах (<code>reference.md</code>), які Claude читає лише за потреби. Скрипти (<code>check.sh</code>) виконуються, а не вантажаться в контекст.</p>
+<p>Правило: якщо ти двічі набрав ту саму багатокрокову інструкцію — це має бути skill.</p>
+<ul>
+<li><strong>Застосування</strong> · Перевірку міграцій зроблю саме таким skill: тести, diff, «чи не чіпали старі міграції», звіт.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-permission-modes">4. Permission modes</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/permission-modes">Першоджерело</a></p>
+<p>Шість режимів:</p>
+<pre class="sketch-src">ladder
+Manual: питає про все, крім читання
+Accept edits: правки й прості команди
+Plan: тільки досліджує
+Auto: класифікатор переглядає дії
+Don't ask: усе, що потребує питання, — відмова
+!Bypass: без питань, лише в ізольованому контейнері</pre>
+<p>Auto блокує деплой на прод, міграції, force push, <code>curl | sh</code>, відправку чутливих даних назовні і знищення наявних файлів. Але дозволяє локальні правки й push у будь-яку гілку, навіть основну.</p>
+<p>Важливо: класифікатор перевіряє намір, а не правильність. Тому курс радить ставити разом з auto stop-hook, який запускає тести. Для запусків без людини — <code>--permission-mode dontAsk</code>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Auto пустить push у main. Якщо для проєкту це критично, правило має бути в hook або в branch protection, а не в надії на класифікатор.</li>
+</ul>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-hooks">5. Hooks</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/hooks">Першоджерело</a></p>
+<p>Hook — код, який спрацьовує в конкретній точці циклу Claude. Налаштовується в <code>.claude/settings.json</code>: подія, matcher, команда. Подій близько 30, головні — PreToolUse, PostToolUse, Stop, SessionStart, PreCompact.</p>
+<p>Приклад з курсу — ховати секрети перед виконанням команди:</p>
+<pre class="sketch-src">flow
+Claude хоче запустити команду
+PreToolUse-hook шукає sk_live_...
+!Замінює на REDACTED і питає людину</pre>
+<p>Корисні деталі:</p>
+<ul>
+<li>
+<p>блокувати може тільки hook <strong>перед</strong> дією; exit 2 блокує, exit 1 — ні;</p>
+</li>
+<li>
+<p><code>updatedInput</code> замінює весь вхід, а не одне поле;</p>
+</li>
+<li>
+<p>hook на SessionStart з matcher <code>compact</code> і <code>git status --short</code> повертає контекст після стискання.</p>
+</li>
+<li>
+<p><strong>Перевірка</strong> · Зламаний hook зазвичай нічого не блокує. Тобто помилка в скрипті тихо вимикає захист. Тестувати треба і «правило спрацювало», і «скрипт упав».</p>
+</li>
+</ul>
+<h2 id="automate-repeat-work">Automate repeat work</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-scheduled-tasks-and-headless">6. Scheduled tasks and headless</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/routines-and-headless">Першоджерело</a></p>
+<p>Два способи запускати Claude без тебе:</p>
+<pre class="sketch-src">compare
+Хмарні scheduled tasks | промпт + репо + конектори + тригер; cron, HTTP POST або подія GitHub; щонайчастіше раз на годину
+!Headless: claude -p | у скрипті чи CI; --output-format json; --resume для багатьох кроків</pre>
+<p>Хмарні задачі стартують зі свіжого клону основної гілки й пушать у гілку <code>claude/...</code>. Створити — <code>/schedule daily dependency audit at 9am</code>.</p>
+<p>Важлива пастка: <code>--bare</code> пропускає hooks, skills, plugins, MCP і CLAUDE.md. Навіть hooks з <code>--settings</code> не спрацюють. Плюс bare потребує <code>ANTHROPIC_API_KEY</code>.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-github-actions-and-code-review">7. GitHub Actions and Code Review</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/github-actions-and-code-review">Першоджерело</a></p>
+<p>Два шляхи до review у GitHub:</p>
+<pre class="sketch-src">compare
+Code Review (сервіс) | для Team і Enterprise; коментарі з важливістю й фіксом; не апрувить і не блокує
+!claude-code-action | свій workflow у CI; реагує на @claude або подію; повний контроль через claude_args</pre>
+<p>Локально — <code>/code-review</code>, з <code>--fix</code> застосовує знахідки. Action ставиться через <code>/install-github-app</code>.</p>
+<p>Приклад щоденного звіту: cron <code>0 9 * * *</code>, <code>--permission-mode dontAsk</code> і дозволені лише два інструменти GitHub на читання. Такі запуски не коментують, результат — у лозі Actions.</p>
+<p><code>--max-turns</code> обмежує цикл. Курс попереджає: навіть мала зміна може зайняти більше п’яти кроків.</p>
+<h2 id="verify-and-share">Verify and share</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-trust-it-verifying-unsupervised-runs">8. Trust it: Verifying unsupervised runs</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs">Першоджерело</a></p>
+<p>Що менше ти дивився, то ретельніше перевіряєш.</p>
+<pre class="sketch-src">checklist
+Auto, а не bypass
+!Спершу diff, а не підсумок Claude
+Файли поза планом — окремо
+Stop-hook не дає закінчити, поки тести червоні
+Свіжа сесія без пам'яті рев'юїть зміни</pre>
+<p>Headless-запуски перевіряй за JSON-результатом і кодом виходу, а не за текстом.</p>
+<ul>
+<li><strong>Застосування</strong> · Пункт «файли поза планом» додам у свій release-звіт: список змінених файлів, яких не було в plan.md.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-plugins">9. Plugins</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/plugins">Першоджерело</a></p>
+<p>Plugin пакує skills, subagents, hooks і MCP-конфіги, щоб поділитись ними. Встановлення: <code>/plugin install github@claude-plugins-official</code>, своє джерело для команди — <code>/plugin marketplace add org/repo</code>.</p>
+<p>Структура: <code>.claude-plugin/plugin.json</code>, <code>skills/</code>, <code>agents/</code>, <code>hooks/hooks.json</code>, <code>.mcp.json</code>. Шляхи в hooks міняються з <code>${CLAUDE_PROJECT_DIR}</code> на <code>${CLAUDE_PLUGIN_ROOT}</code>. Тест — <code>claude --plugin-dir ./папка</code>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Hooks плагіна працюють з твоїми правами і додаються до твоїх. Курс прямо каже: читай plugin перед встановленням. І поки не прибрав старі копії hooks, кожен спрацює двічі.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<p>Офіційний quiz є, після нього бейдж. Короткий конспект із моїм планом практики — <a href="/atlas/notes/notes/01-claude-code">Claude Code in Action, коротко</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-code-in-action.md</code></p></article></div><template data-body="uk" data-title="Claude Code in action" data-astro-cid-iyxugrip><h1 id="claude-code-in-action">Claude Code in action</h1>
+<p>9 уроків · 60 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action">Сторінка курсу</a></p>
+<p>Друга сходинка після <a href="/atlas/notes/claude-academy/courses/claude-code-101">Claude Code 101</a>. Тут уже не «як почати», а як працювати довго, налаштувати Claude під команду, автоматизувати повторювану роботу і довіряти тому, що він зробив без тебе.</p>
+<p>Головна думка, яка проходить через увесь курс:</p>
+<pre class="sketch-src">ladder
+CLAUDE.md: порада
+Skill: процедура
+!Hook: код, який не пропустиш
+# що важливіше правило, то вище воно має стояти</pre>
+<h2 id="steer-the-work">Steer the work</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-steering-long-sessions">1. Steering long sessions</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions">Першоджерело</a></p>
+<p>Довга сесія — це спершу правильно поставити задачу, а потім підправляти по ходу. Інструменти:</p>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Навіщо</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan mode</td>
+<td>дослідити без правок і уважно прочитати план</td>
+</tr>
+<tr>
+<td><code>/compact Focus on ...</code></td>
+<td>стиснути, але сказати, що зберегти</td>
+</tr>
+<tr>
+<td>Esc двічі</td>
+<td>rewind: повернутись до будь-якого свого повідомлення</td>
+</tr>
+<tr>
+<td><code>/goal умова</code></td>
+<td>працювати, поки умова не виконається</td>
+</tr>
+<tr>
+<td><code>/loop</code></td>
+<td>повторювати за розкладом</td>
+</tr>
+<tr>
+<td><code>claude --worktree назва</code></td>
+<td>паралельна сесія в окремій копії репо</td>
+</tr>
+</tbody>
+</table>
+<p>Нюанс <code>/goal</code>: перевірка читає тільки транскрипт, тому умова має бути видна з виводу. «Усі тести в src/billing проходять» — так. «Код став кращим» — ні.</p>
+<p><code>.worktreeinclude</code> у корені репо — список ігнорованих git файлів (наприклад <code>.env</code>), які треба скопіювати в кожен worktree.</p>
+<ul>
+<li><strong>Перевірка</strong> · <code>/compact</code> без підказки може викинути саме те, що важливо. Перед стисканням варто прямо сказати, що лишити: критерії приймання, що вже пробували і не спрацювало, відкриті питання.</li>
+</ul>
+<h2 id="configure-claude">Configure Claude</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-a-claudemd-that-follows">2. A CLAUDE.md that follows</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows">Першоджерело</a></p>
+<p>CLAUDE.md — порада, а не налаштування, яке хтось примусово виконує. Тому коротко. Тверді правила на кшталт «ніколи не пушити в main» — у hook.</p>
+<p>Чотири місця, усі вантажаться на старті: політика компанії, користувацький <code>~/.claude/CLAUDE.md</code>, проєктний (у git) і локальний <code>CLAUDE.local.md</code> (додати в <code>.gitignore</code>).</p>
+<p>Як писати правила, щоб їх виконували:</p>
+<pre class="sketch-src">compare
+Погано | «дотримуйся best practices»; «не використовуй default export»; IMPORTANT, YOU MUST
+!Добре | «нові API-маршрути в src/api/handlers, по одному на файл»; «named exports, а не default»; спокійний конкретний тон</pre>
+<p>Правило має бути перевіряним і називати, <strong>що робити замість</strong>.</p>
+<p>Імпорти (<code>@.claude/conventions/code-style.md</code>) розгортаються на старті повністю: файл стає охайнішим, але контекст не економиться.</p>
+<p>Коли Claude помилився — це баг-репорт: попроси його самого дописати правило.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-verification-skills">3. Verification skills</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/verification-skills">Першоджерело</a></p>
+<p>Перший skill, який варто зробити, — перевірочний. Спрацьовує після змін: запускає тести, читає diff, перевіряє, що жоден тест не ослабили, і звітує «пройшло / не пройшло» з доказами.</p>
+<p>Будова skill: <code>SKILL.md</code> з назвою, описом-тригером і процедурою. Важкі матеріали — в окремих файлах (<code>reference.md</code>), які Claude читає лише за потреби. Скрипти (<code>check.sh</code>) виконуються, а не вантажаться в контекст.</p>
+<p>Правило: якщо ти двічі набрав ту саму багатокрокову інструкцію — це має бути skill.</p>
+<ul>
+<li><strong>Застосування</strong> · Перевірку міграцій зроблю саме таким skill: тести, diff, «чи не чіпали старі міграції», звіт.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-permission-modes">4. Permission modes</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/permission-modes">Першоджерело</a></p>
+<p>Шість режимів:</p>
+<pre class="sketch-src">ladder
+Manual: питає про все, крім читання
+Accept edits: правки й прості команди
+Plan: тільки досліджує
+Auto: класифікатор переглядає дії
+Don't ask: усе, що потребує питання, — відмова
+!Bypass: без питань, лише в ізольованому контейнері</pre>
+<p>Auto блокує деплой на прод, міграції, force push, <code>curl | sh</code>, відправку чутливих даних назовні і знищення наявних файлів. Але дозволяє локальні правки й push у будь-яку гілку, навіть основну.</p>
+<p>Важливо: класифікатор перевіряє намір, а не правильність. Тому курс радить ставити разом з auto stop-hook, який запускає тести. Для запусків без людини — <code>--permission-mode dontAsk</code>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Auto пустить push у main. Якщо для проєкту це критично, правило має бути в hook або в branch protection, а не в надії на класифікатор.</li>
+</ul>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-hooks">5. Hooks</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/hooks">Першоджерело</a></p>
+<p>Hook — код, який спрацьовує в конкретній точці циклу Claude. Налаштовується в <code>.claude/settings.json</code>: подія, matcher, команда. Подій близько 30, головні — PreToolUse, PostToolUse, Stop, SessionStart, PreCompact.</p>
+<p>Приклад з курсу — ховати секрети перед виконанням команди:</p>
+<pre class="sketch-src">flow
+Claude хоче запустити команду
+PreToolUse-hook шукає sk_live_...
+!Замінює на REDACTED і питає людину</pre>
+<p>Корисні деталі:</p>
+<ul>
+<li>
+<p>блокувати може тільки hook <strong>перед</strong> дією; exit 2 блокує, exit 1 — ні;</p>
+</li>
+<li>
+<p><code>updatedInput</code> замінює весь вхід, а не одне поле;</p>
+</li>
+<li>
+<p>hook на SessionStart з matcher <code>compact</code> і <code>git status --short</code> повертає контекст після стискання.</p>
+</li>
+<li>
+<p><strong>Перевірка</strong> · Зламаний hook зазвичай нічого не блокує. Тобто помилка в скрипті тихо вимикає захист. Тестувати треба і «правило спрацювало», і «скрипт упав».</p>
+</li>
+</ul>
+<h2 id="automate-repeat-work">Automate repeat work</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-scheduled-tasks-and-headless">6. Scheduled tasks and headless</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/routines-and-headless">Першоджерело</a></p>
+<p>Два способи запускати Claude без тебе:</p>
+<pre class="sketch-src">compare
+Хмарні scheduled tasks | промпт + репо + конектори + тригер; cron, HTTP POST або подія GitHub; щонайчастіше раз на годину
+!Headless: claude -p | у скрипті чи CI; --output-format json; --resume для багатьох кроків</pre>
+<p>Хмарні задачі стартують зі свіжого клону основної гілки й пушать у гілку <code>claude/...</code>. Створити — <code>/schedule daily dependency audit at 9am</code>.</p>
+<p>Важлива пастка: <code>--bare</code> пропускає hooks, skills, plugins, MCP і CLAUDE.md. Навіть hooks з <code>--settings</code> не спрацюють. Плюс bare потребує <code>ANTHROPIC_API_KEY</code>.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-github-actions-and-code-review">7. GitHub Actions and Code Review</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/github-actions-and-code-review">Першоджерело</a></p>
+<p>Два шляхи до review у GitHub:</p>
+<pre class="sketch-src">compare
+Code Review (сервіс) | для Team і Enterprise; коментарі з важливістю й фіксом; не апрувить і не блокує
+!claude-code-action | свій workflow у CI; реагує на @claude або подію; повний контроль через claude_args</pre>
+<p>Локально — <code>/code-review</code>, з <code>--fix</code> застосовує знахідки. Action ставиться через <code>/install-github-app</code>.</p>
+<p>Приклад щоденного звіту: cron <code>0 9 * * *</code>, <code>--permission-mode dontAsk</code> і дозволені лише два інструменти GitHub на читання. Такі запуски не коментують, результат — у лозі Actions.</p>
+<p><code>--max-turns</code> обмежує цикл. Курс попереджає: навіть мала зміна може зайняти більше п’яти кроків.</p>
+<h2 id="verify-and-share">Verify and share</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-trust-it-verifying-unsupervised-runs">8. Trust it: Verifying unsupervised runs</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs">Першоджерело</a></p>
+<p>Що менше ти дивився, то ретельніше перевіряєш.</p>
+<pre class="sketch-src">checklist
+Auto, а не bypass
+!Спершу diff, а не підсумок Claude
+Файли поза планом — окремо
+Stop-hook не дає закінчити, поки тести червоні
+Свіжа сесія без пам'яті рев'юїть зміни</pre>
+<p>Headless-запуски перевіряй за JSON-результатом і кодом виходу, а не за текстом.</p>
+<ul>
+<li><strong>Застосування</strong> · Пункт «файли поза планом» додам у свій release-звіт: список змінених файлів, яких не було в plan.md.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-plugins">9. Plugins</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/plugins">Першоджерело</a></p>
+<p>Plugin пакує skills, subagents, hooks і MCP-конфіги, щоб поділитись ними. Встановлення: <code>/plugin install github@claude-plugins-official</code>, своє джерело для команди — <code>/plugin marketplace add org/repo</code>.</p>
+<p>Структура: <code>.claude-plugin/plugin.json</code>, <code>skills/</code>, <code>agents/</code>, <code>hooks/hooks.json</code>, <code>.mcp.json</code>. Шляхи в hooks міняються з <code>${CLAUDE_PROJECT_DIR}</code> на <code>${CLAUDE_PLUGIN_ROOT}</code>. Тест — <code>claude --plugin-dir ./папка</code>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Hooks плагіна працюють з твоїми правами і додаються до твоїх. Курс прямо каже: читай plugin перед встановленням. І поки не прибрав старі копії hooks, кожен спрацює двічі.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<p>Офіційний quiz є, після нього бейдж. Короткий конспект із моїм планом практики — <a href="/atlas/notes/notes/01-claude-code">Claude Code in Action, коротко</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-code-in-action.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#steer-the-work" data-astro-cid-iyxugrip>Steer the work</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-steering-long-sessions" data-astro-cid-iyxugrip>1. Steering long sessions</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#configure-claude" data-astro-cid-iyxugrip>Configure Claude</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-a-claudemd-that-follows" data-astro-cid-iyxugrip>2. A CLAUDE.md that follows</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-verification-skills" data-astro-cid-iyxugrip>3. Verification skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-permission-modes" data-astro-cid-iyxugrip>4. Permission modes</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-hooks" data-astro-cid-iyxugrip>5. Hooks</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#automate-repeat-work" data-astro-cid-iyxugrip>Automate repeat work</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-scheduled-tasks-and-headless" data-astro-cid-iyxugrip>6. Scheduled tasks and headless</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-github-actions-and-code-review" data-astro-cid-iyxugrip>7. GitHub Actions and Code Review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#verify-and-share" data-astro-cid-iyxugrip>Verify and share</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-trust-it-verifying-unsupervised-runs" data-astro-cid-iyxugrip>8. Trust it: Verifying unsupervised runs</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-plugins" data-astro-cid-iyxugrip>9. Plugins</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template><template data-body="en" data-title="Claude Code in action" data-astro-cid-iyxugrip><h1 id="claude-code-in-action">Claude Code in action</h1>
+<p>9 lessons · 60 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action">Course page</a></p>
+<p>The next step after <a href="/atlas/notes/claude-academy/courses/claude-code-101">Claude Code 101</a>. It’s no longer “how to start” but how to work for long stretches, set Claude up for a team, automate repeat work, and trust what it did without you.</p>
+<p>The main idea running through the whole course:</p>
+<pre class="sketch-src">ladder
+CLAUDE.md: advice
+Skill: a procedure
+!Hook: code you can't skip
+# the more important the rule, the higher it should sit</pre>
+<h2 id="steer-the-work">Steer the work</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-steering-long-sessions">1. Steering long sessions</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions">Source</a></p>
+<p>A long session is about setting the task up right first and then steering along the way. Tools:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan mode</td>
+<td>research without edits and read the plan closely</td>
+</tr>
+<tr>
+<td><code>/compact Focus on ...</code></td>
+<td>compress, but say what to keep</td>
+</tr>
+<tr>
+<td>Esc twice</td>
+<td>rewind: go back to any of your messages</td>
+</tr>
+<tr>
+<td><code>/goal condition</code></td>
+<td>keep working until the condition holds</td>
+</tr>
+<tr>
+<td><code>/loop</code></td>
+<td>repeat on a schedule</td>
+</tr>
+<tr>
+<td><code>claude --worktree name</code></td>
+<td>a parallel session in a separate copy of the repo</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>/goal</code> nuance: the check only reads the transcript, so the condition must be visible from the output. “All tests in src/billing pass” — yes. “The code got better” — no.</p>
+<p><code>.worktreeinclude</code> at the repo root lists git-ignored files (such as <code>.env</code>) to copy into every worktree.</p>
+<ul>
+<li><strong>Check</strong> · <code>/compact</code> without a hint can throw away exactly what matters. Before compacting, say plainly what to keep: acceptance criteria, what was tried and failed, open questions.</li>
+</ul>
+<h2 id="configure-claude">Configure Claude</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-a-claudemd-that-follows">2. A CLAUDE.md that follows</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows">Source</a></p>
+<p>CLAUDE.md is advice, not a setting anyone enforces. So keep it short. Hard rules like “never push to main” go in a hook.</p>
+<p>Four locations, all loaded at launch: company policy, user <code>~/.claude/CLAUDE.md</code>, project (in git) and local <code>CLAUDE.local.md</code> (add it to <code>.gitignore</code>).</p>
+<p>How to write rules that get followed:</p>
+<pre class="sketch-src">compare
+Bad | "follow best practices"; "don't use default exports"; IMPORTANT, YOU MUST
+!Good | "new API routes in src/api/handlers, one per file"; "named exports, not default"; a calm, specific tone</pre>
+<p>A rule should be checkable and say <strong>what to do instead</strong>.</p>
+<p>Imports (<code>@.claude/conventions/code-style.md</code>) expand fully at launch: the file gets tidier, but no context is saved.</p>
+<p>When Claude makes a mistake, treat it as a bug report: ask it to write the rule itself.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-verification-skills">3. Verification skills</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/verification-skills">Source</a></p>
+<p>The first skill worth building is a verification one. It kicks in after changes: runs the tests, reads the diff, checks no test was weakened, and reports pass or fail with evidence.</p>
+<p>A skill’s structure: <code>SKILL.md</code> with a name, a trigger description and the procedure. Heavy material goes in separate files (<code>reference.md</code>) that Claude reads only when needed. Scripts (<code>check.sh</code>) are executed, not loaded into context.</p>
+<p>The rule: if you’ve typed the same multi-step instruction twice, it should be a skill.</p>
+<ul>
+<li><strong>Application</strong> · I’ll make my migration check exactly this kind of skill: tests, diff, “were old migrations touched”, report.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-permission-modes">4. Permission modes</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/permission-modes">Source</a></p>
+<p>Six modes:</p>
+<pre class="sketch-src">ladder
+Manual: asks about everything but reading
+Accept edits: edits and simple commands
+Plan: only researches
+Auto: a classifier reviews actions
+Don't ask: anything that needs a question is denied
+!Bypass: no questions, only in an isolated container</pre>
+<p>Auto blocks production deploys, migrations, force pushes, <code>curl | sh</code>, sending sensitive data out and destroying existing files. But it allows local edits and pushes to any branch, even the main one.</p>
+<p>Important: the classifier checks intent, not correctness. That’s why the course pairs auto with a stop hook that runs tests. For runs with no person around: <code>--permission-mode dontAsk</code>.</p>
+<ul>
+<li><strong>Check</strong> · Auto will let a push to main through. If that’s critical for the project, the rule belongs in a hook or branch protection, not in hoping the classifier catches it.</li>
+</ul>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-hooks">5. Hooks</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/hooks">Source</a></p>
+<p>A hook is code that fires at a specific point in Claude’s loop. It’s set up in <code>.claude/settings.json</code>: event, matcher, command. There are about 30 events; the main ones are PreToolUse, PostToolUse, Stop, SessionStart, PreCompact.</p>
+<p>The course’s example: hide secrets before a command runs.</p>
+<pre class="sketch-src">flow
+Claude wants to run a command
+PreToolUse hook looks for sk_live_...
+!Replaces it with REDACTED and asks the person</pre>
+<p>Useful details:</p>
+<ul>
+<li>
+<p>only a hook <strong>before</strong> an action can block it; exit 2 blocks, exit 1 doesn’t;</p>
+</li>
+<li>
+<p><code>updatedInput</code> replaces the whole input, not one field;</p>
+</li>
+<li>
+<p>a SessionStart hook with matcher <code>compact</code> and <code>git status --short</code> restores context after compaction.</p>
+</li>
+<li>
+<p><strong>Check</strong> · A broken hook usually blocks nothing. So a bug in the script quietly switches the protection off. Test both “the rule fired” and “the script crashed”.</p>
+</li>
+</ul>
+<h2 id="automate-repeat-work">Automate repeat work</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-scheduled-tasks-and-headless">6. Scheduled tasks and headless</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/routines-and-headless">Source</a></p>
+<p>Two ways to run Claude without you:</p>
+<pre class="sketch-src">compare
+Cloud scheduled tasks | prompt + repo + connectors + trigger; cron, HTTP POST or a GitHub event; at most once an hour
+!Headless: claude -p | in a script or CI; --output-format json; --resume for many steps</pre>
+<p>Cloud tasks start from a fresh clone of the main branch and push to a <code>claude/...</code> branch. Create one with <code>/schedule daily dependency audit at 9am</code>.</p>
+<p>An important trap: <code>--bare</code> skips hooks, skills, plugins, MCP and CLAUDE.md. Even hooks passed via <code>--settings</code> won’t run. And bare needs <code>ANTHROPIC_API_KEY</code>.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-github-actions-and-code-review">7. GitHub Actions and Code Review</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/github-actions-and-code-review">Source</a></p>
+<p>Two paths to review on GitHub:</p>
+<pre class="sketch-src">compare
+Code Review (service) | for Team and Enterprise; comments with severity and a fix; doesn't approve or block
+!claude-code-action | your own CI workflow; reacts to @claude or an event; full control via claude_args</pre>
+<p>Locally: <code>/code-review</code>, and with <code>--fix</code> it applies the findings. The action is set up with <code>/install-github-app</code>.</p>
+<p>A daily report example: cron <code>0 9 * * *</code>, <code>--permission-mode dontAsk</code> and only two read-only GitHub tools allowed. These runs don’t comment; the result is in the Actions log.</p>
+<p><code>--max-turns</code> caps the loop. The course warns that even a small change can take more than five turns.</p>
+<h2 id="verify-and-share">Verify and share</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-trust-it-verifying-unsupervised-runs">8. Trust it: Verifying unsupervised runs</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs">Source</a></p>
+<p>The less you watched, the more carefully you check.</p>
+<pre class="sketch-src">checklist
+Auto, not bypass
+!The diff first, not Claude's summary
+Files outside the plan, separately
+A stop hook won't end the turn while tests are red
+A fresh session with no memory reviews the changes</pre>
+<p>Check headless runs by the JSON result and exit code, not by the text.</p>
+<ul>
+<li><strong>Application</strong> · I’ll add “files outside the plan” to my release report: the list of changed files that weren’t in plan.md.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-plugins">9. Plugins</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/plugins">Source</a></p>
+<p>A plugin bundles skills, subagents, hooks and MCP configs so you can share them. Install with <code>/plugin install github@claude-plugins-official</code>; a team’s own source is <code>/plugin marketplace add org/repo</code>.</p>
+<p>Layout: <code>.claude-plugin/plugin.json</code>, <code>skills/</code>, <code>agents/</code>, <code>hooks/hooks.json</code>, <code>.mcp.json</code>. Paths in hooks change from <code>${CLAUDE_PROJECT_DIR}</code> to <code>${CLAUDE_PLUGIN_ROOT}</code>. Test with <code>claude --plugin-dir ./folder</code>.</p>
+<ul>
+<li><strong>Check</strong> · A plugin’s hooks run with your privileges and stack on top of yours. The course says it plainly: read a plugin before installing it. And until you remove the old copies of the hooks, each will fire twice.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<p>There’s an official quiz, and a badge after it. A short note with my practice plan: <a href="/atlas/notes/notes/01-claude-code">Claude Code in Action, short</a>.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-code-in-action.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#steer-the-work" data-astro-cid-iyxugrip>Steer the work</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-steering-long-sessions" data-astro-cid-iyxugrip>1. Steering long sessions</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#configure-claude" data-astro-cid-iyxugrip>Configure Claude</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-a-claudemd-that-follows" data-astro-cid-iyxugrip>2. A CLAUDE.md that follows</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-verification-skills" data-astro-cid-iyxugrip>3. Verification skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-permission-modes" data-astro-cid-iyxugrip>4. Permission modes</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-hooks" data-astro-cid-iyxugrip>5. Hooks</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#automate-repeat-work" data-astro-cid-iyxugrip>Automate repeat work</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-scheduled-tasks-and-headless" data-astro-cid-iyxugrip>6. Scheduled tasks and headless</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-github-actions-and-code-review" data-astro-cid-iyxugrip>7. GitHub Actions and Code Review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#verify-and-share" data-astro-cid-iyxugrip>Verify and share</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-trust-it-verifying-unsupervised-runs" data-astro-cid-iyxugrip>8. Trust it: Verifying unsupervised runs</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-plugins" data-astro-cid-iyxugrip>9. Plugins</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template><template data-body="ru" data-title="Claude Code in action" data-astro-cid-iyxugrip><h1 id="claude-code-in-action">Claude Code in action</h1>
+<p>9 уроков · 60 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action">Страница курса</a></p>
+<p>Вторая ступенька после <a href="/atlas/notes/claude-academy/courses/claude-code-101">Claude Code 101</a>. Тут уже не «как начать», а как работать долго, настроить Claude под команду, автоматизировать повторяющуюся работу и доверять тому, что он сделал без тебя.</p>
+<p>Главная мысль, которая проходит через весь курс:</p>
+<pre class="sketch-src">ladder
+CLAUDE.md: совет
+Skill: процедура
+!Hook: код, который не пропустишь
+# чем важнее правило, тем выше оно должно стоять</pre>
+<h2 id="steer-the-work">Steer the work</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-steering-long-sessions">1. Steering long sessions</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions">Первоисточник</a></p>
+<p>Долгая сессия — это сначала правильно поставить задачу, а потом подправлять по ходу. Инструменты:</p>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan mode</td>
+<td>исследовать без правок и внимательно прочитать план</td>
+</tr>
+<tr>
+<td><code>/compact Focus on ...</code></td>
+<td>сжать, но сказать, что сохранить</td>
+</tr>
+<tr>
+<td>Esc дважды</td>
+<td>rewind: вернуться к любому своему сообщению</td>
+</tr>
+<tr>
+<td><code>/goal условие</code></td>
+<td>работать, пока условие не выполнится</td>
+</tr>
+<tr>
+<td><code>/loop</code></td>
+<td>повторять по расписанию</td>
+</tr>
+<tr>
+<td><code>claude --worktree имя</code></td>
+<td>параллельная сессия в отдельной копии репо</td>
+</tr>
+</tbody>
+</table>
+<p>Нюанс <code>/goal</code>: проверка читает только транскрипт, поэтому условие должно быть видно из вывода. «Все тесты в src/billing проходят» — да. «Код стал лучше» — нет.</p>
+<p><code>.worktreeinclude</code> в корне репо — список игнорируемых git файлов (например <code>.env</code>), которые нужно скопировать в каждый worktree.</p>
+<ul>
+<li><strong>Проверка</strong> · <code>/compact</code> без подсказки может выбросить именно то, что важно. Перед сжатием стоит прямо сказать, что оставить: критерии приёмки, что уже пробовали и не сработало, открытые вопросы.</li>
+</ul>
+<h2 id="configure-claude">Configure Claude</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-a-claudemd-that-follows">2. A CLAUDE.md that follows</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows">Первоисточник</a></p>
+<p>CLAUDE.md — совет, а не настройка, которую кто-то принудительно выполняет. Поэтому коротко. Жёсткие правила вроде «никогда не пушить в main» — в hook.</p>
+<p>Четыре места, все грузятся на старте: политика компании, пользовательский <code>~/.claude/CLAUDE.md</code>, проектный (в git) и локальный <code>CLAUDE.local.md</code> (добавить в <code>.gitignore</code>).</p>
+<p>Как писать правила, чтобы их выполняли:</p>
+<pre class="sketch-src">compare
+Плохо | «следуй best practices»; «не используй default export»; IMPORTANT, YOU MUST
+!Хорошо | «новые API-маршруты в src/api/handlers, по одному на файл»; «named exports, а не default»; спокойный конкретный тон</pre>
+<p>Правило должно быть проверяемым и называть, <strong>что делать вместо</strong>.</p>
+<p>Импорты (<code>@.claude/conventions/code-style.md</code>) разворачиваются на старте полностью: файл становится аккуратнее, но контекст не экономится.</p>
+<p>Когда Claude ошибся — это баг-репорт: попроси его самого дописать правило.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-verification-skills">3. Verification skills</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/verification-skills">Первоисточник</a></p>
+<p>Первый skill, который стоит сделать, — проверочный. Срабатывает после изменений: запускает тесты, читает diff, проверяет, что ни один тест не ослабили, и докладывает «прошло / не прошло» с доказательствами.</p>
+<p>Устройство skill: <code>SKILL.md</code> с названием, описанием-триггером и процедурой. Тяжёлые материалы — в отдельных файлах (<code>reference.md</code>), которые Claude читает только при необходимости. Скрипты (<code>check.sh</code>) выполняются, а не грузятся в контекст.</p>
+<p>Правило: если ты дважды набрал одну и ту же многошаговую инструкцию — это должен быть skill.</p>
+<ul>
+<li><strong>Применение</strong> · Проверку миграций сделаю именно таким skill: тесты, diff, «не трогали ли старые миграции», отчёт.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-permission-modes">4. Permission modes</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/permission-modes">Первоисточник</a></p>
+<p>Шесть режимов:</p>
+<pre class="sketch-src">ladder
+Manual: спрашивает обо всём, кроме чтения
+Accept edits: правки и простые команды
+Plan: только исследует
+Auto: классификатор просматривает действия
+Don't ask: всё, что требует вопроса, — отказ
+!Bypass: без вопросов, только в изолированном контейнере</pre>
+<p>Auto блокирует деплой на прод, миграции, force push, <code>curl | sh</code>, отправку чувствительных данных наружу и уничтожение существующих файлов. Но разрешает локальные правки и push в любую ветку, даже основную.</p>
+<p>Важно: классификатор проверяет намерение, а не правильность. Поэтому курс советует ставить вместе с auto stop-hook, который запускает тесты. Для запусков без человека — <code>--permission-mode dontAsk</code>.</p>
+<ul>
+<li><strong>Проверка</strong> · Auto пропустит push в main. Если для проекта это критично, правило должно быть в hook или в branch protection, а не в надежде на классификатор.</li>
+</ul>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-hooks">5. Hooks</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/hooks">Первоисточник</a></p>
+<p>Hook — код, который срабатывает в конкретной точке цикла Claude. Настраивается в <code>.claude/settings.json</code>: событие, matcher, команда. Событий около 30, главные — PreToolUse, PostToolUse, Stop, SessionStart, PreCompact.</p>
+<p>Пример из курса — прятать секреты перед выполнением команды:</p>
+<pre class="sketch-src">flow
+Claude хочет запустить команду
+PreToolUse-hook ищет sk_live_...
+!Заменяет на REDACTED и спрашивает человека</pre>
+<p>Полезные детали:</p>
+<ul>
+<li>
+<p>блокировать может только hook <strong>перед</strong> действием; exit 2 блокирует, exit 1 — нет;</p>
+</li>
+<li>
+<p><code>updatedInput</code> заменяет весь вход, а не одно поле;</p>
+</li>
+<li>
+<p>hook на SessionStart с matcher <code>compact</code> и <code>git status --short</code> возвращает контекст после сжатия.</p>
+</li>
+<li>
+<p><strong>Проверка</strong> · Сломанный hook обычно ничего не блокирует. То есть ошибка в скрипте тихо выключает защиту. Тестировать нужно и «правило сработало», и «скрипт упал».</p>
+</li>
+</ul>
+<h2 id="automate-repeat-work">Automate repeat work</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-scheduled-tasks-and-headless">6. Scheduled tasks and headless</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/routines-and-headless">Первоисточник</a></p>
+<p>Два способа запускать Claude без тебя:</p>
+<pre class="sketch-src">compare
+Облачные scheduled tasks | промпт + репо + коннекторы + триггер; cron, HTTP POST или событие GitHub; не чаще раза в час
+!Headless: claude -p | в скрипте или CI; --output-format json; --resume для многих шагов</pre>
+<p>Облачные задачи стартуют со свежего клона основной ветки и пушат в ветку <code>claude/...</code>. Создать — <code>/schedule daily dependency audit at 9am</code>.</p>
+<p>Важная ловушка: <code>--bare</code> пропускает hooks, skills, plugins, MCP и CLAUDE.md. Даже hooks из <code>--settings</code> не сработают. Плюс bare требует <code>ANTHROPIC_API_KEY</code>.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-github-actions-and-code-review">7. GitHub Actions and Code Review</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/github-actions-and-code-review">Первоисточник</a></p>
+<p>Два пути к review в GitHub:</p>
+<pre class="sketch-src">compare
+Code Review (сервис) | для Team и Enterprise; комментарии с важностью и фиксом; не апрувит и не блокирует
+!claude-code-action | свой workflow в CI; реагирует на @claude или событие; полный контроль через claude_args</pre>
+<p>Локально — <code>/code-review</code>, с <code>--fix</code> применяет находки. Action ставится через <code>/install-github-app</code>.</p>
+<p>Пример ежедневного отчёта: cron <code>0 9 * * *</code>, <code>--permission-mode dontAsk</code> и разрешены только два инструмента GitHub на чтение. Такие запуски не комментируют, результат — в логе Actions.</p>
+<p><code>--max-turns</code> ограничивает цикл. Курс предупреждает: даже маленькое изменение может занять больше пяти шагов.</p>
+<h2 id="verify-and-share">Verify and share</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-trust-it-verifying-unsupervised-runs">8. Trust it: Verifying unsupervised runs</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs">Первоисточник</a></p>
+<p>Чем меньше ты смотрел, тем тщательнее проверяешь.</p>
+<pre class="sketch-src">checklist
+Auto, а не bypass
+!Сначала diff, а не итог Claude
+Файлы вне плана — отдельно
+Stop-hook не даёт закончить, пока тесты красные
+Свежая сессия без памяти ревьюит изменения</pre>
+<p>Headless-запуски проверяй по JSON-результату и коду выхода, а не по тексту.</p>
+<ul>
+<li><strong>Применение</strong> · Пункт «файлы вне плана» добавлю в свой release-отчёт: список изменённых файлов, которых не было в plan.md.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-plugins">9. Plugins</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-code-in-action/plugins">Первоисточник</a></p>
+<p>Plugin упаковывает skills, subagents, hooks и MCP-конфиги, чтобы ими поделиться. Установка: <code>/plugin install github@claude-plugins-official</code>, свой источник для команды — <code>/plugin marketplace add org/repo</code>.</p>
+<p>Структура: <code>.claude-plugin/plugin.json</code>, <code>skills/</code>, <code>agents/</code>, <code>hooks/hooks.json</code>, <code>.mcp.json</code>. Пути в hooks меняются с <code>${CLAUDE_PROJECT_DIR}</code> на <code>${CLAUDE_PLUGIN_ROOT}</code>. Тест — <code>claude --plugin-dir ./папка</code>.</p>
+<ul>
+<li><strong>Проверка</strong> · Hooks плагина работают с твоими правами и добавляются к твоим. Курс прямо говорит: читай plugin перед установкой. И пока не убрал старые копии hooks, каждый сработает дважды.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<p>Официальный quiz есть, после него бейдж. Короткий конспект с моим планом практики — <a href="/atlas/notes/notes/01-claude-code">Claude Code in Action, кратко</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-code-in-action.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#steer-the-work" data-astro-cid-iyxugrip>Steer the work</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-steering-long-sessions" data-astro-cid-iyxugrip>1. Steering long sessions</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#configure-claude" data-astro-cid-iyxugrip>Configure Claude</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-a-claudemd-that-follows" data-astro-cid-iyxugrip>2. A CLAUDE.md that follows</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-verification-skills" data-astro-cid-iyxugrip>3. Verification skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-permission-modes" data-astro-cid-iyxugrip>4. Permission modes</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-hooks" data-astro-cid-iyxugrip>5. Hooks</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#automate-repeat-work" data-astro-cid-iyxugrip>Automate repeat work</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-scheduled-tasks-and-headless" data-astro-cid-iyxugrip>6. Scheduled tasks and headless</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-github-actions-and-code-review" data-astro-cid-iyxugrip>7. GitHub Actions and Code Review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#verify-and-share" data-astro-cid-iyxugrip>Verify and share</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-trust-it-verifying-unsupervised-runs" data-astro-cid-iyxugrip>8. Trust it: Verifying unsupervised runs</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-plugins" data-astro-cid-iyxugrip>9. Plugins</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

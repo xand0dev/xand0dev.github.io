@@ -1,0 +1,1251 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Claude with Amazon Bedrock</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#course-introduction" data-astro-cid-iyxugrip>Course introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-overview-of-claude-models" data-astro-cid-iyxugrip>1. Overview of Claude Models</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#working-with-the-api" data-astro-cid-iyxugrip>Working with the API</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-accessing-the-api" data-astro-cid-iyxugrip>2. Accessing the API</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-making-a-request" data-astro-cid-iyxugrip>3. Making a request</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-multi-turn-conversations" data-astro-cid-iyxugrip>4. Multi-Turn conversations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-system-prompts" data-astro-cid-iyxugrip>5. System prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-temperature" data-astro-cid-iyxugrip>6. Temperature</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-streaming" data-astro-cid-iyxugrip>7. Streaming</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-controlling-model-output" data-astro-cid-iyxugrip>8. Controlling model output</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-structured-data" data-astro-cid-iyxugrip>9. Structured data</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#prompt-evaluations" data-astro-cid-iyxugrip>Prompt evaluations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-prompt-evaluation" data-astro-cid-iyxugrip>10. Prompt evaluation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-a-typical-eval-workflow" data-astro-cid-iyxugrip>11. A typical eval workflow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-generating-test-datasets" data-astro-cid-iyxugrip>12. Generating test datasets</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-running-the-eval" data-astro-cid-iyxugrip>13. Running the eval</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-model-based-grading" data-astro-cid-iyxugrip>14. Model based grading</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#15-code-based-grading" data-astro-cid-iyxugrip>15. Code based grading</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#prompt-engineering" data-astro-cid-iyxugrip>Prompt engineering</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#16-prompt-engineering" data-astro-cid-iyxugrip>16. Prompt engineering</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#17-being-clear-and-direct" data-astro-cid-iyxugrip>17. Being clear and direct</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#18-being-specific" data-astro-cid-iyxugrip>18. Being specific</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#19-structure-with-xml-tags" data-astro-cid-iyxugrip>19. Structure with XML tags</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#20-providing-examples" data-astro-cid-iyxugrip>20. Providing examples</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#tool-use" data-astro-cid-iyxugrip>Tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#21-introducing-tool-use" data-astro-cid-iyxugrip>21. Introducing tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#22-tool-functions" data-astro-cid-iyxugrip>22. Tool functions</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#23-json-schema-for-tools" data-astro-cid-iyxugrip>23. JSON Schema for tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#24-handling-tool-use-responses" data-astro-cid-iyxugrip>24. Handling tool use responses</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#25-running-tool-functions" data-astro-cid-iyxugrip>25. Running tool functions</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#26-sending-tool-results" data-astro-cid-iyxugrip>26. Sending tool results</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#27-multi-turn-conversations-with-tools" data-astro-cid-iyxugrip>27. Multi-Turn conversations with tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#28-adding-multiple-tools" data-astro-cid-iyxugrip>28. Adding multiple tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#29-batch-tool-use" data-astro-cid-iyxugrip>29. Batch tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#30-structured-data-with-tools" data-astro-cid-iyxugrip>30. Structured data with tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#31-flexible-tool-extraction" data-astro-cid-iyxugrip>31. Flexible tool extraction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#32-the-text-editor-tool" data-astro-cid-iyxugrip>32. The text editor tool</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#retrieval-augmented-generation" data-astro-cid-iyxugrip>Retrieval Augmented Generation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#33-introducing-retrieval-augmented-generation" data-astro-cid-iyxugrip>33. Introducing Retrieval Augmented Generation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#34-text-chunking-strategies" data-astro-cid-iyxugrip>34. Text chunking strategies</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#35-text-embeddings" data-astro-cid-iyxugrip>35. Text embeddings</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#36-the-full-rag-flow" data-astro-cid-iyxugrip>36. The full RAG flow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#37-implementing-the-rag-flow" data-astro-cid-iyxugrip>37. Implementing the RAG flow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#38-bm25-lexical-search" data-astro-cid-iyxugrip>38. BM25 lexical search</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#39-a-multi-search-rag-pipeline" data-astro-cid-iyxugrip>39. A multi-search RAG pipeline</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#40-reranking-results" data-astro-cid-iyxugrip>40. Reranking results</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#41-contextual-retrieval" data-astro-cid-iyxugrip>41. Contextual retrieval</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#features-of-claude" data-astro-cid-iyxugrip>Features of Claude</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#42-extended-thinking" data-astro-cid-iyxugrip>42. Extended thinking</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#43-image-support" data-astro-cid-iyxugrip>43. Image support</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#44-pdf-support" data-astro-cid-iyxugrip>44. PDF support</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#45-citations" data-astro-cid-iyxugrip>45. Citations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#46-prompt-caching" data-astro-cid-iyxugrip>46. Prompt caching</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#47-rules-of-prompt-caching" data-astro-cid-iyxugrip>47. Rules of prompt caching</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#model-context-protocol" data-astro-cid-iyxugrip>Model Context Protocol</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#48-introducing-mcp" data-astro-cid-iyxugrip>48. Introducing MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#49-mcp-clients" data-astro-cid-iyxugrip>49. MCP clients</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#50-project-setup" data-astro-cid-iyxugrip>50. Project setup</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#51-defining-tools-with-mcp" data-astro-cid-iyxugrip>51. Defining tools with MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#52-the-server-inspector" data-astro-cid-iyxugrip>52. The server inspector</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#53-implementing-a-client" data-astro-cid-iyxugrip>53. Implementing a client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#54-defining-resources" data-astro-cid-iyxugrip>54. Defining resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#55-accessing-resources" data-astro-cid-iyxugrip>55. Accessing resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#56-defining-prompts" data-astro-cid-iyxugrip>56. Defining prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#57-prompts-in-the-client" data-astro-cid-iyxugrip>57. Prompts in the client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#58-mcp-review" data-astro-cid-iyxugrip>58. MCP review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#agents" data-astro-cid-iyxugrip>Agents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#59-claude-code-in-action" data-astro-cid-iyxugrip>59. Claude Code in action</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#60-adding-mcp-servers-to-claude-code" data-astro-cid-iyxugrip>60. Adding MCP servers to Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#61-parallelizing-claude-code" data-astro-cid-iyxugrip>61. Parallelizing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#62-automated-debugging" data-astro-cid-iyxugrip>62. Automated debugging</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#63-computer-use" data-astro-cid-iyxugrip>63. Computer Use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#64-how-computer-use-works" data-astro-cid-iyxugrip>64. How Computer Use works</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#65-qualities-of-agents" data-astro-cid-iyxugrip>65. Qualities of agents</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#final-assessment" data-astro-cid-iyxugrip>Final assessment</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="claude-with-amazon-bedrock">Claude with Amazon Bedrock</h1>
+<p>65 уроків · 480 хв за каталогом · 8 офіційних quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock">Сторінка курсу</a></p>
+<p>Той самий шлях, що й <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api">Building with the Claude API</a>, але Claude викликається через Amazon Bedrock. Більшість уроків збігаються, тому тут детально лише те, що в Bedrock інакше, а спільні уроки ведуть до конспекту API.</p>
+<pre class="sketch-src">compare
+Claude API напряму | anthropic SDK; ключ API; messages.create
+!Amazon Bedrock | boto3, клієнт bedrock-runtime; облікові дані AWS; converse і converse_stream</pre>
+<p>Ще дві відмінності, на яких спотикаються: модель викликається через inference profile (<code>us.anthropic.claude-haiku-4-5-20251001-v1:0</code>), а не ID з каталогу, і ембединги тут дає Amazon Titan.</p>
+<h2 id="course-introduction">Course introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-overview-of-claude-models">1. Overview of Claude Models</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/overview-of-claude-models">Першоджерело</a></p>
+<p>Три сімейства: Opus, Sonnet, Haiku — розум проти швидкості й ціни. Порада курсу: Haiku для швидких відповідей користувачу, Sonnet для основної логіки, Opus для складних міркувань, і їх можна змішувати в одному застосунку. Курс працює на Haiku 4.5.</p>
+<h2 id="working-with-the-api">Working with the API</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-accessing-the-api">2. Accessing the API</h3>
+<p>1 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/accessing-the-api">Першоджерело</a></p>
+<p>Шлях запиту: браузер → твій сервер → клієнт Bedrock з ID моделі → Claude → відповідь назад. Як і з прямим API, звертатись з браузера не можна. Деталі — у <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-01">Accessing the API</a>.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-making-a-request">3. Making a request</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/making-a-request">Першоджерело</a></p>
+<p><code>pip install boto3</code>, облікові дані через <code>aws configure</code> (без них — <code>NoCredentialsError</code>). Клієнт — <code>boto3.client("bedrock-runtime", region_name="us-west-2")</code>, виклик — <code>client.converse(modelId=..., messages=...)</code>. Текст відповіді лежить у <code>response["output"]["message"]["content"][0]["text"]</code>.</p>
+<ul>
+<li><strong>Перевірка</strong> · ID моделі береш зі сторінки Cross-region inference, а не з каталогу. Якщо моделі немає в регіоні, помилка буде незрозумілою — це перше, що варто перевірити.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-multi-turn-conversations">4. Multi-Turn conversations</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/multi-turn-conversations">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-04">Building with the Claude API → Multi-Turn conversations</a>.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-system-prompts">5. System prompts</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/system-prompts">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-05">Building with the Claude API → System prompts</a>.</p>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-temperature">6. Temperature</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/temperature">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-06">Building with the Claude API → Temperature</a>.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-streaming">7. Streaming</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/streaming">Першоджерело</a></p>
+<p><code>client.converse_stream(...)</code> повертає потік подій: messageStart → contentBlockDelta (шматки тексту) → contentBlockStop → messageStop → metadata. Текст — в <code>event["contentBlockDelta"]["delta"]["text"]</code>. У продакшені шматки йдуть клієнту через WebSockets чи SSE, а ціле повідомлення зберігається наприкінці.</p>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-controlling-model-output">8. Controlling model output</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/controlling-model-output">Першоджерело</a></p>
+<p>Два прийоми: підставити початок відповіді асистента («Кава краща, бо») і stop sequences. У Bedrock вони йдуть в <code>inferenceConfig={"stopSequences": [...]}</code>, а system — окремим полем <code>system=[{"text": ...}]</code>. Приклад: «рахуй від 1 до 10» зі стопом на «5» дає «1, 2, 3, 4,».</p>
+<ul>
+<li><strong>Перевірка</strong> · На Claude 4.6+ підставлена відповідь асистента дає помилку. Для нових моделей — промпт або structured outputs.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-structured-data">9. Structured data</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-08">Building with the Claude API → Structured data</a>.</p>
+<h2 id="prompt-evaluations">Prompt evaluations</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-prompt-evaluation">10. Prompt evaluation</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-evaluation">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-09">Building with the Claude API → Prompt evaluation</a>.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-a-typical-eval-workflow">11. A typical eval workflow</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/a-typical-eval-workflow">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-10">Building with the Claude API → A typical eval workflow</a>.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-generating-test-datasets">12. Generating test datasets</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/generating-test-datasets">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-11">Building with the Claude API → Generating test datasets</a>.</p>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-running-the-eval">13. Running the eval</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/running-the-eval">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-12">Building with the Claude API → Running the eval</a>.</p>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-model-based-grading">14. Model based grading</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/model-based-grading">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-13">Building with the Claude API → Model based grading</a>.</p>
+<p><a id="lesson-15"></a></p>
+<h3 id="15-code-based-grading">15. Code based grading</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/code-based-grading">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-14">Building with the Claude API → Code based grading</a>.</p>
+<h2 id="prompt-engineering">Prompt engineering</h2>
+<p><a id="lesson-16"></a></p>
+<h3 id="16-prompt-engineering">16. Prompt engineering</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-engineering">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-15">Building with the Claude API → Prompt engineering</a>.</p>
+<p><a id="lesson-17"></a></p>
+<h3 id="17-being-clear-and-direct">17. Being clear and direct</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/being-clear-and-direct">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-16">Building with the Claude API → Being clear and direct</a>.</p>
+<p><a id="lesson-18"></a></p>
+<h3 id="18-being-specific">18. Being specific</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/being-specific">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-17">Building with the Claude API → Being specific</a>.</p>
+<p><a id="lesson-19"></a></p>
+<h3 id="19-structure-with-xml-tags">19. Structure with XML tags</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structure-with-xml-tags">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-18">Building with the Claude API → Structure with XML tags</a>.</p>
+<p><a id="lesson-20"></a></p>
+<h3 id="20-providing-examples">20. Providing examples</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/providing-examples">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-19">Building with the Claude API → Providing examples</a>.</p>
+<h2 id="tool-use">Tool use</h2>
+<p><a id="lesson-21"></a></p>
+<h3 id="21-introducing-tool-use">21. Introducing tool use</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-tool-use">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-20">Building with the Claude API → Introducing tool use</a>.</p>
+<p><a id="lesson-22"></a></p>
+<h3 id="22-tool-functions">22. Tool functions</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/tool-functions">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-22">Building with the Claude API → Tool functions</a>.</p>
+<p><a id="lesson-23"></a></p>
+<h3 id="23-json-schema-for-tools">23. JSON Schema for tools</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/json-schema-for-tools">Першоджерело</a></p>
+<p>Схема інструмента в Bedrock: <code>name</code>, <code>description</code> і <code>inputSchema</code> з обгорткою <code>{"json": {...}}</code>. Прийом курсу: написати приклад аргументів, перетворити в JSON Schema конвертером, прибрати <code>$schema</code> і дописати детальні описи полів. Опис інструмента — 3–4 речення.</p>
+<p><a id="lesson-24"></a></p>
+<h3 id="24-handling-tool-use-responses">24. Handling tool use responses</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/handling-tool-use-responses">Першоджерело</a></p>
+<p><code>toolChoice</code>: <code>auto</code> (за замовчуванням), <code>any</code> або конкретний інструмент. Відповідь з інструментом — кілька частин: текст і <code>toolUse</code> з <code>toolUseId</code>, <code>name</code>, <code>input</code>. Сигнал виклику — <code>stopReason == "tool_use"</code>.</p>
+<p><a id="lesson-25"></a></p>
+<h3 id="25-running-tool-functions">25. Running tool functions</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/running-tool-functions">Першоджерело</a></p>
+<p>Результат повертається як <code>toolResult</code> з тим самим <code>toolUseId</code>, текстом результату і <code>status</code>: <code>success</code> або <code>error</code>. Кожен виклик — у try/except: текст помилки допомагає Claude виправити аргументи.</p>
+<p><a id="lesson-26"></a></p>
+<h3 id="26-sending-tool-results">26. Sending tool results</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/sending-tool-results">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-25">Building with the Claude API → Sending tool results</a>.</p>
+<p><a id="lesson-27"></a></p>
+<h3 id="27-multi-turn-conversations-with-tools">27. Multi-Turn conversations with tools</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/multi-turn-conversations-with-tools">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-26">Building with the Claude API → Multi-Turn conversations with tools</a>.</p>
+<p><a id="lesson-28"></a></p>
+<h3 id="28-adding-multiple-tools">28. Adding multiple tools</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/adding-multiple-tools">Першоджерело</a></p>
+<p>Новий інструмент = схема в списку <code>tools</code> + гілка в <code>run_tool</code>. Тест: «нагадай про лікаря через 100 днів» — три виклики поспіль: дата, +100 днів, нагадування.</p>
+<p><a id="lesson-29"></a></p>
+<h3 id="29-batch-tool-use">29. Batch tool use</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/batch-tool-use">Першоджерело</a></p>
+<p>Claude часто викликає незалежні інструменти по одному. Обхід курсу — власний <code>batch_tool</code>, в аргументах якого список викликів. Один запит замість кількох.</p>
+<ul>
+<li><strong>Перевірка</strong> · Це саморобний обхідний шлях, а не функція Bedrock. На нових моделях спершу варто перевірити, чи вони вже самі не роблять паралельні виклики.</li>
+</ul>
+<p><a id="lesson-30"></a></p>
+<h3 id="30-structured-data-with-tools">30. Structured data with tools</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data-with-tools">Першоджерело</a></p>
+<p>Витяг даних через інструмент: описуєш схему потрібних даних як інструмент, змушуєш Claude його викликати і читаєш аргументи. Надійніше за підставлену відповідь і стоп-послідовності.</p>
+<ul>
+<li><strong>Перевірка</strong> · На Opus 5.5 і Sonnet 5.5 примусовий виклик інструмента дає помилку — курс сам відсилає до документації.</li>
+</ul>
+<p><a id="lesson-31"></a></p>
+<h3 id="31-flexible-tool-extraction">31. Flexible tool extraction</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/flexible-tool-extraction">Першоджерело</a></p>
+<p>Один універсальний інструмент <code>to_json</code> з довільними полями, а потрібну структуру описуєш у промпті. За оцінкою курсу — близько 90% якості окремої схеми за 10% зусиль. Для критичного продакшену й вкладених даних — усе ж окрема схема.</p>
+<p><a id="lesson-32"></a></p>
+<h3 id="32-the-text-editor-tool">32. The text editor tool</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-text-editor-tool">Першоджерело</a></p>
+<p>Вбудований інструмент: схему Claude знає, обробник пишеш ти. Команди: view, str_replace, create, insert. Версія залежить від моделі — актуальні ID в документації AWS.</p>
+<h2 id="retrieval-augmented-generation">Retrieval Augmented Generation</h2>
+<p><a id="lesson-33"></a></p>
+<h3 id="33-introducing-retrieval-augmented-generation">33. Introducing Retrieval Augmented Generation</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-retrieval-augmented-generation">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-32">Building with the Claude API → Introducing Retrieval Augmented Generation</a>.</p>
+<p><a id="lesson-34"></a></p>
+<h3 id="34-text-chunking-strategies">34. Text chunking strategies</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/text-chunking-strategies">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-33">Building with the Claude API → Text chunking strategies</a>.</p>
+<p><a id="lesson-35"></a></p>
+<h3 id="35-text-embeddings">35. Text embeddings</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/text-embeddings">Першоджерело</a></p>
+<p>Ембединги в Bedrock дає Amazon Titan: <code>amazon.titan-embed-text-v2:0</code>, 1024 числа, виклик через <code>client.invoke_model(...)</code>. Доступ до Titan треба окремо запросити в консолі Bedrock. Сама ідея — як у <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-34">Text embeddings</a>.</p>
+<p><a id="lesson-36"></a></p>
+<h3 id="36-the-full-rag-flow">36. The full RAG flow</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-full-rag-flow">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-35">Building with the Claude API → The full RAG flow</a>.</p>
+<p><a id="lesson-37"></a></p>
+<h3 id="37-implementing-the-rag-flow">37. Implementing the RAG flow</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-the-rag-flow">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-36">Building with the Claude API → Implementing the RAG flow</a>.</p>
+<p><a id="lesson-38"></a></p>
+<h3 id="38-bm25-lexical-search">38. BM25 lexical search</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/bm25-lexical-search">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-37">Building with the Claude API → BM25 lexical search</a>.</p>
+<p><a id="lesson-39"></a></p>
+<h3 id="39-a-multi-search-rag-pipeline">39. A multi-search RAG pipeline</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/a-multi-search-rag-pipeline">Першоджерело</a></p>
+<p>Гібридний пошук: векторний індекс і BM25, результати зливаються через reciprocal rank fusion. Те саме, що <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-38">A Multi-Index RAG pipeline</a>.</p>
+<p><a id="lesson-40"></a></p>
+<h3 id="40-reranking-results">40. Reranking results</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/reranking-results">Першоджерело</a></p>
+<p>Після гібридного пошуку Claude ще раз впорядковує результати. Прийом: дати кожному шматку короткий ID і просити у відповідь лише список ID, а не текст — так набагато швидше.</p>
+<pre class="sketch-src">flow
+Векторний пошук + BM25
+Злиття результатів
+!Claude впорядковує за ID
+Найкращі шматки в промпт</pre>
+<p>Ціна — ще один виклик на кожен пошук.</p>
+<p><a id="lesson-41"></a></p>
+<h3 id="41-contextual-retrieval">41. Contextual retrieval</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/contextual-retrieval">Першоджерело</a></p>
+<p>Перед індексацією кожен шматок разом з документом іде до Claude, і той пише коротку довідку «де цей шматок у документі». Індексується довідка + шматок. Для великих документів замість усього тексту — перші шматки і кілька попередніх.</p>
+<ul>
+<li><strong>Перевірка</strong> · Це один додатковий виклик на кожен шматок. Курс сам каже, що на простих документах виграш скромний, а росте там, де багато перехресних посилань.</li>
+</ul>
+<h2 id="features-of-claude">Features of Claude</h2>
+<p><a id="lesson-42"></a></p>
+<h3 id="42-extended-thinking">42. Extended thinking</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/extended-thinking">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-39">Building with the Claude API → Extended thinking</a>.</p>
+<p><a id="lesson-43"></a></p>
+<h3 id="43-image-support">43. Image support</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/image-support">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-40">Building with the Claude API → Image support</a>.</p>
+<p><a id="lesson-44"></a></p>
+<h3 id="44-pdf-support">44. PDF support</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/pdf-support">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-41">Building with the Claude API → PDF support</a>.</p>
+<p><a id="lesson-45"></a></p>
+<h3 id="45-citations">45. Citations</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/citations">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-42">Building with the Claude API → Citations</a>.</p>
+<p><a id="lesson-46"></a></p>
+<h3 id="46-prompt-caching">46. Prompt caching</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-caching">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-43">Building with the Claude API → Prompt caching</a>.</p>
+<p><a id="lesson-47"></a></p>
+<h3 id="47-rules-of-prompt-caching">47. Rules of prompt caching</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/rules-of-prompt-caching">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-44">Building with the Claude API → Rules of prompt caching</a>.</p>
+<h2 id="model-context-protocol">Model Context Protocol</h2>
+<p><a id="lesson-48"></a></p>
+<h3 id="48-introducing-mcp">48. Introducing MCP</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-mcp">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-47">Building with the Claude API → Introducing MCP</a>.</p>
+<p><a id="lesson-49"></a></p>
+<h3 id="49-mcp-clients">49. MCP clients</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/mcp-clients">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-48">Building with the Claude API → MCP clients</a>.</p>
+<p><a id="lesson-50"></a></p>
+<h3 id="50-project-setup">50. Project setup</h3>
+<p>1 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/project-setup">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-49">Building with the Claude API → Project setup</a>.</p>
+<p><a id="lesson-51"></a></p>
+<h3 id="51-defining-tools-with-mcp">51. Defining tools with MCP</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-tools-with-mcp">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-50">Building with the Claude API → Defining tools with MCP</a>.</p>
+<p><a id="lesson-52"></a></p>
+<h3 id="52-the-server-inspector">52. The server inspector</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-server-inspector">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-51">Building with the Claude API → The server inspector</a>.</p>
+<p><a id="lesson-53"></a></p>
+<h3 id="53-implementing-a-client">53. Implementing a client</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-a-client">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-52">Building with the Claude API → Implementing a client</a>.</p>
+<p><a id="lesson-54"></a></p>
+<h3 id="54-defining-resources">54. Defining resources</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-resources">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-53">Building with the Claude API → Defining resources</a>.</p>
+<p><a id="lesson-55"></a></p>
+<h3 id="55-accessing-resources">55. Accessing resources</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/accessing-resources">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-54">Building with the Claude API → Accessing resources</a>.</p>
+<p><a id="lesson-56"></a></p>
+<h3 id="56-defining-prompts">56. Defining prompts</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-prompts">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-55">Building with the Claude API → Defining prompts</a>.</p>
+<p><a id="lesson-57"></a></p>
+<h3 id="57-prompts-in-the-client">57. Prompts in the client</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompts-in-the-client">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-56">Building with the Claude API → Prompts in the client</a>.</p>
+<p><a id="lesson-58"></a></p>
+<h3 id="58-mcp-review">58. MCP review</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/mcp-review">Першоджерело</a></p>
+<p>Tools вирішує модель, resources — застосунок, prompts — людина. Детально — <a href="/atlas/notes/claude-academy/courses/introduction-to-model-context-protocol#lesson-10">MCP review</a>.</p>
+<h2 id="agents">Agents</h2>
+<p><a id="lesson-59"></a></p>
+<h3 id="59-claude-code-in-action">59. Claude Code in action</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/claude-code-in-action">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-59">Building with the Claude API → Claude Code in action</a>.</p>
+<p><a id="lesson-60"></a></p>
+<h3 id="60-adding-mcp-servers-to-claude-code">60. Adding MCP servers to Claude Code</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/enhancements-with-mcp-servers">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-60">Building with the Claude API → Adding MCP servers to Claude Code</a>.</p>
+<p><a id="lesson-61"></a></p>
+<h3 id="61-parallelizing-claude-code">61. Parallelizing Claude Code</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/parallelizing-claude-code">Першоджерело</a></p>
+<p>Кілька Claude Code одночасно, кожен у своєму git worktree, щоб не конфліктувати у файлах. Курс робить власну команду в <code>.claude/commands/</code>, яка створює worktree в <code>.trees</code> і підтягує <code>.venv</code> симлінком, і окрему команду для злиття.</p>
+<p><a id="lesson-62"></a></p>
+<h3 id="62-automated-debugging">62. Automated debugging</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/automated-debugging">Першоджерело</a></p>
+<p>Щоденний GitHub Action: забрати логи CloudWatch за добу, Claude прибирає дублікати помилок, пробує виправити і відкриває PR.</p>
+<pre class="sketch-src">flow
+Логи CloudWatch за 24 год
+Claude групує помилки
+Пробує виправити
+!PR на рев'ю людині</pre>
+<p>Приклад: чатбот падав лише на проді через одрук в ID моделі. Поради: вузькі права на CloudWatch, ліміт кількості помилок під контекст, PR завжди рев’ює людина.</p>
+<p><a id="lesson-63"></a></p>
+<h3 id="63-computer-use">63. Computer Use</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/computer-use">Першоджерело</a></p>
+<p>Claude робить скриншоти, клікає і друкує в ізольованому контейнері з робочим столом. Приклад QA: перевірка автодоповнення @-згадок у React — два з трьох сценаріїв пройшли, на backspace список з’являвся не там. Поради: конкретні кроки, критерії успіху, ключові знахідки перевіряти вручну.</p>
+<p><a id="lesson-64"></a></p>
+<h3 id="64-how-computer-use-works">64. How Computer Use works</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/how-computer-use-works">Першоджерело</a></p>
+<p>Той самий цикл tool use, що й зі звичайними інструментами: Claude просить дію, твій сервер виконує її в Docker-контейнері з браузером і повертає скриншот. Для запуску — Docker, профіль AWS і референсна реалізація з репозиторію quickstarts Anthropic.</p>
+<p><a id="lesson-65"></a></p>
+<h3 id="65-qualities-of-agents">65. Qualities of agents</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/qualities-of-agents">Першоджерело</a></p>
+<p>Чотири якості хорошого агента:</p>
+<pre class="sketch-src">checklist
+Невеликий набір інструментів у циклі
+!Контекст вирішує все: спершу подивитись
+Цінні задачі з дешевими помилками
+Постійна оцінка промптів і описів інструментів</pre>
+<p>Приклад: Claude Code додав тест за чотири виклики — два читання, одна правка, один запуск тестів.</p>
+<h2 id="final-assessment">Final assessment</h2>
+<p>Вісім офіційних quiz і бейдж.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-with-amazon-bedrock.md</code></p></article></div><template data-body="uk" data-title="Claude with Amazon Bedrock" data-astro-cid-iyxugrip><h1 id="claude-with-amazon-bedrock">Claude with Amazon Bedrock</h1>
+<p>65 уроків · 480 хв за каталогом · 8 офіційних quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock">Сторінка курсу</a></p>
+<p>Той самий шлях, що й <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api">Building with the Claude API</a>, але Claude викликається через Amazon Bedrock. Більшість уроків збігаються, тому тут детально лише те, що в Bedrock інакше, а спільні уроки ведуть до конспекту API.</p>
+<pre class="sketch-src">compare
+Claude API напряму | anthropic SDK; ключ API; messages.create
+!Amazon Bedrock | boto3, клієнт bedrock-runtime; облікові дані AWS; converse і converse_stream</pre>
+<p>Ще дві відмінності, на яких спотикаються: модель викликається через inference profile (<code>us.anthropic.claude-haiku-4-5-20251001-v1:0</code>), а не ID з каталогу, і ембединги тут дає Amazon Titan.</p>
+<h2 id="course-introduction">Course introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-overview-of-claude-models">1. Overview of Claude Models</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/overview-of-claude-models">Першоджерело</a></p>
+<p>Три сімейства: Opus, Sonnet, Haiku — розум проти швидкості й ціни. Порада курсу: Haiku для швидких відповідей користувачу, Sonnet для основної логіки, Opus для складних міркувань, і їх можна змішувати в одному застосунку. Курс працює на Haiku 4.5.</p>
+<h2 id="working-with-the-api">Working with the API</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-accessing-the-api">2. Accessing the API</h3>
+<p>1 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/accessing-the-api">Першоджерело</a></p>
+<p>Шлях запиту: браузер → твій сервер → клієнт Bedrock з ID моделі → Claude → відповідь назад. Як і з прямим API, звертатись з браузера не можна. Деталі — у <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-01">Accessing the API</a>.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-making-a-request">3. Making a request</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/making-a-request">Першоджерело</a></p>
+<p><code>pip install boto3</code>, облікові дані через <code>aws configure</code> (без них — <code>NoCredentialsError</code>). Клієнт — <code>boto3.client("bedrock-runtime", region_name="us-west-2")</code>, виклик — <code>client.converse(modelId=..., messages=...)</code>. Текст відповіді лежить у <code>response["output"]["message"]["content"][0]["text"]</code>.</p>
+<ul>
+<li><strong>Перевірка</strong> · ID моделі береш зі сторінки Cross-region inference, а не з каталогу. Якщо моделі немає в регіоні, помилка буде незрозумілою — це перше, що варто перевірити.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-multi-turn-conversations">4. Multi-Turn conversations</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/multi-turn-conversations">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-04">Building with the Claude API → Multi-Turn conversations</a>.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-system-prompts">5. System prompts</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/system-prompts">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-05">Building with the Claude API → System prompts</a>.</p>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-temperature">6. Temperature</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/temperature">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-06">Building with the Claude API → Temperature</a>.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-streaming">7. Streaming</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/streaming">Першоджерело</a></p>
+<p><code>client.converse_stream(...)</code> повертає потік подій: messageStart → contentBlockDelta (шматки тексту) → contentBlockStop → messageStop → metadata. Текст — в <code>event["contentBlockDelta"]["delta"]["text"]</code>. У продакшені шматки йдуть клієнту через WebSockets чи SSE, а ціле повідомлення зберігається наприкінці.</p>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-controlling-model-output">8. Controlling model output</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/controlling-model-output">Першоджерело</a></p>
+<p>Два прийоми: підставити початок відповіді асистента («Кава краща, бо») і stop sequences. У Bedrock вони йдуть в <code>inferenceConfig={"stopSequences": [...]}</code>, а system — окремим полем <code>system=[{"text": ...}]</code>. Приклад: «рахуй від 1 до 10» зі стопом на «5» дає «1, 2, 3, 4,».</p>
+<ul>
+<li><strong>Перевірка</strong> · На Claude 4.6+ підставлена відповідь асистента дає помилку. Для нових моделей — промпт або structured outputs.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-structured-data">9. Structured data</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-08">Building with the Claude API → Structured data</a>.</p>
+<h2 id="prompt-evaluations">Prompt evaluations</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-prompt-evaluation">10. Prompt evaluation</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-evaluation">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-09">Building with the Claude API → Prompt evaluation</a>.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-a-typical-eval-workflow">11. A typical eval workflow</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/a-typical-eval-workflow">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-10">Building with the Claude API → A typical eval workflow</a>.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-generating-test-datasets">12. Generating test datasets</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/generating-test-datasets">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-11">Building with the Claude API → Generating test datasets</a>.</p>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-running-the-eval">13. Running the eval</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/running-the-eval">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-12">Building with the Claude API → Running the eval</a>.</p>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-model-based-grading">14. Model based grading</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/model-based-grading">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-13">Building with the Claude API → Model based grading</a>.</p>
+<p><a id="lesson-15"></a></p>
+<h3 id="15-code-based-grading">15. Code based grading</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/code-based-grading">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-14">Building with the Claude API → Code based grading</a>.</p>
+<h2 id="prompt-engineering">Prompt engineering</h2>
+<p><a id="lesson-16"></a></p>
+<h3 id="16-prompt-engineering">16. Prompt engineering</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-engineering">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-15">Building with the Claude API → Prompt engineering</a>.</p>
+<p><a id="lesson-17"></a></p>
+<h3 id="17-being-clear-and-direct">17. Being clear and direct</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/being-clear-and-direct">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-16">Building with the Claude API → Being clear and direct</a>.</p>
+<p><a id="lesson-18"></a></p>
+<h3 id="18-being-specific">18. Being specific</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/being-specific">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-17">Building with the Claude API → Being specific</a>.</p>
+<p><a id="lesson-19"></a></p>
+<h3 id="19-structure-with-xml-tags">19. Structure with XML tags</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structure-with-xml-tags">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-18">Building with the Claude API → Structure with XML tags</a>.</p>
+<p><a id="lesson-20"></a></p>
+<h3 id="20-providing-examples">20. Providing examples</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/providing-examples">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-19">Building with the Claude API → Providing examples</a>.</p>
+<h2 id="tool-use">Tool use</h2>
+<p><a id="lesson-21"></a></p>
+<h3 id="21-introducing-tool-use">21. Introducing tool use</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-tool-use">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-20">Building with the Claude API → Introducing tool use</a>.</p>
+<p><a id="lesson-22"></a></p>
+<h3 id="22-tool-functions">22. Tool functions</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/tool-functions">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-22">Building with the Claude API → Tool functions</a>.</p>
+<p><a id="lesson-23"></a></p>
+<h3 id="23-json-schema-for-tools">23. JSON Schema for tools</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/json-schema-for-tools">Першоджерело</a></p>
+<p>Схема інструмента в Bedrock: <code>name</code>, <code>description</code> і <code>inputSchema</code> з обгорткою <code>{"json": {...}}</code>. Прийом курсу: написати приклад аргументів, перетворити в JSON Schema конвертером, прибрати <code>$schema</code> і дописати детальні описи полів. Опис інструмента — 3–4 речення.</p>
+<p><a id="lesson-24"></a></p>
+<h3 id="24-handling-tool-use-responses">24. Handling tool use responses</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/handling-tool-use-responses">Першоджерело</a></p>
+<p><code>toolChoice</code>: <code>auto</code> (за замовчуванням), <code>any</code> або конкретний інструмент. Відповідь з інструментом — кілька частин: текст і <code>toolUse</code> з <code>toolUseId</code>, <code>name</code>, <code>input</code>. Сигнал виклику — <code>stopReason == "tool_use"</code>.</p>
+<p><a id="lesson-25"></a></p>
+<h3 id="25-running-tool-functions">25. Running tool functions</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/running-tool-functions">Першоджерело</a></p>
+<p>Результат повертається як <code>toolResult</code> з тим самим <code>toolUseId</code>, текстом результату і <code>status</code>: <code>success</code> або <code>error</code>. Кожен виклик — у try/except: текст помилки допомагає Claude виправити аргументи.</p>
+<p><a id="lesson-26"></a></p>
+<h3 id="26-sending-tool-results">26. Sending tool results</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/sending-tool-results">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-25">Building with the Claude API → Sending tool results</a>.</p>
+<p><a id="lesson-27"></a></p>
+<h3 id="27-multi-turn-conversations-with-tools">27. Multi-Turn conversations with tools</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/multi-turn-conversations-with-tools">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-26">Building with the Claude API → Multi-Turn conversations with tools</a>.</p>
+<p><a id="lesson-28"></a></p>
+<h3 id="28-adding-multiple-tools">28. Adding multiple tools</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/adding-multiple-tools">Першоджерело</a></p>
+<p>Новий інструмент = схема в списку <code>tools</code> + гілка в <code>run_tool</code>. Тест: «нагадай про лікаря через 100 днів» — три виклики поспіль: дата, +100 днів, нагадування.</p>
+<p><a id="lesson-29"></a></p>
+<h3 id="29-batch-tool-use">29. Batch tool use</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/batch-tool-use">Першоджерело</a></p>
+<p>Claude часто викликає незалежні інструменти по одному. Обхід курсу — власний <code>batch_tool</code>, в аргументах якого список викликів. Один запит замість кількох.</p>
+<ul>
+<li><strong>Перевірка</strong> · Це саморобний обхідний шлях, а не функція Bedrock. На нових моделях спершу варто перевірити, чи вони вже самі не роблять паралельні виклики.</li>
+</ul>
+<p><a id="lesson-30"></a></p>
+<h3 id="30-structured-data-with-tools">30. Structured data with tools</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data-with-tools">Першоджерело</a></p>
+<p>Витяг даних через інструмент: описуєш схему потрібних даних як інструмент, змушуєш Claude його викликати і читаєш аргументи. Надійніше за підставлену відповідь і стоп-послідовності.</p>
+<ul>
+<li><strong>Перевірка</strong> · На Opus 5.5 і Sonnet 5.5 примусовий виклик інструмента дає помилку — курс сам відсилає до документації.</li>
+</ul>
+<p><a id="lesson-31"></a></p>
+<h3 id="31-flexible-tool-extraction">31. Flexible tool extraction</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/flexible-tool-extraction">Першоджерело</a></p>
+<p>Один універсальний інструмент <code>to_json</code> з довільними полями, а потрібну структуру описуєш у промпті. За оцінкою курсу — близько 90% якості окремої схеми за 10% зусиль. Для критичного продакшену й вкладених даних — усе ж окрема схема.</p>
+<p><a id="lesson-32"></a></p>
+<h3 id="32-the-text-editor-tool">32. The text editor tool</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-text-editor-tool">Першоджерело</a></p>
+<p>Вбудований інструмент: схему Claude знає, обробник пишеш ти. Команди: view, str_replace, create, insert. Версія залежить від моделі — актуальні ID в документації AWS.</p>
+<h2 id="retrieval-augmented-generation">Retrieval Augmented Generation</h2>
+<p><a id="lesson-33"></a></p>
+<h3 id="33-introducing-retrieval-augmented-generation">33. Introducing Retrieval Augmented Generation</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-retrieval-augmented-generation">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-32">Building with the Claude API → Introducing Retrieval Augmented Generation</a>.</p>
+<p><a id="lesson-34"></a></p>
+<h3 id="34-text-chunking-strategies">34. Text chunking strategies</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/text-chunking-strategies">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-33">Building with the Claude API → Text chunking strategies</a>.</p>
+<p><a id="lesson-35"></a></p>
+<h3 id="35-text-embeddings">35. Text embeddings</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/text-embeddings">Першоджерело</a></p>
+<p>Ембединги в Bedrock дає Amazon Titan: <code>amazon.titan-embed-text-v2:0</code>, 1024 числа, виклик через <code>client.invoke_model(...)</code>. Доступ до Titan треба окремо запросити в консолі Bedrock. Сама ідея — як у <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-34">Text embeddings</a>.</p>
+<p><a id="lesson-36"></a></p>
+<h3 id="36-the-full-rag-flow">36. The full RAG flow</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-full-rag-flow">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-35">Building with the Claude API → The full RAG flow</a>.</p>
+<p><a id="lesson-37"></a></p>
+<h3 id="37-implementing-the-rag-flow">37. Implementing the RAG flow</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-the-rag-flow">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-36">Building with the Claude API → Implementing the RAG flow</a>.</p>
+<p><a id="lesson-38"></a></p>
+<h3 id="38-bm25-lexical-search">38. BM25 lexical search</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/bm25-lexical-search">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-37">Building with the Claude API → BM25 lexical search</a>.</p>
+<p><a id="lesson-39"></a></p>
+<h3 id="39-a-multi-search-rag-pipeline">39. A multi-search RAG pipeline</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/a-multi-search-rag-pipeline">Першоджерело</a></p>
+<p>Гібридний пошук: векторний індекс і BM25, результати зливаються через reciprocal rank fusion. Те саме, що <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-38">A Multi-Index RAG pipeline</a>.</p>
+<p><a id="lesson-40"></a></p>
+<h3 id="40-reranking-results">40. Reranking results</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/reranking-results">Першоджерело</a></p>
+<p>Після гібридного пошуку Claude ще раз впорядковує результати. Прийом: дати кожному шматку короткий ID і просити у відповідь лише список ID, а не текст — так набагато швидше.</p>
+<pre class="sketch-src">flow
+Векторний пошук + BM25
+Злиття результатів
+!Claude впорядковує за ID
+Найкращі шматки в промпт</pre>
+<p>Ціна — ще один виклик на кожен пошук.</p>
+<p><a id="lesson-41"></a></p>
+<h3 id="41-contextual-retrieval">41. Contextual retrieval</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/contextual-retrieval">Першоджерело</a></p>
+<p>Перед індексацією кожен шматок разом з документом іде до Claude, і той пише коротку довідку «де цей шматок у документі». Індексується довідка + шматок. Для великих документів замість усього тексту — перші шматки і кілька попередніх.</p>
+<ul>
+<li><strong>Перевірка</strong> · Це один додатковий виклик на кожен шматок. Курс сам каже, що на простих документах виграш скромний, а росте там, де багато перехресних посилань.</li>
+</ul>
+<h2 id="features-of-claude">Features of Claude</h2>
+<p><a id="lesson-42"></a></p>
+<h3 id="42-extended-thinking">42. Extended thinking</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/extended-thinking">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-39">Building with the Claude API → Extended thinking</a>.</p>
+<p><a id="lesson-43"></a></p>
+<h3 id="43-image-support">43. Image support</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/image-support">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-40">Building with the Claude API → Image support</a>.</p>
+<p><a id="lesson-44"></a></p>
+<h3 id="44-pdf-support">44. PDF support</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/pdf-support">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-41">Building with the Claude API → PDF support</a>.</p>
+<p><a id="lesson-45"></a></p>
+<h3 id="45-citations">45. Citations</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/citations">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-42">Building with the Claude API → Citations</a>.</p>
+<p><a id="lesson-46"></a></p>
+<h3 id="46-prompt-caching">46. Prompt caching</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-caching">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-43">Building with the Claude API → Prompt caching</a>.</p>
+<p><a id="lesson-47"></a></p>
+<h3 id="47-rules-of-prompt-caching">47. Rules of prompt caching</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/rules-of-prompt-caching">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-44">Building with the Claude API → Rules of prompt caching</a>.</p>
+<h2 id="model-context-protocol">Model Context Protocol</h2>
+<p><a id="lesson-48"></a></p>
+<h3 id="48-introducing-mcp">48. Introducing MCP</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-mcp">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-47">Building with the Claude API → Introducing MCP</a>.</p>
+<p><a id="lesson-49"></a></p>
+<h3 id="49-mcp-clients">49. MCP clients</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/mcp-clients">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-48">Building with the Claude API → MCP clients</a>.</p>
+<p><a id="lesson-50"></a></p>
+<h3 id="50-project-setup">50. Project setup</h3>
+<p>1 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/project-setup">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-49">Building with the Claude API → Project setup</a>.</p>
+<p><a id="lesson-51"></a></p>
+<h3 id="51-defining-tools-with-mcp">51. Defining tools with MCP</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-tools-with-mcp">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-50">Building with the Claude API → Defining tools with MCP</a>.</p>
+<p><a id="lesson-52"></a></p>
+<h3 id="52-the-server-inspector">52. The server inspector</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-server-inspector">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-51">Building with the Claude API → The server inspector</a>.</p>
+<p><a id="lesson-53"></a></p>
+<h3 id="53-implementing-a-client">53. Implementing a client</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-a-client">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-52">Building with the Claude API → Implementing a client</a>.</p>
+<p><a id="lesson-54"></a></p>
+<h3 id="54-defining-resources">54. Defining resources</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-resources">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-53">Building with the Claude API → Defining resources</a>.</p>
+<p><a id="lesson-55"></a></p>
+<h3 id="55-accessing-resources">55. Accessing resources</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/accessing-resources">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-54">Building with the Claude API → Accessing resources</a>.</p>
+<p><a id="lesson-56"></a></p>
+<h3 id="56-defining-prompts">56. Defining prompts</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-prompts">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-55">Building with the Claude API → Defining prompts</a>.</p>
+<p><a id="lesson-57"></a></p>
+<h3 id="57-prompts-in-the-client">57. Prompts in the client</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompts-in-the-client">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-56">Building with the Claude API → Prompts in the client</a>.</p>
+<p><a id="lesson-58"></a></p>
+<h3 id="58-mcp-review">58. MCP review</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/mcp-review">Першоджерело</a></p>
+<p>Tools вирішує модель, resources — застосунок, prompts — людина. Детально — <a href="/atlas/notes/claude-academy/courses/introduction-to-model-context-protocol#lesson-10">MCP review</a>.</p>
+<h2 id="agents">Agents</h2>
+<p><a id="lesson-59"></a></p>
+<h3 id="59-claude-code-in-action">59. Claude Code in action</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/claude-code-in-action">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-59">Building with the Claude API → Claude Code in action</a>.</p>
+<p><a id="lesson-60"></a></p>
+<h3 id="60-adding-mcp-servers-to-claude-code">60. Adding MCP servers to Claude Code</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/enhancements-with-mcp-servers">Першоджерело</a></p>
+<p>Той самий матеріал, що в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-60">Building with the Claude API → Adding MCP servers to Claude Code</a>.</p>
+<p><a id="lesson-61"></a></p>
+<h3 id="61-parallelizing-claude-code">61. Parallelizing Claude Code</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/parallelizing-claude-code">Першоджерело</a></p>
+<p>Кілька Claude Code одночасно, кожен у своєму git worktree, щоб не конфліктувати у файлах. Курс робить власну команду в <code>.claude/commands/</code>, яка створює worktree в <code>.trees</code> і підтягує <code>.venv</code> симлінком, і окрему команду для злиття.</p>
+<p><a id="lesson-62"></a></p>
+<h3 id="62-automated-debugging">62. Automated debugging</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/automated-debugging">Першоджерело</a></p>
+<p>Щоденний GitHub Action: забрати логи CloudWatch за добу, Claude прибирає дублікати помилок, пробує виправити і відкриває PR.</p>
+<pre class="sketch-src">flow
+Логи CloudWatch за 24 год
+Claude групує помилки
+Пробує виправити
+!PR на рев'ю людині</pre>
+<p>Приклад: чатбот падав лише на проді через одрук в ID моделі. Поради: вузькі права на CloudWatch, ліміт кількості помилок під контекст, PR завжди рев’ює людина.</p>
+<p><a id="lesson-63"></a></p>
+<h3 id="63-computer-use">63. Computer Use</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/computer-use">Першоджерело</a></p>
+<p>Claude робить скриншоти, клікає і друкує в ізольованому контейнері з робочим столом. Приклад QA: перевірка автодоповнення @-згадок у React — два з трьох сценаріїв пройшли, на backspace список з’являвся не там. Поради: конкретні кроки, критерії успіху, ключові знахідки перевіряти вручну.</p>
+<p><a id="lesson-64"></a></p>
+<h3 id="64-how-computer-use-works">64. How Computer Use works</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/how-computer-use-works">Першоджерело</a></p>
+<p>Той самий цикл tool use, що й зі звичайними інструментами: Claude просить дію, твій сервер виконує її в Docker-контейнері з браузером і повертає скриншот. Для запуску — Docker, профіль AWS і референсна реалізація з репозиторію quickstarts Anthropic.</p>
+<p><a id="lesson-65"></a></p>
+<h3 id="65-qualities-of-agents">65. Qualities of agents</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/qualities-of-agents">Першоджерело</a></p>
+<p>Чотири якості хорошого агента:</p>
+<pre class="sketch-src">checklist
+Невеликий набір інструментів у циклі
+!Контекст вирішує все: спершу подивитись
+Цінні задачі з дешевими помилками
+Постійна оцінка промптів і описів інструментів</pre>
+<p>Приклад: Claude Code додав тест за чотири виклики — два читання, одна правка, один запуск тестів.</p>
+<h2 id="final-assessment">Final assessment</h2>
+<p>Вісім офіційних quiz і бейдж.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-with-amazon-bedrock.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#course-introduction" data-astro-cid-iyxugrip>Course introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-overview-of-claude-models" data-astro-cid-iyxugrip>1. Overview of Claude Models</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#working-with-the-api" data-astro-cid-iyxugrip>Working with the API</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-accessing-the-api" data-astro-cid-iyxugrip>2. Accessing the API</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-making-a-request" data-astro-cid-iyxugrip>3. Making a request</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-multi-turn-conversations" data-astro-cid-iyxugrip>4. Multi-Turn conversations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-system-prompts" data-astro-cid-iyxugrip>5. System prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-temperature" data-astro-cid-iyxugrip>6. Temperature</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-streaming" data-astro-cid-iyxugrip>7. Streaming</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-controlling-model-output" data-astro-cid-iyxugrip>8. Controlling model output</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-structured-data" data-astro-cid-iyxugrip>9. Structured data</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#prompt-evaluations" data-astro-cid-iyxugrip>Prompt evaluations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-prompt-evaluation" data-astro-cid-iyxugrip>10. Prompt evaluation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-a-typical-eval-workflow" data-astro-cid-iyxugrip>11. A typical eval workflow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-generating-test-datasets" data-astro-cid-iyxugrip>12. Generating test datasets</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-running-the-eval" data-astro-cid-iyxugrip>13. Running the eval</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-model-based-grading" data-astro-cid-iyxugrip>14. Model based grading</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#15-code-based-grading" data-astro-cid-iyxugrip>15. Code based grading</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#prompt-engineering" data-astro-cid-iyxugrip>Prompt engineering</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#16-prompt-engineering" data-astro-cid-iyxugrip>16. Prompt engineering</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#17-being-clear-and-direct" data-astro-cid-iyxugrip>17. Being clear and direct</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#18-being-specific" data-astro-cid-iyxugrip>18. Being specific</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#19-structure-with-xml-tags" data-astro-cid-iyxugrip>19. Structure with XML tags</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#20-providing-examples" data-astro-cid-iyxugrip>20. Providing examples</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#tool-use" data-astro-cid-iyxugrip>Tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#21-introducing-tool-use" data-astro-cid-iyxugrip>21. Introducing tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#22-tool-functions" data-astro-cid-iyxugrip>22. Tool functions</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#23-json-schema-for-tools" data-astro-cid-iyxugrip>23. JSON Schema for tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#24-handling-tool-use-responses" data-astro-cid-iyxugrip>24. Handling tool use responses</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#25-running-tool-functions" data-astro-cid-iyxugrip>25. Running tool functions</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#26-sending-tool-results" data-astro-cid-iyxugrip>26. Sending tool results</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#27-multi-turn-conversations-with-tools" data-astro-cid-iyxugrip>27. Multi-Turn conversations with tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#28-adding-multiple-tools" data-astro-cid-iyxugrip>28. Adding multiple tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#29-batch-tool-use" data-astro-cid-iyxugrip>29. Batch tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#30-structured-data-with-tools" data-astro-cid-iyxugrip>30. Structured data with tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#31-flexible-tool-extraction" data-astro-cid-iyxugrip>31. Flexible tool extraction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#32-the-text-editor-tool" data-astro-cid-iyxugrip>32. The text editor tool</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#retrieval-augmented-generation" data-astro-cid-iyxugrip>Retrieval Augmented Generation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#33-introducing-retrieval-augmented-generation" data-astro-cid-iyxugrip>33. Introducing Retrieval Augmented Generation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#34-text-chunking-strategies" data-astro-cid-iyxugrip>34. Text chunking strategies</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#35-text-embeddings" data-astro-cid-iyxugrip>35. Text embeddings</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#36-the-full-rag-flow" data-astro-cid-iyxugrip>36. The full RAG flow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#37-implementing-the-rag-flow" data-astro-cid-iyxugrip>37. Implementing the RAG flow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#38-bm25-lexical-search" data-astro-cid-iyxugrip>38. BM25 lexical search</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#39-a-multi-search-rag-pipeline" data-astro-cid-iyxugrip>39. A multi-search RAG pipeline</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#40-reranking-results" data-astro-cid-iyxugrip>40. Reranking results</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#41-contextual-retrieval" data-astro-cid-iyxugrip>41. Contextual retrieval</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#features-of-claude" data-astro-cid-iyxugrip>Features of Claude</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#42-extended-thinking" data-astro-cid-iyxugrip>42. Extended thinking</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#43-image-support" data-astro-cid-iyxugrip>43. Image support</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#44-pdf-support" data-astro-cid-iyxugrip>44. PDF support</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#45-citations" data-astro-cid-iyxugrip>45. Citations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#46-prompt-caching" data-astro-cid-iyxugrip>46. Prompt caching</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#47-rules-of-prompt-caching" data-astro-cid-iyxugrip>47. Rules of prompt caching</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#model-context-protocol" data-astro-cid-iyxugrip>Model Context Protocol</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#48-introducing-mcp" data-astro-cid-iyxugrip>48. Introducing MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#49-mcp-clients" data-astro-cid-iyxugrip>49. MCP clients</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#50-project-setup" data-astro-cid-iyxugrip>50. Project setup</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#51-defining-tools-with-mcp" data-astro-cid-iyxugrip>51. Defining tools with MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#52-the-server-inspector" data-astro-cid-iyxugrip>52. The server inspector</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#53-implementing-a-client" data-astro-cid-iyxugrip>53. Implementing a client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#54-defining-resources" data-astro-cid-iyxugrip>54. Defining resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#55-accessing-resources" data-astro-cid-iyxugrip>55. Accessing resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#56-defining-prompts" data-astro-cid-iyxugrip>56. Defining prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#57-prompts-in-the-client" data-astro-cid-iyxugrip>57. Prompts in the client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#58-mcp-review" data-astro-cid-iyxugrip>58. MCP review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#agents" data-astro-cid-iyxugrip>Agents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#59-claude-code-in-action" data-astro-cid-iyxugrip>59. Claude Code in action</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#60-adding-mcp-servers-to-claude-code" data-astro-cid-iyxugrip>60. Adding MCP servers to Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#61-parallelizing-claude-code" data-astro-cid-iyxugrip>61. Parallelizing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#62-automated-debugging" data-astro-cid-iyxugrip>62. Automated debugging</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#63-computer-use" data-astro-cid-iyxugrip>63. Computer Use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#64-how-computer-use-works" data-astro-cid-iyxugrip>64. How Computer Use works</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#65-qualities-of-agents" data-astro-cid-iyxugrip>65. Qualities of agents</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#final-assessment" data-astro-cid-iyxugrip>Final assessment</a></li></ul></nav></template><template data-body="en" data-title="Claude with Amazon Bedrock" data-astro-cid-iyxugrip><h1 id="claude-with-amazon-bedrock">Claude with Amazon Bedrock</h1>
+<p>65 lessons · 480 min per catalog · 8 official quizzes · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock">Course page</a></p>
+<p>The same path as <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api">Building with the Claude API</a>, but Claude is called through Amazon Bedrock. Most lessons are the same, so only what’s different on Bedrock is covered in detail here; shared lessons link to the API note.</p>
+<pre class="sketch-src">compare
+Claude API directly | anthropic SDK; an API key; messages.create
+!Amazon Bedrock | boto3, the bedrock-runtime client; AWS credentials; converse and converse_stream</pre>
+<p>Two more differences that trip people up: the model is called through an inference profile (<code>us.anthropic.claude-haiku-4-5-20251001-v1:0</code>), not the catalog ID, and embeddings here come from Amazon Titan.</p>
+<h2 id="course-introduction">Course introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-overview-of-claude-models">1. Overview of Claude Models</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/overview-of-claude-models">Source</a></p>
+<p>Three families: Opus, Sonnet, Haiku — intelligence versus speed and cost. The course’s advice: Haiku for fast user-facing replies, Sonnet for core logic, Opus for complex reasoning, and you can mix them in one app. The course runs on Haiku 4.5.</p>
+<h2 id="working-with-the-api">Working with the API</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-accessing-the-api">2. Accessing the API</h3>
+<p>1 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/accessing-the-api">Source</a></p>
+<p>The request path: browser → your server → the Bedrock client with a model ID → Claude → the reply back. As with the direct API, never call it from the browser. Details in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-01">Accessing the API</a>.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-making-a-request">3. Making a request</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/making-a-request">Source</a></p>
+<p><code>pip install boto3</code>, credentials via <code>aws configure</code> (without them, <code>NoCredentialsError</code>). The client is <code>boto3.client("bedrock-runtime", region_name="us-west-2")</code>, the call is <code>client.converse(modelId=..., messages=...)</code>. The reply text sits at <code>response["output"]["message"]["content"][0]["text"]</code>.</p>
+<ul>
+<li><strong>Check</strong> · Take the model ID from the Cross-region inference page, not the catalog. If the model isn’t in your region, the error is cryptic, so that’s the first thing to check.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-multi-turn-conversations">4. Multi-Turn conversations</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/multi-turn-conversations">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-04">Building with the Claude API → Multi-Turn conversations</a>.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-system-prompts">5. System prompts</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/system-prompts">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-05">Building with the Claude API → System prompts</a>.</p>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-temperature">6. Temperature</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/temperature">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-06">Building with the Claude API → Temperature</a>.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-streaming">7. Streaming</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/streaming">Source</a></p>
+<p><code>client.converse_stream(...)</code> returns a stream of events: messageStart → contentBlockDelta (text chunks) → contentBlockStop → messageStop → metadata. The text is in <code>event["contentBlockDelta"]["delta"]["text"]</code>. In production the chunks go to the client over WebSockets or SSE, and the full message is stored at the end.</p>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-controlling-model-output">8. Controlling model output</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/controlling-model-output">Source</a></p>
+<p>Two techniques: prefill the start of the assistant’s reply (“Coffee is better because”) and stop sequences. On Bedrock they go in <code>inferenceConfig={"stopSequences": [...]}</code>, and the system prompt is a separate field, <code>system=[{"text": ...}]</code>. Example: “count from 1 to 10” with a stop on “5” gives “1, 2, 3, 4,”.</p>
+<ul>
+<li><strong>Check</strong> · On Claude 4.6+ a prefilled assistant reply returns an error. For newer models, use the prompt or structured outputs.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-structured-data">9. Structured data</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-08">Building with the Claude API → Structured data</a>.</p>
+<h2 id="prompt-evaluations">Prompt evaluations</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-prompt-evaluation">10. Prompt evaluation</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-evaluation">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-09">Building with the Claude API → Prompt evaluation</a>.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-a-typical-eval-workflow">11. A typical eval workflow</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/a-typical-eval-workflow">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-10">Building with the Claude API → A typical eval workflow</a>.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-generating-test-datasets">12. Generating test datasets</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/generating-test-datasets">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-11">Building with the Claude API → Generating test datasets</a>.</p>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-running-the-eval">13. Running the eval</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/running-the-eval">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-12">Building with the Claude API → Running the eval</a>.</p>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-model-based-grading">14. Model based grading</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/model-based-grading">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-13">Building with the Claude API → Model based grading</a>.</p>
+<p><a id="lesson-15"></a></p>
+<h3 id="15-code-based-grading">15. Code based grading</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/code-based-grading">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-14">Building with the Claude API → Code based grading</a>.</p>
+<h2 id="prompt-engineering">Prompt engineering</h2>
+<p><a id="lesson-16"></a></p>
+<h3 id="16-prompt-engineering">16. Prompt engineering</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-engineering">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-15">Building with the Claude API → Prompt engineering</a>.</p>
+<p><a id="lesson-17"></a></p>
+<h3 id="17-being-clear-and-direct">17. Being clear and direct</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/being-clear-and-direct">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-16">Building with the Claude API → Being clear and direct</a>.</p>
+<p><a id="lesson-18"></a></p>
+<h3 id="18-being-specific">18. Being specific</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/being-specific">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-17">Building with the Claude API → Being specific</a>.</p>
+<p><a id="lesson-19"></a></p>
+<h3 id="19-structure-with-xml-tags">19. Structure with XML tags</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structure-with-xml-tags">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-18">Building with the Claude API → Structure with XML tags</a>.</p>
+<p><a id="lesson-20"></a></p>
+<h3 id="20-providing-examples">20. Providing examples</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/providing-examples">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-19">Building with the Claude API → Providing examples</a>.</p>
+<h2 id="tool-use">Tool use</h2>
+<p><a id="lesson-21"></a></p>
+<h3 id="21-introducing-tool-use">21. Introducing tool use</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-tool-use">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-20">Building with the Claude API → Introducing tool use</a>.</p>
+<p><a id="lesson-22"></a></p>
+<h3 id="22-tool-functions">22. Tool functions</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/tool-functions">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-22">Building with the Claude API → Tool functions</a>.</p>
+<p><a id="lesson-23"></a></p>
+<h3 id="23-json-schema-for-tools">23. JSON Schema for tools</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/json-schema-for-tools">Source</a></p>
+<p>A tool schema on Bedrock: <code>name</code>, <code>description</code> and <code>inputSchema</code> wrapped as <code>{"json": {...}}</code>. The course’s trick: write a sample of the arguments, turn it into JSON Schema with a converter, remove <code>$schema</code> and add detailed field descriptions. The tool description: 3–4 sentences.</p>
+<p><a id="lesson-24"></a></p>
+<h3 id="24-handling-tool-use-responses">24. Handling tool use responses</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/handling-tool-use-responses">Source</a></p>
+<p><code>toolChoice</code>: <code>auto</code> (the default), <code>any</code>, or a specific tool. A tool reply has several parts: text and <code>toolUse</code> with <code>toolUseId</code>, <code>name</code>, <code>input</code>. The call signal is <code>stopReason == "tool_use"</code>.</p>
+<p><a id="lesson-25"></a></p>
+<h3 id="25-running-tool-functions">25. Running tool functions</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/running-tool-functions">Source</a></p>
+<p>The result goes back as a <code>toolResult</code> with the same <code>toolUseId</code>, the result text and a <code>status</code>: <code>success</code> or <code>error</code>. Wrap every call in try/except: the error text helps Claude fix the arguments.</p>
+<p><a id="lesson-26"></a></p>
+<h3 id="26-sending-tool-results">26. Sending tool results</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/sending-tool-results">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-25">Building with the Claude API → Sending tool results</a>.</p>
+<p><a id="lesson-27"></a></p>
+<h3 id="27-multi-turn-conversations-with-tools">27. Multi-Turn conversations with tools</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/multi-turn-conversations-with-tools">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-26">Building with the Claude API → Multi-Turn conversations with tools</a>.</p>
+<p><a id="lesson-28"></a></p>
+<h3 id="28-adding-multiple-tools">28. Adding multiple tools</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/adding-multiple-tools">Source</a></p>
+<p>A new tool = a schema in the <code>tools</code> list + a branch in <code>run_tool</code>. Test: “remind me about the doctor in 100 days” — three calls in a row: date, +100 days, reminder.</p>
+<p><a id="lesson-29"></a></p>
+<h3 id="29-batch-tool-use">29. Batch tool use</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/batch-tool-use">Source</a></p>
+<p>Claude often calls independent tools one at a time. The course’s workaround is a custom <code>batch_tool</code> whose arguments hold a list of calls. One request instead of several.</p>
+<ul>
+<li><strong>Check</strong> · This is a homemade workaround, not a Bedrock feature. On newer models, first check whether they already make parallel calls on their own.</li>
+</ul>
+<p><a id="lesson-30"></a></p>
+<h3 id="30-structured-data-with-tools">30. Structured data with tools</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data-with-tools">Source</a></p>
+<p>Data extraction through a tool: describe the schema of the data you want as a tool, force Claude to call it and read the arguments. More reliable than prefill and stop sequences.</p>
+<ul>
+<li><strong>Check</strong> · On Opus 5.5 and Sonnet 5.5 a forced tool call returns an error; the course itself points to the docs.</li>
+</ul>
+<p><a id="lesson-31"></a></p>
+<h3 id="31-flexible-tool-extraction">31. Flexible tool extraction</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/flexible-tool-extraction">Source</a></p>
+<p>One generic <code>to_json</code> tool with arbitrary fields, and you describe the structure you want in the prompt. By the course’s estimate, about 90% of a dedicated schema’s quality for 10% of the effort. For critical production and nested data, still use a dedicated schema.</p>
+<p><a id="lesson-32"></a></p>
+<h3 id="32-the-text-editor-tool">32. The text editor tool</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-text-editor-tool">Source</a></p>
+<p>A built-in tool: Claude knows the schema, you write the handler. Commands: view, str_replace, create, insert. The version depends on the model; current IDs are in the AWS docs.</p>
+<h2 id="retrieval-augmented-generation">Retrieval Augmented Generation</h2>
+<p><a id="lesson-33"></a></p>
+<h3 id="33-introducing-retrieval-augmented-generation">33. Introducing Retrieval Augmented Generation</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-retrieval-augmented-generation">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-32">Building with the Claude API → Introducing Retrieval Augmented Generation</a>.</p>
+<p><a id="lesson-34"></a></p>
+<h3 id="34-text-chunking-strategies">34. Text chunking strategies</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/text-chunking-strategies">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-33">Building with the Claude API → Text chunking strategies</a>.</p>
+<p><a id="lesson-35"></a></p>
+<h3 id="35-text-embeddings">35. Text embeddings</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/text-embeddings">Source</a></p>
+<p>On Bedrock embeddings come from Amazon Titan: <code>amazon.titan-embed-text-v2:0</code>, 1024 numbers, called via <code>client.invoke_model(...)</code>. Access to Titan has to be requested separately in the Bedrock console. The idea itself is as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-34">Text embeddings</a>.</p>
+<p><a id="lesson-36"></a></p>
+<h3 id="36-the-full-rag-flow">36. The full RAG flow</h3>
+<p>4 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-full-rag-flow">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-35">Building with the Claude API → The full RAG flow</a>.</p>
+<p><a id="lesson-37"></a></p>
+<h3 id="37-implementing-the-rag-flow">37. Implementing the RAG flow</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-the-rag-flow">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-36">Building with the Claude API → Implementing the RAG flow</a>.</p>
+<p><a id="lesson-38"></a></p>
+<h3 id="38-bm25-lexical-search">38. BM25 lexical search</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/bm25-lexical-search">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-37">Building with the Claude API → BM25 lexical search</a>.</p>
+<p><a id="lesson-39"></a></p>
+<h3 id="39-a-multi-search-rag-pipeline">39. A multi-search RAG pipeline</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/a-multi-search-rag-pipeline">Source</a></p>
+<p>Hybrid search: a vector index and BM25, results merged through reciprocal rank fusion. The same as <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-38">A Multi-Index RAG pipeline</a>.</p>
+<p><a id="lesson-40"></a></p>
+<h3 id="40-reranking-results">40. Reranking results</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/reranking-results">Source</a></p>
+<p>After hybrid search, Claude reorders the results once more. The trick: give each chunk a short ID and ask for just a list of IDs back, not the text — much faster.</p>
+<pre class="sketch-src">flow
+Vector search + BM25
+Merge results
+!Claude reorders by ID
+Best chunks into the prompt</pre>
+<p>The price is one more call per search.</p>
+<p><a id="lesson-41"></a></p>
+<h3 id="41-contextual-retrieval">41. Contextual retrieval</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/contextual-retrieval">Source</a></p>
+<p>Before indexing, each chunk goes to Claude together with the document, and Claude writes a short note on “where this chunk sits in the document”. The note + chunk is what gets indexed. For large documents, instead of the whole text — the first chunks and a few preceding ones.</p>
+<ul>
+<li><strong>Check</strong> · That’s one extra call per chunk. The course itself says the gain is modest on simple documents and grows where there are many cross-references.</li>
+</ul>
+<h2 id="features-of-claude">Features of Claude</h2>
+<p><a id="lesson-42"></a></p>
+<h3 id="42-extended-thinking">42. Extended thinking</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/extended-thinking">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-39">Building with the Claude API → Extended thinking</a>.</p>
+<p><a id="lesson-43"></a></p>
+<h3 id="43-image-support">43. Image support</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/image-support">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-40">Building with the Claude API → Image support</a>.</p>
+<p><a id="lesson-44"></a></p>
+<h3 id="44-pdf-support">44. PDF support</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/pdf-support">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-41">Building with the Claude API → PDF support</a>.</p>
+<p><a id="lesson-45"></a></p>
+<h3 id="45-citations">45. Citations</h3>
+<p>4 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/citations">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-42">Building with the Claude API → Citations</a>.</p>
+<p><a id="lesson-46"></a></p>
+<h3 id="46-prompt-caching">46. Prompt caching</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-caching">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-43">Building with the Claude API → Prompt caching</a>.</p>
+<p><a id="lesson-47"></a></p>
+<h3 id="47-rules-of-prompt-caching">47. Rules of prompt caching</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/rules-of-prompt-caching">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-44">Building with the Claude API → Rules of prompt caching</a>.</p>
+<h2 id="model-context-protocol">Model Context Protocol</h2>
+<p><a id="lesson-48"></a></p>
+<h3 id="48-introducing-mcp">48. Introducing MCP</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-mcp">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-47">Building with the Claude API → Introducing MCP</a>.</p>
+<p><a id="lesson-49"></a></p>
+<h3 id="49-mcp-clients">49. MCP clients</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/mcp-clients">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-48">Building with the Claude API → MCP clients</a>.</p>
+<p><a id="lesson-50"></a></p>
+<h3 id="50-project-setup">50. Project setup</h3>
+<p>1 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/project-setup">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-49">Building with the Claude API → Project setup</a>.</p>
+<p><a id="lesson-51"></a></p>
+<h3 id="51-defining-tools-with-mcp">51. Defining tools with MCP</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-tools-with-mcp">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-50">Building with the Claude API → Defining tools with MCP</a>.</p>
+<p><a id="lesson-52"></a></p>
+<h3 id="52-the-server-inspector">52. The server inspector</h3>
+<p>4 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-server-inspector">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-51">Building with the Claude API → The server inspector</a>.</p>
+<p><a id="lesson-53"></a></p>
+<h3 id="53-implementing-a-client">53. Implementing a client</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-a-client">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-52">Building with the Claude API → Implementing a client</a>.</p>
+<p><a id="lesson-54"></a></p>
+<h3 id="54-defining-resources">54. Defining resources</h3>
+<p>4 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-resources">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-53">Building with the Claude API → Defining resources</a>.</p>
+<p><a id="lesson-55"></a></p>
+<h3 id="55-accessing-resources">55. Accessing resources</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/accessing-resources">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-54">Building with the Claude API → Accessing resources</a>.</p>
+<p><a id="lesson-56"></a></p>
+<h3 id="56-defining-prompts">56. Defining prompts</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-prompts">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-55">Building with the Claude API → Defining prompts</a>.</p>
+<p><a id="lesson-57"></a></p>
+<h3 id="57-prompts-in-the-client">57. Prompts in the client</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompts-in-the-client">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-56">Building with the Claude API → Prompts in the client</a>.</p>
+<p><a id="lesson-58"></a></p>
+<h3 id="58-mcp-review">58. MCP review</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/mcp-review">Source</a></p>
+<p>The model decides on tools, the app on resources, the person on prompts. Details: <a href="/atlas/notes/claude-academy/courses/introduction-to-model-context-protocol#lesson-10">MCP review</a>.</p>
+<h2 id="agents">Agents</h2>
+<p><a id="lesson-59"></a></p>
+<h3 id="59-claude-code-in-action">59. Claude Code in action</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/claude-code-in-action">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-59">Building with the Claude API → Claude Code in action</a>.</p>
+<p><a id="lesson-60"></a></p>
+<h3 id="60-adding-mcp-servers-to-claude-code">60. Adding MCP servers to Claude Code</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/enhancements-with-mcp-servers">Source</a></p>
+<p>Same material as in <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-60">Building with the Claude API → Adding MCP servers to Claude Code</a>.</p>
+<p><a id="lesson-61"></a></p>
+<h3 id="61-parallelizing-claude-code">61. Parallelizing Claude Code</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/parallelizing-claude-code">Source</a></p>
+<p>Several Claude Codes at once, each in its own git worktree so they don’t clash over files. The course makes a custom command in <code>.claude/commands/</code> that creates a worktree in <code>.trees</code> and symlinks <code>.venv</code>, plus a separate merge command.</p>
+<p><a id="lesson-62"></a></p>
+<h3 id="62-automated-debugging">62. Automated debugging</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/automated-debugging">Source</a></p>
+<p>A daily GitHub Action: pull a day of CloudWatch logs, Claude dedupes the errors, tries a fix and opens a PR.</p>
+<pre class="sketch-src">flow
+24 h of CloudWatch logs
+Claude groups the errors
+Tries a fix
+!PR for a person to review</pre>
+<p>Example: a chatbot failed only in production because of a typo in the model ID. Tips: narrow CloudWatch permissions, cap the number of errors to fit the context, a person always reviews the PR.</p>
+<p><a id="lesson-63"></a></p>
+<h3 id="63-computer-use">63. Computer Use</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/computer-use">Source</a></p>
+<p>Claude takes screenshots, clicks and types in an isolated container with a desktop. A QA example: testing @-mention autocomplete in React — two of three scenarios passed; on backspace the list appeared in the wrong place. Tips: concrete steps, success criteria, verify key findings by hand.</p>
+<p><a id="lesson-64"></a></p>
+<h3 id="64-how-computer-use-works">64. How Computer Use works</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/how-computer-use-works">Source</a></p>
+<p>The same tool-use loop as with ordinary tools: Claude asks for an action, your server runs it in a Docker container with a browser and returns a screenshot. To run it: Docker, an AWS profile, and the reference implementation from Anthropic’s quickstarts repo.</p>
+<p><a id="lesson-65"></a></p>
+<h3 id="65-qualities-of-agents">65. Qualities of agents</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/qualities-of-agents">Source</a></p>
+<p>Four qualities of a good agent:</p>
+<pre class="sketch-src">checklist
+A small set of tools in a loop
+!Context is everything: look first
+Valuable tasks with cheap mistakes
+Ongoing evaluation of prompts and tool descriptions</pre>
+<p>Example: Claude Code added a test in four calls — two reads, one edit, one test run.</p>
+<h2 id="final-assessment">Final assessment</h2>
+<p>Eight official quizzes and a badge.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-with-amazon-bedrock.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#course-introduction" data-astro-cid-iyxugrip>Course introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-overview-of-claude-models" data-astro-cid-iyxugrip>1. Overview of Claude Models</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#working-with-the-api" data-astro-cid-iyxugrip>Working with the API</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-accessing-the-api" data-astro-cid-iyxugrip>2. Accessing the API</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-making-a-request" data-astro-cid-iyxugrip>3. Making a request</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-multi-turn-conversations" data-astro-cid-iyxugrip>4. Multi-Turn conversations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-system-prompts" data-astro-cid-iyxugrip>5. System prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-temperature" data-astro-cid-iyxugrip>6. Temperature</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-streaming" data-astro-cid-iyxugrip>7. Streaming</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-controlling-model-output" data-astro-cid-iyxugrip>8. Controlling model output</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-structured-data" data-astro-cid-iyxugrip>9. Structured data</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#prompt-evaluations" data-astro-cid-iyxugrip>Prompt evaluations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-prompt-evaluation" data-astro-cid-iyxugrip>10. Prompt evaluation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-a-typical-eval-workflow" data-astro-cid-iyxugrip>11. A typical eval workflow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-generating-test-datasets" data-astro-cid-iyxugrip>12. Generating test datasets</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-running-the-eval" data-astro-cid-iyxugrip>13. Running the eval</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-model-based-grading" data-astro-cid-iyxugrip>14. Model based grading</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#15-code-based-grading" data-astro-cid-iyxugrip>15. Code based grading</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#prompt-engineering" data-astro-cid-iyxugrip>Prompt engineering</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#16-prompt-engineering" data-astro-cid-iyxugrip>16. Prompt engineering</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#17-being-clear-and-direct" data-astro-cid-iyxugrip>17. Being clear and direct</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#18-being-specific" data-astro-cid-iyxugrip>18. Being specific</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#19-structure-with-xml-tags" data-astro-cid-iyxugrip>19. Structure with XML tags</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#20-providing-examples" data-astro-cid-iyxugrip>20. Providing examples</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#tool-use" data-astro-cid-iyxugrip>Tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#21-introducing-tool-use" data-astro-cid-iyxugrip>21. Introducing tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#22-tool-functions" data-astro-cid-iyxugrip>22. Tool functions</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#23-json-schema-for-tools" data-astro-cid-iyxugrip>23. JSON Schema for tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#24-handling-tool-use-responses" data-astro-cid-iyxugrip>24. Handling tool use responses</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#25-running-tool-functions" data-astro-cid-iyxugrip>25. Running tool functions</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#26-sending-tool-results" data-astro-cid-iyxugrip>26. Sending tool results</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#27-multi-turn-conversations-with-tools" data-astro-cid-iyxugrip>27. Multi-Turn conversations with tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#28-adding-multiple-tools" data-astro-cid-iyxugrip>28. Adding multiple tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#29-batch-tool-use" data-astro-cid-iyxugrip>29. Batch tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#30-structured-data-with-tools" data-astro-cid-iyxugrip>30. Structured data with tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#31-flexible-tool-extraction" data-astro-cid-iyxugrip>31. Flexible tool extraction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#32-the-text-editor-tool" data-astro-cid-iyxugrip>32. The text editor tool</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#retrieval-augmented-generation" data-astro-cid-iyxugrip>Retrieval Augmented Generation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#33-introducing-retrieval-augmented-generation" data-astro-cid-iyxugrip>33. Introducing Retrieval Augmented Generation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#34-text-chunking-strategies" data-astro-cid-iyxugrip>34. Text chunking strategies</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#35-text-embeddings" data-astro-cid-iyxugrip>35. Text embeddings</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#36-the-full-rag-flow" data-astro-cid-iyxugrip>36. The full RAG flow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#37-implementing-the-rag-flow" data-astro-cid-iyxugrip>37. Implementing the RAG flow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#38-bm25-lexical-search" data-astro-cid-iyxugrip>38. BM25 lexical search</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#39-a-multi-search-rag-pipeline" data-astro-cid-iyxugrip>39. A multi-search RAG pipeline</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#40-reranking-results" data-astro-cid-iyxugrip>40. Reranking results</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#41-contextual-retrieval" data-astro-cid-iyxugrip>41. Contextual retrieval</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#features-of-claude" data-astro-cid-iyxugrip>Features of Claude</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#42-extended-thinking" data-astro-cid-iyxugrip>42. Extended thinking</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#43-image-support" data-astro-cid-iyxugrip>43. Image support</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#44-pdf-support" data-astro-cid-iyxugrip>44. PDF support</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#45-citations" data-astro-cid-iyxugrip>45. Citations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#46-prompt-caching" data-astro-cid-iyxugrip>46. Prompt caching</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#47-rules-of-prompt-caching" data-astro-cid-iyxugrip>47. Rules of prompt caching</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#model-context-protocol" data-astro-cid-iyxugrip>Model Context Protocol</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#48-introducing-mcp" data-astro-cid-iyxugrip>48. Introducing MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#49-mcp-clients" data-astro-cid-iyxugrip>49. MCP clients</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#50-project-setup" data-astro-cid-iyxugrip>50. Project setup</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#51-defining-tools-with-mcp" data-astro-cid-iyxugrip>51. Defining tools with MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#52-the-server-inspector" data-astro-cid-iyxugrip>52. The server inspector</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#53-implementing-a-client" data-astro-cid-iyxugrip>53. Implementing a client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#54-defining-resources" data-astro-cid-iyxugrip>54. Defining resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#55-accessing-resources" data-astro-cid-iyxugrip>55. Accessing resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#56-defining-prompts" data-astro-cid-iyxugrip>56. Defining prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#57-prompts-in-the-client" data-astro-cid-iyxugrip>57. Prompts in the client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#58-mcp-review" data-astro-cid-iyxugrip>58. MCP review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#agents" data-astro-cid-iyxugrip>Agents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#59-claude-code-in-action" data-astro-cid-iyxugrip>59. Claude Code in action</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#60-adding-mcp-servers-to-claude-code" data-astro-cid-iyxugrip>60. Adding MCP servers to Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#61-parallelizing-claude-code" data-astro-cid-iyxugrip>61. Parallelizing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#62-automated-debugging" data-astro-cid-iyxugrip>62. Automated debugging</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#63-computer-use" data-astro-cid-iyxugrip>63. Computer Use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#64-how-computer-use-works" data-astro-cid-iyxugrip>64. How Computer Use works</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#65-qualities-of-agents" data-astro-cid-iyxugrip>65. Qualities of agents</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#final-assessment" data-astro-cid-iyxugrip>Final assessment</a></li></ul></nav></template><template data-body="ru" data-title="Claude with Amazon Bedrock" data-astro-cid-iyxugrip><h1 id="claude-with-amazon-bedrock">Claude with Amazon Bedrock</h1>
+<p>65 уроков · 480 мин по каталогу · 8 официальных quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock">Страница курса</a></p>
+<p>Тот же путь, что и <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api">Building with the Claude API</a>, но Claude вызывается через Amazon Bedrock. Большинство уроков совпадают, поэтому тут подробно только то, что в Bedrock иначе, а общие уроки ведут к конспекту API.</p>
+<pre class="sketch-src">compare
+Claude API напрямую | anthropic SDK; ключ API; messages.create
+!Amazon Bedrock | boto3, клиент bedrock-runtime; учётные данные AWS; converse и converse_stream</pre>
+<p>Ещё два отличия, на которых спотыкаются: модель вызывается через inference profile (<code>us.anthropic.claude-haiku-4-5-20251001-v1:0</code>), а не ID из каталога, и эмбеддинги тут даёт Amazon Titan.</p>
+<h2 id="course-introduction">Course introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-overview-of-claude-models">1. Overview of Claude Models</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/overview-of-claude-models">Первоисточник</a></p>
+<p>Три семейства: Opus, Sonnet, Haiku — ум против скорости и цены. Совет курса: Haiku для быстрых ответов пользователю, Sonnet для основной логики, Opus для сложных рассуждений, и их можно смешивать в одном приложении. Курс работает на Haiku 4.5.</p>
+<h2 id="working-with-the-api">Working with the API</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-accessing-the-api">2. Accessing the API</h3>
+<p>1 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/accessing-the-api">Первоисточник</a></p>
+<p>Путь запроса: браузер → твой сервер → клиент Bedrock с ID модели → Claude → ответ обратно. Как и с прямым API, обращаться из браузера нельзя. Подробности — в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-01">Accessing the API</a>.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-making-a-request">3. Making a request</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/making-a-request">Первоисточник</a></p>
+<p><code>pip install boto3</code>, учётные данные через <code>aws configure</code> (без них — <code>NoCredentialsError</code>). Клиент — <code>boto3.client("bedrock-runtime", region_name="us-west-2")</code>, вызов — <code>client.converse(modelId=..., messages=...)</code>. Текст ответа лежит в <code>response["output"]["message"]["content"][0]["text"]</code>.</p>
+<ul>
+<li><strong>Проверка</strong> · ID модели берёшь со страницы Cross-region inference, а не из каталога. Если модели нет в регионе, ошибка будет непонятной — это первое, что стоит проверить.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-multi-turn-conversations">4. Multi-Turn conversations</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/multi-turn-conversations">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-04">Building with the Claude API → Multi-Turn conversations</a>.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-system-prompts">5. System prompts</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/system-prompts">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-05">Building with the Claude API → System prompts</a>.</p>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-temperature">6. Temperature</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/temperature">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-06">Building with the Claude API → Temperature</a>.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-streaming">7. Streaming</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/streaming">Первоисточник</a></p>
+<p><code>client.converse_stream(...)</code> возвращает поток событий: messageStart → contentBlockDelta (куски текста) → contentBlockStop → messageStop → metadata. Текст — в <code>event["contentBlockDelta"]["delta"]["text"]</code>. В продакшене куски идут клиенту через WebSockets или SSE, а целое сообщение сохраняется в конце.</p>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-controlling-model-output">8. Controlling model output</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/controlling-model-output">Первоисточник</a></p>
+<p>Два приёма: подставить начало ответа ассистента («Кофе лучше, потому что») и stop sequences. В Bedrock они идут в <code>inferenceConfig={"stopSequences": [...]}</code>, а system — отдельным полем <code>system=[{"text": ...}]</code>. Пример: «считай от 1 до 10» со стопом на «5» даёт «1, 2, 3, 4,».</p>
+<ul>
+<li><strong>Проверка</strong> · На Claude 4.6+ подставленный ответ ассистента даёт ошибку. Для новых моделей — промпт или structured outputs.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-structured-data">9. Structured data</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-08">Building with the Claude API → Structured data</a>.</p>
+<h2 id="prompt-evaluations">Prompt evaluations</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-prompt-evaluation">10. Prompt evaluation</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-evaluation">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-09">Building with the Claude API → Prompt evaluation</a>.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-a-typical-eval-workflow">11. A typical eval workflow</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/a-typical-eval-workflow">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-10">Building with the Claude API → A typical eval workflow</a>.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-generating-test-datasets">12. Generating test datasets</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/generating-test-datasets">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-11">Building with the Claude API → Generating test datasets</a>.</p>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-running-the-eval">13. Running the eval</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/running-the-eval">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-12">Building with the Claude API → Running the eval</a>.</p>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-model-based-grading">14. Model based grading</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/model-based-grading">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-13">Building with the Claude API → Model based grading</a>.</p>
+<p><a id="lesson-15"></a></p>
+<h3 id="15-code-based-grading">15. Code based grading</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/code-based-grading">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-14">Building with the Claude API → Code based grading</a>.</p>
+<h2 id="prompt-engineering">Prompt engineering</h2>
+<p><a id="lesson-16"></a></p>
+<h3 id="16-prompt-engineering">16. Prompt engineering</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-engineering">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-15">Building with the Claude API → Prompt engineering</a>.</p>
+<p><a id="lesson-17"></a></p>
+<h3 id="17-being-clear-and-direct">17. Being clear and direct</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/being-clear-and-direct">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-16">Building with the Claude API → Being clear and direct</a>.</p>
+<p><a id="lesson-18"></a></p>
+<h3 id="18-being-specific">18. Being specific</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/being-specific">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-17">Building with the Claude API → Being specific</a>.</p>
+<p><a id="lesson-19"></a></p>
+<h3 id="19-structure-with-xml-tags">19. Structure with XML tags</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structure-with-xml-tags">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-18">Building with the Claude API → Structure with XML tags</a>.</p>
+<p><a id="lesson-20"></a></p>
+<h3 id="20-providing-examples">20. Providing examples</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/providing-examples">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-19">Building with the Claude API → Providing examples</a>.</p>
+<h2 id="tool-use">Tool use</h2>
+<p><a id="lesson-21"></a></p>
+<h3 id="21-introducing-tool-use">21. Introducing tool use</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-tool-use">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-20">Building with the Claude API → Introducing tool use</a>.</p>
+<p><a id="lesson-22"></a></p>
+<h3 id="22-tool-functions">22. Tool functions</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/tool-functions">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-22">Building with the Claude API → Tool functions</a>.</p>
+<p><a id="lesson-23"></a></p>
+<h3 id="23-json-schema-for-tools">23. JSON Schema for tools</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/json-schema-for-tools">Первоисточник</a></p>
+<p>Схема инструмента в Bedrock: <code>name</code>, <code>description</code> и <code>inputSchema</code> с обёрткой <code>{"json": {...}}</code>. Приём курса: написать пример аргументов, превратить в JSON Schema конвертером, убрать <code>$schema</code> и дописать подробные описания полей. Описание инструмента — 3–4 предложения.</p>
+<p><a id="lesson-24"></a></p>
+<h3 id="24-handling-tool-use-responses">24. Handling tool use responses</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/handling-tool-use-responses">Первоисточник</a></p>
+<p><code>toolChoice</code>: <code>auto</code> (по умолчанию), <code>any</code> или конкретный инструмент. Ответ с инструментом — несколько частей: текст и <code>toolUse</code> с <code>toolUseId</code>, <code>name</code>, <code>input</code>. Сигнал вызова — <code>stopReason == "tool_use"</code>.</p>
+<p><a id="lesson-25"></a></p>
+<h3 id="25-running-tool-functions">25. Running tool functions</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/running-tool-functions">Первоисточник</a></p>
+<p>Результат возвращается как <code>toolResult</code> с тем же <code>toolUseId</code>, текстом результата и <code>status</code>: <code>success</code> или <code>error</code>. Каждый вызов — в try/except: текст ошибки помогает Claude исправить аргументы.</p>
+<p><a id="lesson-26"></a></p>
+<h3 id="26-sending-tool-results">26. Sending tool results</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/sending-tool-results">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-25">Building with the Claude API → Sending tool results</a>.</p>
+<p><a id="lesson-27"></a></p>
+<h3 id="27-multi-turn-conversations-with-tools">27. Multi-Turn conversations with tools</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/multi-turn-conversations-with-tools">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-26">Building with the Claude API → Multi-Turn conversations with tools</a>.</p>
+<p><a id="lesson-28"></a></p>
+<h3 id="28-adding-multiple-tools">28. Adding multiple tools</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/adding-multiple-tools">Первоисточник</a></p>
+<p>Новый инструмент = схема в списке <code>tools</code> + ветка в <code>run_tool</code>. Тест: «напомни про врача через 100 дней» — три вызова подряд: дата, +100 дней, напоминание.</p>
+<p><a id="lesson-29"></a></p>
+<h3 id="29-batch-tool-use">29. Batch tool use</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/batch-tool-use">Первоисточник</a></p>
+<p>Claude часто вызывает независимые инструменты по одному. Обход курса — собственный <code>batch_tool</code>, в аргументах которого список вызовов. Один запрос вместо нескольких.</p>
+<ul>
+<li><strong>Проверка</strong> · Это самодельный обходной путь, а не функция Bedrock. На новых моделях сначала стоит проверить, не делают ли они уже параллельные вызовы сами.</li>
+</ul>
+<p><a id="lesson-30"></a></p>
+<h3 id="30-structured-data-with-tools">30. Structured data with tools</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data-with-tools">Первоисточник</a></p>
+<p>Извлечение данных через инструмент: описываешь схему нужных данных как инструмент, заставляешь Claude его вызвать и читаешь аргументы. Надёжнее подставленного ответа и стоп-последовательностей.</p>
+<ul>
+<li><strong>Проверка</strong> · На Opus 5.5 и Sonnet 5.5 принудительный вызов инструмента даёт ошибку — курс сам отсылает к документации.</li>
+</ul>
+<p><a id="lesson-31"></a></p>
+<h3 id="31-flexible-tool-extraction">31. Flexible tool extraction</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/flexible-tool-extraction">Первоисточник</a></p>
+<p>Один универсальный инструмент <code>to_json</code> с произвольными полями, а нужную структуру описываешь в промпте. По оценке курса — около 90% качества отдельной схемы за 10% усилий. Для критичного продакшена и вложенных данных — всё же отдельная схема.</p>
+<p><a id="lesson-32"></a></p>
+<h3 id="32-the-text-editor-tool">32. The text editor tool</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-text-editor-tool">Первоисточник</a></p>
+<p>Встроенный инструмент: схему Claude знает, обработчик пишешь ты. Команды: view, str_replace, create, insert. Версия зависит от модели — актуальные ID в документации AWS.</p>
+<h2 id="retrieval-augmented-generation">Retrieval Augmented Generation</h2>
+<p><a id="lesson-33"></a></p>
+<h3 id="33-introducing-retrieval-augmented-generation">33. Introducing Retrieval Augmented Generation</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-retrieval-augmented-generation">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-32">Building with the Claude API → Introducing Retrieval Augmented Generation</a>.</p>
+<p><a id="lesson-34"></a></p>
+<h3 id="34-text-chunking-strategies">34. Text chunking strategies</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/text-chunking-strategies">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-33">Building with the Claude API → Text chunking strategies</a>.</p>
+<p><a id="lesson-35"></a></p>
+<h3 id="35-text-embeddings">35. Text embeddings</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/text-embeddings">Первоисточник</a></p>
+<p>Эмбеддинги в Bedrock даёт Amazon Titan: <code>amazon.titan-embed-text-v2:0</code>, 1024 числа, вызов через <code>client.invoke_model(...)</code>. Доступ к Titan нужно отдельно запросить в консоли Bedrock. Сама идея — как в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-34">Text embeddings</a>.</p>
+<p><a id="lesson-36"></a></p>
+<h3 id="36-the-full-rag-flow">36. The full RAG flow</h3>
+<p>4 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-full-rag-flow">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-35">Building with the Claude API → The full RAG flow</a>.</p>
+<p><a id="lesson-37"></a></p>
+<h3 id="37-implementing-the-rag-flow">37. Implementing the RAG flow</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-the-rag-flow">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-36">Building with the Claude API → Implementing the RAG flow</a>.</p>
+<p><a id="lesson-38"></a></p>
+<h3 id="38-bm25-lexical-search">38. BM25 lexical search</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/bm25-lexical-search">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-37">Building with the Claude API → BM25 lexical search</a>.</p>
+<p><a id="lesson-39"></a></p>
+<h3 id="39-a-multi-search-rag-pipeline">39. A multi-search RAG pipeline</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/a-multi-search-rag-pipeline">Первоисточник</a></p>
+<p>Гибридный поиск: векторный индекс и BM25, результаты сливаются через reciprocal rank fusion. То же, что <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-38">A Multi-Index RAG pipeline</a>.</p>
+<p><a id="lesson-40"></a></p>
+<h3 id="40-reranking-results">40. Reranking results</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/reranking-results">Первоисточник</a></p>
+<p>После гибридного поиска Claude ещё раз упорядочивает результаты. Приём: дать каждому куску короткий ID и просить в ответ только список ID, а не текст — так намного быстрее.</p>
+<pre class="sketch-src">flow
+Векторный поиск + BM25
+Слияние результатов
+!Claude упорядочивает по ID
+Лучшие куски в промпт</pre>
+<p>Цена — ещё один вызов на каждый поиск.</p>
+<p><a id="lesson-41"></a></p>
+<h3 id="41-contextual-retrieval">41. Contextual retrieval</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/contextual-retrieval">Первоисточник</a></p>
+<p>Перед индексацией каждый кусок вместе с документом идёт к Claude, и тот пишет короткую справку «где этот кусок в документе». Индексируется справка + кусок. Для больших документов вместо всего текста — первые куски и несколько предыдущих.</p>
+<ul>
+<li><strong>Проверка</strong> · Это один дополнительный вызов на каждый кусок. Курс сам говорит, что на простых документах выигрыш скромный, а растёт там, где много перекрёстных ссылок.</li>
+</ul>
+<h2 id="features-of-claude">Features of Claude</h2>
+<p><a id="lesson-42"></a></p>
+<h3 id="42-extended-thinking">42. Extended thinking</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/extended-thinking">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-39">Building with the Claude API → Extended thinking</a>.</p>
+<p><a id="lesson-43"></a></p>
+<h3 id="43-image-support">43. Image support</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/image-support">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-40">Building with the Claude API → Image support</a>.</p>
+<p><a id="lesson-44"></a></p>
+<h3 id="44-pdf-support">44. PDF support</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/pdf-support">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-41">Building with the Claude API → PDF support</a>.</p>
+<p><a id="lesson-45"></a></p>
+<h3 id="45-citations">45. Citations</h3>
+<p>4 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/citations">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-42">Building with the Claude API → Citations</a>.</p>
+<p><a id="lesson-46"></a></p>
+<h3 id="46-prompt-caching">46. Prompt caching</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-caching">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-43">Building with the Claude API → Prompt caching</a>.</p>
+<p><a id="lesson-47"></a></p>
+<h3 id="47-rules-of-prompt-caching">47. Rules of prompt caching</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/rules-of-prompt-caching">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-44">Building with the Claude API → Rules of prompt caching</a>.</p>
+<h2 id="model-context-protocol">Model Context Protocol</h2>
+<p><a id="lesson-48"></a></p>
+<h3 id="48-introducing-mcp">48. Introducing MCP</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/introducing-mcp">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-47">Building with the Claude API → Introducing MCP</a>.</p>
+<p><a id="lesson-49"></a></p>
+<h3 id="49-mcp-clients">49. MCP clients</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/mcp-clients">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-48">Building with the Claude API → MCP clients</a>.</p>
+<p><a id="lesson-50"></a></p>
+<h3 id="50-project-setup">50. Project setup</h3>
+<p>1 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/project-setup">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-49">Building with the Claude API → Project setup</a>.</p>
+<p><a id="lesson-51"></a></p>
+<h3 id="51-defining-tools-with-mcp">51. Defining tools with MCP</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-tools-with-mcp">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-50">Building with the Claude API → Defining tools with MCP</a>.</p>
+<p><a id="lesson-52"></a></p>
+<h3 id="52-the-server-inspector">52. The server inspector</h3>
+<p>4 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/the-server-inspector">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-51">Building with the Claude API → The server inspector</a>.</p>
+<p><a id="lesson-53"></a></p>
+<h3 id="53-implementing-a-client">53. Implementing a client</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-a-client">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-52">Building with the Claude API → Implementing a client</a>.</p>
+<p><a id="lesson-54"></a></p>
+<h3 id="54-defining-resources">54. Defining resources</h3>
+<p>4 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-resources">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-53">Building with the Claude API → Defining resources</a>.</p>
+<p><a id="lesson-55"></a></p>
+<h3 id="55-accessing-resources">55. Accessing resources</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/accessing-resources">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-54">Building with the Claude API → Accessing resources</a>.</p>
+<p><a id="lesson-56"></a></p>
+<h3 id="56-defining-prompts">56. Defining prompts</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/defining-prompts">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-55">Building with the Claude API → Defining prompts</a>.</p>
+<p><a id="lesson-57"></a></p>
+<h3 id="57-prompts-in-the-client">57. Prompts in the client</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/prompts-in-the-client">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-56">Building with the Claude API → Prompts in the client</a>.</p>
+<p><a id="lesson-58"></a></p>
+<h3 id="58-mcp-review">58. MCP review</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/mcp-review">Первоисточник</a></p>
+<p>Tools решает модель, resources — приложение, prompts — человек. Подробно — <a href="/atlas/notes/claude-academy/courses/introduction-to-model-context-protocol#lesson-10">MCP review</a>.</p>
+<h2 id="agents">Agents</h2>
+<p><a id="lesson-59"></a></p>
+<h3 id="59-claude-code-in-action">59. Claude Code in action</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/claude-code-in-action">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-59">Building with the Claude API → Claude Code in action</a>.</p>
+<p><a id="lesson-60"></a></p>
+<h3 id="60-adding-mcp-servers-to-claude-code">60. Adding MCP servers to Claude Code</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/enhancements-with-mcp-servers">Первоисточник</a></p>
+<p>Тот же материал, что в <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api#lesson-60">Building with the Claude API → Adding MCP servers to Claude Code</a>.</p>
+<p><a id="lesson-61"></a></p>
+<h3 id="61-parallelizing-claude-code">61. Parallelizing Claude Code</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/parallelizing-claude-code">Первоисточник</a></p>
+<p>Несколько Claude Code одновременно, каждый в своём git worktree, чтобы не конфликтовать в файлах. Курс делает собственную команду в <code>.claude/commands/</code>, которая создаёт worktree в <code>.trees</code> и подтягивает <code>.venv</code> симлинком, и отдельную команду для слияния.</p>
+<p><a id="lesson-62"></a></p>
+<h3 id="62-automated-debugging">62. Automated debugging</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/automated-debugging">Первоисточник</a></p>
+<p>Ежедневный GitHub Action: забрать логи CloudWatch за сутки, Claude убирает дубликаты ошибок, пробует исправить и открывает PR.</p>
+<pre class="sketch-src">flow
+Логи CloudWatch за 24 ч
+Claude группирует ошибки
+Пробует исправить
+!PR на ревью человеку</pre>
+<p>Пример: чатбот падал только на проде из-за опечатки в ID модели. Советы: узкие права на CloudWatch, лимит количества ошибок под контекст, PR всегда ревьюит человек.</p>
+<p><a id="lesson-63"></a></p>
+<h3 id="63-computer-use">63. Computer Use</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/computer-use">Первоисточник</a></p>
+<p>Claude делает скриншоты, кликает и печатает в изолированном контейнере с рабочим столом. Пример QA: проверка автодополнения @-упоминаний в React — два из трёх сценариев прошли, на backspace список появлялся не там. Советы: конкретные шаги, критерии успеха, ключевые находки проверять вручную.</p>
+<p><a id="lesson-64"></a></p>
+<h3 id="64-how-computer-use-works">64. How Computer Use works</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/how-computer-use-works">Первоисточник</a></p>
+<p>Тот же цикл tool use, что и с обычными инструментами: Claude просит действие, твой сервер выполняет его в Docker-контейнере с браузером и возвращает скриншот. Для запуска — Docker, профиль AWS и референсная реализация из репозитория quickstarts Anthropic.</p>
+<p><a id="lesson-65"></a></p>
+<h3 id="65-qualities-of-agents">65. Qualities of agents</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-with-amazon-bedrock/qualities-of-agents">Первоисточник</a></p>
+<p>Четыре качества хорошего агента:</p>
+<pre class="sketch-src">checklist
+Небольшой набор инструментов в цикле
+!Контекст решает всё: сначала посмотреть
+Ценные задачи с дешёвыми ошибками
+Постоянная оценка промптов и описаний инструментов</pre>
+<p>Пример: Claude Code добавил тест за четыре вызова — два чтения, одна правка, один запуск тестов.</p>
+<h2 id="final-assessment">Final assessment</h2>
+<p>Восемь официальных quiz и бейдж.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-with-amazon-bedrock.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#course-introduction" data-astro-cid-iyxugrip>Course introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-overview-of-claude-models" data-astro-cid-iyxugrip>1. Overview of Claude Models</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#working-with-the-api" data-astro-cid-iyxugrip>Working with the API</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-accessing-the-api" data-astro-cid-iyxugrip>2. Accessing the API</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-making-a-request" data-astro-cid-iyxugrip>3. Making a request</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-multi-turn-conversations" data-astro-cid-iyxugrip>4. Multi-Turn conversations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-system-prompts" data-astro-cid-iyxugrip>5. System prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-temperature" data-astro-cid-iyxugrip>6. Temperature</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-streaming" data-astro-cid-iyxugrip>7. Streaming</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-controlling-model-output" data-astro-cid-iyxugrip>8. Controlling model output</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-structured-data" data-astro-cid-iyxugrip>9. Structured data</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#prompt-evaluations" data-astro-cid-iyxugrip>Prompt evaluations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-prompt-evaluation" data-astro-cid-iyxugrip>10. Prompt evaluation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-a-typical-eval-workflow" data-astro-cid-iyxugrip>11. A typical eval workflow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-generating-test-datasets" data-astro-cid-iyxugrip>12. Generating test datasets</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-running-the-eval" data-astro-cid-iyxugrip>13. Running the eval</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-model-based-grading" data-astro-cid-iyxugrip>14. Model based grading</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#15-code-based-grading" data-astro-cid-iyxugrip>15. Code based grading</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#prompt-engineering" data-astro-cid-iyxugrip>Prompt engineering</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#16-prompt-engineering" data-astro-cid-iyxugrip>16. Prompt engineering</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#17-being-clear-and-direct" data-astro-cid-iyxugrip>17. Being clear and direct</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#18-being-specific" data-astro-cid-iyxugrip>18. Being specific</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#19-structure-with-xml-tags" data-astro-cid-iyxugrip>19. Structure with XML tags</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#20-providing-examples" data-astro-cid-iyxugrip>20. Providing examples</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#tool-use" data-astro-cid-iyxugrip>Tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#21-introducing-tool-use" data-astro-cid-iyxugrip>21. Introducing tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#22-tool-functions" data-astro-cid-iyxugrip>22. Tool functions</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#23-json-schema-for-tools" data-astro-cid-iyxugrip>23. JSON Schema for tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#24-handling-tool-use-responses" data-astro-cid-iyxugrip>24. Handling tool use responses</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#25-running-tool-functions" data-astro-cid-iyxugrip>25. Running tool functions</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#26-sending-tool-results" data-astro-cid-iyxugrip>26. Sending tool results</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#27-multi-turn-conversations-with-tools" data-astro-cid-iyxugrip>27. Multi-Turn conversations with tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#28-adding-multiple-tools" data-astro-cid-iyxugrip>28. Adding multiple tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#29-batch-tool-use" data-astro-cid-iyxugrip>29. Batch tool use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#30-structured-data-with-tools" data-astro-cid-iyxugrip>30. Structured data with tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#31-flexible-tool-extraction" data-astro-cid-iyxugrip>31. Flexible tool extraction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#32-the-text-editor-tool" data-astro-cid-iyxugrip>32. The text editor tool</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#retrieval-augmented-generation" data-astro-cid-iyxugrip>Retrieval Augmented Generation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#33-introducing-retrieval-augmented-generation" data-astro-cid-iyxugrip>33. Introducing Retrieval Augmented Generation</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#34-text-chunking-strategies" data-astro-cid-iyxugrip>34. Text chunking strategies</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#35-text-embeddings" data-astro-cid-iyxugrip>35. Text embeddings</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#36-the-full-rag-flow" data-astro-cid-iyxugrip>36. The full RAG flow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#37-implementing-the-rag-flow" data-astro-cid-iyxugrip>37. Implementing the RAG flow</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#38-bm25-lexical-search" data-astro-cid-iyxugrip>38. BM25 lexical search</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#39-a-multi-search-rag-pipeline" data-astro-cid-iyxugrip>39. A multi-search RAG pipeline</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#40-reranking-results" data-astro-cid-iyxugrip>40. Reranking results</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#41-contextual-retrieval" data-astro-cid-iyxugrip>41. Contextual retrieval</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#features-of-claude" data-astro-cid-iyxugrip>Features of Claude</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#42-extended-thinking" data-astro-cid-iyxugrip>42. Extended thinking</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#43-image-support" data-astro-cid-iyxugrip>43. Image support</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#44-pdf-support" data-astro-cid-iyxugrip>44. PDF support</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#45-citations" data-astro-cid-iyxugrip>45. Citations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#46-prompt-caching" data-astro-cid-iyxugrip>46. Prompt caching</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#47-rules-of-prompt-caching" data-astro-cid-iyxugrip>47. Rules of prompt caching</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#model-context-protocol" data-astro-cid-iyxugrip>Model Context Protocol</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#48-introducing-mcp" data-astro-cid-iyxugrip>48. Introducing MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#49-mcp-clients" data-astro-cid-iyxugrip>49. MCP clients</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#50-project-setup" data-astro-cid-iyxugrip>50. Project setup</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#51-defining-tools-with-mcp" data-astro-cid-iyxugrip>51. Defining tools with MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#52-the-server-inspector" data-astro-cid-iyxugrip>52. The server inspector</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#53-implementing-a-client" data-astro-cid-iyxugrip>53. Implementing a client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#54-defining-resources" data-astro-cid-iyxugrip>54. Defining resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#55-accessing-resources" data-astro-cid-iyxugrip>55. Accessing resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#56-defining-prompts" data-astro-cid-iyxugrip>56. Defining prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#57-prompts-in-the-client" data-astro-cid-iyxugrip>57. Prompts in the client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#58-mcp-review" data-astro-cid-iyxugrip>58. MCP review</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#agents" data-astro-cid-iyxugrip>Agents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#59-claude-code-in-action" data-astro-cid-iyxugrip>59. Claude Code in action</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#60-adding-mcp-servers-to-claude-code" data-astro-cid-iyxugrip>60. Adding MCP servers to Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#61-parallelizing-claude-code" data-astro-cid-iyxugrip>61. Parallelizing Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#62-automated-debugging" data-astro-cid-iyxugrip>62. Automated debugging</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#63-computer-use" data-astro-cid-iyxugrip>63. Computer Use</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#64-how-computer-use-works" data-astro-cid-iyxugrip>64. How Computer Use works</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#65-qualities-of-agents" data-astro-cid-iyxugrip>65. Qualities of agents</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#final-assessment" data-astro-cid-iyxugrip>Final assessment</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

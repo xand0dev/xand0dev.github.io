@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Deploying Claude Enterprise with confidence: The five decisions that shape your rollout</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#the-plan" data-astro-cid-iyxugrip>The plan</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-five-decisions-and-the-frame" data-astro-cid-iyxugrip>1. Five decisions and the frame</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-owners-and-intake" data-astro-cid-iyxugrip>2. Owners and intake</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-prerequisites" data-astro-cid-iyxugrip>3. Prerequisites</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#structure--identity" data-astro-cid-iyxugrip>Structure &amp; Identity</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-one-organization-or-many" data-astro-cid-iyxugrip>4. One organization or many</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-your-groups" data-astro-cid-iyxugrip>5. Your groups</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#access" data-astro-cid-iyxugrip>Access</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-surfaces-each-group-gets" data-astro-cid-iyxugrip>6. Surfaces each group gets</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-connectors" data-astro-cid-iyxugrip>7. Connectors</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#governance" data-astro-cid-iyxugrip>Governance</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-governing-customizations" data-astro-cid-iyxugrip>8. Governing customizations</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#spend" data-astro-cid-iyxugrip>Spend</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-spend-caps" data-astro-cid-iyxugrip>9. Spend caps</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-managing-spend" data-astro-cid-iyxugrip>10. Managing spend</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#visibility" data-astro-cid-iyxugrip>Visibility</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-visibility-what-you-can-measure" data-astro-cid-iyxugrip>11. Visibility: what you can measure</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-adoption-signals" data-astro-cid-iyxugrip>12. Adoption signals</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#your-rollout" data-astro-cid-iyxugrip>Your rollout</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-how-the-decisions-connect" data-astro-cid-iyxugrip>13. How the decisions connect</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-when-a-new-product-arrives" data-astro-cid-iyxugrip>14. When a new product arrives</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="deploying-claude-enterprise-with-confidence-the-five-decisions-that-shape-your-rollout">Deploying Claude Enterprise with confidence: The five decisions that shape your rollout</h1>
+<p>14 уроків · 150 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence">Сторінка курсу</a></p>
+<p>Курс для адміністраторів, які розгортають Claude Enterprise в компанії. Він тримається на п’яти рішеннях, які приймаються по порядку, бо кожне звужує наступне. Приклад на весь курс — вигадана компанія Pluto з п’ятьма підрозділами.</p>
+<pre class="sketch-src">flow
+Структура й identity
+Доступ
+Governance
+Витрати
+!Видимість
+# п'ять рішень по порядку</pre>
+<p>Для мене цікаво як погляд з іншого боку: що бачить і контролює адмін, коли команда працює з агентами.</p>
+<h2 id="the-plan">The plan</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-five-decisions-and-the-frame">1. Five decisions and the frame</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/five-decisions-and-the-frame">Першоджерело</a></p>
+<p>Чотири налаштування майже не скасовуються: заявка на домен, кількість організацій, зв’язка груп IdP з ролями і термін зберігання даних. Почати радять з цілі розгортання: що вважаємо успіхом і яке обмеження.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-owners-and-intake">2. Owners and intake</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/owners-and-intake">Першоджерело</a></p>
+<p>Два рішення зазвичай виходять за межі адміна: витрати (хто дає бюджет) і видимість (хто відповідає за ризики даних). У Pluto: IT — структура й доступ, центр експертизи AI — governance, представник фінансового директора — витрати, ризик-менеджер платежів — видимість.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-prerequisites">3. Prerequisites</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/prerequisites">Першоджерело</a></p>
+<pre class="sketch-src">checklist
+!Щонайменше два Owner, щоб не заблокувати себе
+Підтверджений домен
+IdP і обов'язковий SSO
+Налаштоване provisioning</pre>
+<p>Заявка на домен необов’язкова і незворотна, з 30-денним вікном міграції. Власні skills при цьому не переносяться.</p>
+<h2 id="structure--identity">Structure &#x26; Identity</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-one-organization-or-many">4. One organization or many</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/one-organization-or-many">Першоджерело</a></p>
+<p>За замовчуванням — одна організація. Ділити лише на окремі контракти, окремі IdP, які не об’єднати, або вимогу ізоляції даних, підтверджену compliance. Різні ліміти чи суворіші налаштування — це робота груп, а не причина ділитись. Злиття чи поділ потім — повна перебудова.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-your-groups">5. Your groups</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/your-groups">Першоджерело</a></p>
+<p>Доступ — через ролі: учасники, групи (з IdP через SCIM) і ролі. Найважливіше в уроці: дозволи — це <strong>об’єднання</strong> по всіх групах, і вужча група не може забрати те, що дала ширша. Тому людям з чутливим доступом потрібна власна група.</p>
+<ul>
+<li><strong>Перевірка</strong> · Ця пастка є в будь-якій RBAC-системі. Варто перевіряти доступ конкретної людини, а не читати налаштування однієї групи.</li>
+</ul>
+<h2 id="access">Access</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-surfaces-each-group-gets">6. Surfaces each group gets</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/surfaces-each-group-gets">Першоджерело</a></p>
+<p>Два шари: перемикач на рівні організації — це стеля, а роль вирішує, хто її отримує. Моделі можна вмикати й обмежувати effort, але Haiku вимкнути не можна. У Pluto чат і Cowork — усім, Claude Code — лише інженерам і платформі.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-connectors">7. Connectors</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/connectors">Першоджерело</a></p>
+<p>Три ворота мають бути відчинені: організація, роль і сам учасник, який підключає свій акаунт. Інструменти запису й видалення окремо: дозволити, з погодженням або заблокувати — так конектор лишається лише для читання.</p>
+<p>У Pluto: диск і вікі — лише читання для всіх; трекер задач з записом — тільки інженерам і з підписом ризик-менеджера.</p>
+<h2 id="governance">Governance</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-governing-customizations">8. Governing customizations</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/governing-customizations">Першоджерело</a></p>
+<p>Skills, plugins, проєкти й інструкції організації. Три пози:</p>
+<pre class="sketch-src">ladder
+Централізовано: шеринг вимкнений
+!Відкрито будувати, поширювати після рев'ю
+Повністю відкрито</pre>
+<p>Послабити — безкоштовно, посилити — обережно: видалення skill з бібліотеки остаточне.</p>
+<h2 id="spend">Spend</h2>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-spend-caps">9. Spend caps</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/spend-caps">Першоджерело</a></p>
+<p>Три рівні лімітів: стеля організації на місяць, ліміти груп і винятки для окремих людей. Хто вперся в ліміт, ставиться на паузу до скидання або схваленого запиту.</p>
+<p>Корисна думка: якщо список винятків росте — це сигнал, що потрібна нова група.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-managing-spend">10. Managing spend</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/managing-spend">Першоджерело</a></p>
+<p>Оплата: плата за місце плюс спільні токени. Важелі: модель за замовчуванням і effort, інструкції на стислі відповіді, skills, Cowork у хмарі. Регулярні задачі витрачають і тоді, коли ніхто не дивиться.</p>
+<p>Приклад, який мені сподобався: Pluto не підняв ліміт платформній команді, а знизив модель за замовчуванням для ролі інженерів.</p>
+<h2 id="visibility">Visibility</h2>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-visibility-what-you-can-measure">11. Visibility: what you can measure</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/visibility-what-you-can-measure">Першоджерело</a></p>
+<p>Три частини видимості: Compliance API (зміст розмов, сесій Cowork і Claude Code, журнали аудиту), OpenTelemetry (операційна телеметрія) і термін зберігання.</p>
+<p>За замовчуванням дані зберігаються безстроково; власний термін — від 30 днів. Скорочення терміну видаляє дані остаточно, тому Pluto спершу робить архів.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-adoption-signals">12. Adoption signals</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/adoption-signals">Першоджерело</a></p>
+<p>Сигнали — це діагностика, а не цілі. Ширина: скільки людей активні й повертаються щотижня. Глибина: розмов на людину, skills і конектори в роботі. У Pluto на четвертому тижні операційний відділ застряг на 10% активних — і це вказало на навчання, а не на налаштування.</p>
+<h2 id="your-rollout">Your rollout</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-how-the-decisions-connect">13. How the decisions connect</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/how-the-decisions-connect">Першоджерело</a></p>
+<p>П’ять рішень пов’язані: нова група тягне за собою доступ до продуктів, конектори, ліміт і фільтр у звітах. Для регульованих підрозділів — одна послідовна поза в усіх п’яти. Перед запуском: чотири незворотні налаштування або прийняті, або мають дату рішення.</p>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-when-a-new-product-arrives">14. When a new product arrives</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/when-a-new-product-arrives">Першоджерело</a></p>
+<p>Три питання до будь-якого нового продукту: хто його отримує, що він несе з собою і чи змінює він ризик. Приклад — Claude Tag: Pluto дав його за ролями, ввімкнув лише в каналах, де робота вже йде, заблокував гостьові канали й залишив вимкненим для платежів.</p>
+<ul>
+<li><strong>Застосування</strong> · Ці три питання варто ставити й до кожного нового інструмента для агентів у власних проєктах.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/deploying-claude-enterprise-with-confidence.md</code></p></article></div><template data-body="uk" data-title="Deploying Claude Enterprise with confidence: The five decisions that shape your rollout" data-astro-cid-iyxugrip><h1 id="deploying-claude-enterprise-with-confidence-the-five-decisions-that-shape-your-rollout">Deploying Claude Enterprise with confidence: The five decisions that shape your rollout</h1>
+<p>14 уроків · 150 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence">Сторінка курсу</a></p>
+<p>Курс для адміністраторів, які розгортають Claude Enterprise в компанії. Він тримається на п’яти рішеннях, які приймаються по порядку, бо кожне звужує наступне. Приклад на весь курс — вигадана компанія Pluto з п’ятьма підрозділами.</p>
+<pre class="sketch-src">flow
+Структура й identity
+Доступ
+Governance
+Витрати
+!Видимість
+# п'ять рішень по порядку</pre>
+<p>Для мене цікаво як погляд з іншого боку: що бачить і контролює адмін, коли команда працює з агентами.</p>
+<h2 id="the-plan">The plan</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-five-decisions-and-the-frame">1. Five decisions and the frame</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/five-decisions-and-the-frame">Першоджерело</a></p>
+<p>Чотири налаштування майже не скасовуються: заявка на домен, кількість організацій, зв’язка груп IdP з ролями і термін зберігання даних. Почати радять з цілі розгортання: що вважаємо успіхом і яке обмеження.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-owners-and-intake">2. Owners and intake</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/owners-and-intake">Першоджерело</a></p>
+<p>Два рішення зазвичай виходять за межі адміна: витрати (хто дає бюджет) і видимість (хто відповідає за ризики даних). У Pluto: IT — структура й доступ, центр експертизи AI — governance, представник фінансового директора — витрати, ризик-менеджер платежів — видимість.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-prerequisites">3. Prerequisites</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/prerequisites">Першоджерело</a></p>
+<pre class="sketch-src">checklist
+!Щонайменше два Owner, щоб не заблокувати себе
+Підтверджений домен
+IdP і обов'язковий SSO
+Налаштоване provisioning</pre>
+<p>Заявка на домен необов’язкова і незворотна, з 30-денним вікном міграції. Власні skills при цьому не переносяться.</p>
+<h2 id="structure--identity">Structure &#x26; Identity</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-one-organization-or-many">4. One organization or many</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/one-organization-or-many">Першоджерело</a></p>
+<p>За замовчуванням — одна організація. Ділити лише на окремі контракти, окремі IdP, які не об’єднати, або вимогу ізоляції даних, підтверджену compliance. Різні ліміти чи суворіші налаштування — це робота груп, а не причина ділитись. Злиття чи поділ потім — повна перебудова.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-your-groups">5. Your groups</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/your-groups">Першоджерело</a></p>
+<p>Доступ — через ролі: учасники, групи (з IdP через SCIM) і ролі. Найважливіше в уроці: дозволи — це <strong>об’єднання</strong> по всіх групах, і вужча група не може забрати те, що дала ширша. Тому людям з чутливим доступом потрібна власна група.</p>
+<ul>
+<li><strong>Перевірка</strong> · Ця пастка є в будь-якій RBAC-системі. Варто перевіряти доступ конкретної людини, а не читати налаштування однієї групи.</li>
+</ul>
+<h2 id="access">Access</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-surfaces-each-group-gets">6. Surfaces each group gets</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/surfaces-each-group-gets">Першоджерело</a></p>
+<p>Два шари: перемикач на рівні організації — це стеля, а роль вирішує, хто її отримує. Моделі можна вмикати й обмежувати effort, але Haiku вимкнути не можна. У Pluto чат і Cowork — усім, Claude Code — лише інженерам і платформі.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-connectors">7. Connectors</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/connectors">Першоджерело</a></p>
+<p>Три ворота мають бути відчинені: організація, роль і сам учасник, який підключає свій акаунт. Інструменти запису й видалення окремо: дозволити, з погодженням або заблокувати — так конектор лишається лише для читання.</p>
+<p>У Pluto: диск і вікі — лише читання для всіх; трекер задач з записом — тільки інженерам і з підписом ризик-менеджера.</p>
+<h2 id="governance">Governance</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-governing-customizations">8. Governing customizations</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/governing-customizations">Першоджерело</a></p>
+<p>Skills, plugins, проєкти й інструкції організації. Три пози:</p>
+<pre class="sketch-src">ladder
+Централізовано: шеринг вимкнений
+!Відкрито будувати, поширювати після рев'ю
+Повністю відкрито</pre>
+<p>Послабити — безкоштовно, посилити — обережно: видалення skill з бібліотеки остаточне.</p>
+<h2 id="spend">Spend</h2>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-spend-caps">9. Spend caps</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/spend-caps">Першоджерело</a></p>
+<p>Три рівні лімітів: стеля організації на місяць, ліміти груп і винятки для окремих людей. Хто вперся в ліміт, ставиться на паузу до скидання або схваленого запиту.</p>
+<p>Корисна думка: якщо список винятків росте — це сигнал, що потрібна нова група.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-managing-spend">10. Managing spend</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/managing-spend">Першоджерело</a></p>
+<p>Оплата: плата за місце плюс спільні токени. Важелі: модель за замовчуванням і effort, інструкції на стислі відповіді, skills, Cowork у хмарі. Регулярні задачі витрачають і тоді, коли ніхто не дивиться.</p>
+<p>Приклад, який мені сподобався: Pluto не підняв ліміт платформній команді, а знизив модель за замовчуванням для ролі інженерів.</p>
+<h2 id="visibility">Visibility</h2>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-visibility-what-you-can-measure">11. Visibility: what you can measure</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/visibility-what-you-can-measure">Першоджерело</a></p>
+<p>Три частини видимості: Compliance API (зміст розмов, сесій Cowork і Claude Code, журнали аудиту), OpenTelemetry (операційна телеметрія) і термін зберігання.</p>
+<p>За замовчуванням дані зберігаються безстроково; власний термін — від 30 днів. Скорочення терміну видаляє дані остаточно, тому Pluto спершу робить архів.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-adoption-signals">12. Adoption signals</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/adoption-signals">Першоджерело</a></p>
+<p>Сигнали — це діагностика, а не цілі. Ширина: скільки людей активні й повертаються щотижня. Глибина: розмов на людину, skills і конектори в роботі. У Pluto на четвертому тижні операційний відділ застряг на 10% активних — і це вказало на навчання, а не на налаштування.</p>
+<h2 id="your-rollout">Your rollout</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-how-the-decisions-connect">13. How the decisions connect</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/how-the-decisions-connect">Першоджерело</a></p>
+<p>П’ять рішень пов’язані: нова група тягне за собою доступ до продуктів, конектори, ліміт і фільтр у звітах. Для регульованих підрозділів — одна послідовна поза в усіх п’яти. Перед запуском: чотири незворотні налаштування або прийняті, або мають дату рішення.</p>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-when-a-new-product-arrives">14. When a new product arrives</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/when-a-new-product-arrives">Першоджерело</a></p>
+<p>Три питання до будь-якого нового продукту: хто його отримує, що він несе з собою і чи змінює він ризик. Приклад — Claude Tag: Pluto дав його за ролями, ввімкнув лише в каналах, де робота вже йде, заблокував гостьові канали й залишив вимкненим для платежів.</p>
+<ul>
+<li><strong>Застосування</strong> · Ці три питання варто ставити й до кожного нового інструмента для агентів у власних проєктах.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/deploying-claude-enterprise-with-confidence.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#the-plan" data-astro-cid-iyxugrip>The plan</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-five-decisions-and-the-frame" data-astro-cid-iyxugrip>1. Five decisions and the frame</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-owners-and-intake" data-astro-cid-iyxugrip>2. Owners and intake</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-prerequisites" data-astro-cid-iyxugrip>3. Prerequisites</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#structure--identity" data-astro-cid-iyxugrip>Structure &amp; Identity</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-one-organization-or-many" data-astro-cid-iyxugrip>4. One organization or many</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-your-groups" data-astro-cid-iyxugrip>5. Your groups</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#access" data-astro-cid-iyxugrip>Access</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-surfaces-each-group-gets" data-astro-cid-iyxugrip>6. Surfaces each group gets</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-connectors" data-astro-cid-iyxugrip>7. Connectors</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#governance" data-astro-cid-iyxugrip>Governance</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-governing-customizations" data-astro-cid-iyxugrip>8. Governing customizations</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#spend" data-astro-cid-iyxugrip>Spend</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-spend-caps" data-astro-cid-iyxugrip>9. Spend caps</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-managing-spend" data-astro-cid-iyxugrip>10. Managing spend</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#visibility" data-astro-cid-iyxugrip>Visibility</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-visibility-what-you-can-measure" data-astro-cid-iyxugrip>11. Visibility: what you can measure</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-adoption-signals" data-astro-cid-iyxugrip>12. Adoption signals</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#your-rollout" data-astro-cid-iyxugrip>Your rollout</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-how-the-decisions-connect" data-astro-cid-iyxugrip>13. How the decisions connect</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-when-a-new-product-arrives" data-astro-cid-iyxugrip>14. When a new product arrives</a></li></ul></nav></template><template data-body="en" data-title="Deploying Claude Enterprise with confidence: The five decisions that shape your rollout" data-astro-cid-iyxugrip><h1 id="deploying-claude-enterprise-with-confidence-the-five-decisions-that-shape-your-rollout">Deploying Claude Enterprise with confidence: The five decisions that shape your rollout</h1>
+<p>14 lessons · 150 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence">Course page</a></p>
+<p>A course for admins rolling out Claude Enterprise in a company. It rests on five decisions made in order, because each one narrows the next. The example for the whole course is a fictional company, Pluto, with five business units.</p>
+<pre class="sketch-src">flow
+Structure and identity
+Access
+Governance
+Spend
+!Visibility
+# five decisions, in order</pre>
+<p>For me it’s interesting as the view from the other side: what an admin sees and controls when a team works with agents.</p>
+<h2 id="the-plan">The plan</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-five-decisions-and-the-frame">1. Five decisions and the frame</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/five-decisions-and-the-frame">Source</a></p>
+<p>Four settings are nearly impossible to undo: domain claiming, the number of organizations, mapping IdP groups to roles, and data retention. The advice is to start with a rollout goal: what counts as success and what the constraint is.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-owners-and-intake">2. Owners and intake</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/owners-and-intake">Source</a></p>
+<p>Two decisions usually go beyond the admin: spend (whoever commits budget) and visibility (whoever answers for data risk). At Pluto: IT owns structure and access, the AI center of excellence owns governance, the CFO’s delegate owns spend, the payments risk lead owns visibility.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-prerequisites">3. Prerequisites</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/prerequisites">Source</a></p>
+<pre class="sketch-src">checklist
+!At least two Owners, so you don't lock yourself out
+A verified domain
+An IdP and enforced SSO
+Provisioning set up</pre>
+<p>Domain claiming is optional and irreversible, with a 30-day migration window. Custom skills don’t carry over.</p>
+<h2 id="structure--identity">Structure &#x26; Identity</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-one-organization-or-many">4. One organization or many</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/one-organization-or-many">Source</a></p>
+<p>One organization by default. Split only for separate contracts, separate IdPs that can’t be joined, or a data-isolation requirement confirmed by compliance. Different caps or stricter settings are group work, not a reason to split. Merging or splitting later means a full rebuild.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-your-groups">5. Your groups</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/your-groups">Source</a></p>
+<p>Access works through roles: members, groups (from the IdP via SCIM) and roles. The key point of the lesson: permissions are a <strong>union</strong> across all groups, and a narrower group can’t remove what a broader one grants. So people with sensitive access need their own group.</p>
+<ul>
+<li><strong>Check</strong> · This trap exists in any RBAC system. Check a specific person’s effective access instead of reading one group’s settings.</li>
+</ul>
+<h2 id="access">Access</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-surfaces-each-group-gets">6. Surfaces each group gets</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/surfaces-each-group-gets">Source</a></p>
+<p>Two layers: the organization-wide toggle is the ceiling, and the role decides who gets it. Models can be turned on and capped by effort, but Haiku can’t be turned off. At Pluto chat and Cowork go to everyone, Claude Code only to engineering and platform.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-connectors">7. Connectors</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/connectors">Source</a></p>
+<p>Three gates must be open: the organization, the role, and the member connecting their own account. Write and delete tools are set separately: allow, needs approval, or blocked — that’s how a connector stays read-only.</p>
+<p>At Pluto: drive and wiki are read-only for everyone; the task tracker with write access goes only to engineering, with the risk lead’s sign-off.</p>
+<h2 id="governance">Governance</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-governing-customizations">8. Governing customizations</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/governing-customizations">Source</a></p>
+<p>Skills, plugins, projects and organization instructions. Three postures:</p>
+<pre class="sketch-src">ladder
+Centralized: sharing off
+!Open to build, spread after review
+Fully open</pre>
+<p>Loosening is free, tightening needs care: removing a skill from the library is permanent.</p>
+<h2 id="spend">Spend</h2>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-spend-caps">9. Spend caps</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/spend-caps">Source</a></p>
+<p>Three levels of caps: the organization’s monthly ceiling, group caps and per-person overrides. Whoever hits a cap is paused until the reset or an approved request.</p>
+<p>A useful thought: if the list of overrides keeps growing, that’s a sign a new group is needed.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-managing-spend">10. Managing spend</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/managing-spend">Source</a></p>
+<p>Billing: a per-seat fee plus pooled tokens. Levers: the default model and effort, instructions for concise answers, skills, Cowork in the cloud. Recurring tasks keep spending even when nobody’s watching.</p>
+<p>An example I liked: Pluto didn’t raise the platform team’s cap; it lowered the default model for the engineering role.</p>
+<h2 id="visibility">Visibility</h2>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-visibility-what-you-can-measure">11. Visibility: what you can measure</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/visibility-what-you-can-measure">Source</a></p>
+<p>Three parts of visibility: the Compliance API (conversation content, Cowork and Claude Code sessions, audit logs), OpenTelemetry (operational telemetry) and retention.</p>
+<p>By default data is kept indefinitely; a custom window starts at 30 days. Shortening retention deletes data permanently, so Pluto makes an archive first.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-adoption-signals">12. Adoption signals</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/adoption-signals">Source</a></p>
+<p>Signals are diagnostics, not targets. Breadth: how many people are active and come back weekly. Depth: conversations per person, skills and connectors in use. At Pluto in week four operations was stuck at 10% active — which pointed to training, not settings.</p>
+<h2 id="your-rollout">Your rollout</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-how-the-decisions-connect">13. How the decisions connect</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/how-the-decisions-connect">Source</a></p>
+<p>The five decisions are linked: a new group pulls in product access, connectors, a cap and a report filter. For regulated units — one consistent posture across all five. Before launch: the four irreversible settings are either decided or have a decision date.</p>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-when-a-new-product-arrives">14. When a new product arrives</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/when-a-new-product-arrives">Source</a></p>
+<p>Three questions for any new product: who gets it, what it brings along, and whether it changes the risk. The example is Claude Tag: Pluto granted it by role, enabled it only in channels where work already happens, blocked guest channels and kept it off for payments.</p>
+<ul>
+<li><strong>Application</strong> · These three questions are worth asking about every new agent tool in my own projects too.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/deploying-claude-enterprise-with-confidence.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#the-plan" data-astro-cid-iyxugrip>The plan</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-five-decisions-and-the-frame" data-astro-cid-iyxugrip>1. Five decisions and the frame</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-owners-and-intake" data-astro-cid-iyxugrip>2. Owners and intake</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-prerequisites" data-astro-cid-iyxugrip>3. Prerequisites</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#structure--identity" data-astro-cid-iyxugrip>Structure &amp; Identity</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-one-organization-or-many" data-astro-cid-iyxugrip>4. One organization or many</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-your-groups" data-astro-cid-iyxugrip>5. Your groups</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#access" data-astro-cid-iyxugrip>Access</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-surfaces-each-group-gets" data-astro-cid-iyxugrip>6. Surfaces each group gets</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-connectors" data-astro-cid-iyxugrip>7. Connectors</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#governance" data-astro-cid-iyxugrip>Governance</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-governing-customizations" data-astro-cid-iyxugrip>8. Governing customizations</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#spend" data-astro-cid-iyxugrip>Spend</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-spend-caps" data-astro-cid-iyxugrip>9. Spend caps</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-managing-spend" data-astro-cid-iyxugrip>10. Managing spend</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#visibility" data-astro-cid-iyxugrip>Visibility</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-visibility-what-you-can-measure" data-astro-cid-iyxugrip>11. Visibility: what you can measure</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-adoption-signals" data-astro-cid-iyxugrip>12. Adoption signals</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#your-rollout" data-astro-cid-iyxugrip>Your rollout</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-how-the-decisions-connect" data-astro-cid-iyxugrip>13. How the decisions connect</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-when-a-new-product-arrives" data-astro-cid-iyxugrip>14. When a new product arrives</a></li></ul></nav></template><template data-body="ru" data-title="Deploying Claude Enterprise with confidence: The five decisions that shape your rollout" data-astro-cid-iyxugrip><h1 id="deploying-claude-enterprise-with-confidence-the-five-decisions-that-shape-your-rollout">Deploying Claude Enterprise with confidence: The five decisions that shape your rollout</h1>
+<p>14 уроков · 150 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence">Страница курса</a></p>
+<p>Курс для администраторов, которые разворачивают Claude Enterprise в компании. Он держится на пяти решениях, которые принимаются по порядку, потому что каждое сужает следующее. Пример на весь курс — вымышленная компания Pluto с пятью подразделениями.</p>
+<pre class="sketch-src">flow
+Структура и identity
+Доступ
+Governance
+Расходы
+!Видимость
+# пять решений по порядку</pre>
+<p>Для меня интересно как взгляд с другой стороны: что видит и контролирует админ, когда команда работает с агентами.</p>
+<h2 id="the-plan">The plan</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-five-decisions-and-the-frame">1. Five decisions and the frame</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/five-decisions-and-the-frame">Первоисточник</a></p>
+<p>Четыре настройки почти не отменяются: заявка на домен, количество организаций, связка групп IdP с ролями и срок хранения данных. Начать советуют с цели развёртывания: что считаем успехом и какое ограничение.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-owners-and-intake">2. Owners and intake</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/owners-and-intake">Первоисточник</a></p>
+<p>Два решения обычно выходят за пределы админа: расходы (кто даёт бюджет) и видимость (кто отвечает за риски данных). В Pluto: IT — структура и доступ, центр экспертизы AI — governance, представитель финансового директора — расходы, риск-менеджер платежей — видимость.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-prerequisites">3. Prerequisites</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/prerequisites">Первоисточник</a></p>
+<pre class="sketch-src">checklist
+!Минимум два Owner, чтобы не заблокировать себя
+Подтверждённый домен
+IdP и обязательный SSO
+Настроенное provisioning</pre>
+<p>Заявка на домен необязательна и необратима, с 30-дневным окном миграции. Собственные skills при этом не переносятся.</p>
+<h2 id="structure--identity">Structure &#x26; Identity</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-one-organization-or-many">4. One organization or many</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/one-organization-or-many">Первоисточник</a></p>
+<p>По умолчанию — одна организация. Делить только на отдельные контракты, отдельные IdP, которые не объединить, или требование изоляции данных, подтверждённое compliance. Разные лимиты или более строгие настройки — это работа групп, а не причина делиться. Слияние или разделение потом — полная перестройка.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-your-groups">5. Your groups</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/your-groups">Первоисточник</a></p>
+<p>Доступ — через роли: участники, группы (из IdP через SCIM) и роли. Самое важное в уроке: разрешения — это <strong>объединение</strong> по всем группам, и более узкая группа не может забрать то, что дала более широкая. Поэтому людям с чувствительным доступом нужна собственная группа.</p>
+<ul>
+<li><strong>Проверка</strong> · Эта ловушка есть в любой RBAC-системе. Стоит проверять доступ конкретного человека, а не читать настройки одной группы.</li>
+</ul>
+<h2 id="access">Access</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-surfaces-each-group-gets">6. Surfaces each group gets</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/surfaces-each-group-gets">Первоисточник</a></p>
+<p>Два слоя: переключатель на уровне организации — это потолок, а роль решает, кто его получает. Модели можно включать и ограничивать effort, но Haiku выключить нельзя. В Pluto чат и Cowork — всем, Claude Code — только инженерам и платформе.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-connectors">7. Connectors</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/connectors">Первоисточник</a></p>
+<p>Три ворот должны быть открыты: организация, роль и сам участник, который подключает свой аккаунт. Инструменты записи и удаления отдельно: разрешить, с одобрением или заблокировать — так коннектор остаётся только для чтения.</p>
+<p>В Pluto: диск и вики — только чтение для всех; трекер задач с записью — только инженерам и с подписью риск-менеджера.</p>
+<h2 id="governance">Governance</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-governing-customizations">8. Governing customizations</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/governing-customizations">Первоисточник</a></p>
+<p>Skills, plugins, проекты и инструкции организации. Три позиции:</p>
+<pre class="sketch-src">ladder
+Централизованно: шеринг выключен
+!Открыто строить, распространять после ревью
+Полностью открыто</pre>
+<p>Ослабить — бесплатно, ужесточить — осторожно: удаление skill из библиотеки окончательное.</p>
+<h2 id="spend">Spend</h2>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-spend-caps">9. Spend caps</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/spend-caps">Первоисточник</a></p>
+<p>Три уровня лимитов: потолок организации на месяц, лимиты групп и исключения для отдельных людей. Кто упёрся в лимит, ставится на паузу до сброса или одобренного запроса.</p>
+<p>Полезная мысль: если список исключений растёт — это сигнал, что нужна новая группа.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-managing-spend">10. Managing spend</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/managing-spend">Первоисточник</a></p>
+<p>Оплата: плата за место плюс общие токены. Рычаги: модель по умолчанию и effort, инструкции на краткие ответы, skills, Cowork в облаке. Регулярные задачи тратят и тогда, когда никто не смотрит.</p>
+<p>Пример, который мне понравился: Pluto не поднял лимит платформенной команде, а снизил модель по умолчанию для роли инженеров.</p>
+<h2 id="visibility">Visibility</h2>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-visibility-what-you-can-measure">11. Visibility: what you can measure</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/visibility-what-you-can-measure">Первоисточник</a></p>
+<p>Три части видимости: Compliance API (содержимое разговоров, сессий Cowork и Claude Code, журналы аудита), OpenTelemetry (операционная телеметрия) и срок хранения.</p>
+<p>По умолчанию данные хранятся бессрочно; собственный срок — от 30 дней. Сокращение срока удаляет данные окончательно, поэтому Pluto сначала делает архив.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-adoption-signals">12. Adoption signals</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/adoption-signals">Первоисточник</a></p>
+<p>Сигналы — это диагностика, а не цели. Ширина: сколько людей активны и возвращаются каждую неделю. Глубина: разговоров на человека, skills и коннекторы в работе. В Pluto на четвёртой неделе операционный отдел застрял на 10% активных — и это указало на обучение, а не на настройки.</p>
+<h2 id="your-rollout">Your rollout</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-how-the-decisions-connect">13. How the decisions connect</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/how-the-decisions-connect">Первоисточник</a></p>
+<p>Пять решений связаны: новая группа тянет за собой доступ к продуктам, коннекторы, лимит и фильтр в отчётах. Для регулируемых подразделений — одна последовательная позиция во всех пяти. Перед запуском: четыре необратимые настройки либо приняты, либо имеют дату решения.</p>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-when-a-new-product-arrives">14. When a new product arrives</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/when-a-new-product-arrives">Первоисточник</a></p>
+<p>Три вопроса к любому новому продукту: кто его получает, что он несёт с собой и меняет ли он риск. Пример — Claude Tag: Pluto дал его по ролям, включил только в каналах, где работа уже идёт, заблокировал гостевые каналы и оставил выключенным для платежей.</p>
+<ul>
+<li><strong>Применение</strong> · Эти три вопроса стоит задавать и к каждому новому инструменту для агентов в собственных проектах.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/deploying-claude-enterprise-with-confidence.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#the-plan" data-astro-cid-iyxugrip>The plan</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-five-decisions-and-the-frame" data-astro-cid-iyxugrip>1. Five decisions and the frame</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-owners-and-intake" data-astro-cid-iyxugrip>2. Owners and intake</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-prerequisites" data-astro-cid-iyxugrip>3. Prerequisites</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#structure--identity" data-astro-cid-iyxugrip>Structure &amp; Identity</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-one-organization-or-many" data-astro-cid-iyxugrip>4. One organization or many</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-your-groups" data-astro-cid-iyxugrip>5. Your groups</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#access" data-astro-cid-iyxugrip>Access</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-surfaces-each-group-gets" data-astro-cid-iyxugrip>6. Surfaces each group gets</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-connectors" data-astro-cid-iyxugrip>7. Connectors</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#governance" data-astro-cid-iyxugrip>Governance</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-governing-customizations" data-astro-cid-iyxugrip>8. Governing customizations</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#spend" data-astro-cid-iyxugrip>Spend</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-spend-caps" data-astro-cid-iyxugrip>9. Spend caps</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-managing-spend" data-astro-cid-iyxugrip>10. Managing spend</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#visibility" data-astro-cid-iyxugrip>Visibility</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-visibility-what-you-can-measure" data-astro-cid-iyxugrip>11. Visibility: what you can measure</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-adoption-signals" data-astro-cid-iyxugrip>12. Adoption signals</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#your-rollout" data-astro-cid-iyxugrip>Your rollout</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-how-the-decisions-connect" data-astro-cid-iyxugrip>13. How the decisions connect</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-when-a-new-product-arrives" data-astro-cid-iyxugrip>14. When a new product arrives</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

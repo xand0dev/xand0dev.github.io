@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>AI capabilities and limitations</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#getting-started" data-astro-cid-iyxugrip>Getting started</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-intro-to-ai-capabilities-and-limitations" data-astro-cid-iyxugrip>1. Intro to AI Capabilities and Limitations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-what-we-mean-by-ai" data-astro-cid-iyxugrip>2. What We Mean by AI</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-how-ai-gets-its-character" data-astro-cid-iyxugrip>3. How AI Gets Its Character</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#next-token-prediction" data-astro-cid-iyxugrip>Next Token Prediction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-next-token-prediction" data-astro-cid-iyxugrip>4. Next Token Prediction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-try-it-out-next-token-prediction" data-astro-cid-iyxugrip>5. Try It Out: Next Token Prediction</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#knowledge" data-astro-cid-iyxugrip>Knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-knowledge" data-astro-cid-iyxugrip>6. Knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-try-it-out-knowledge" data-astro-cid-iyxugrip>7. Try It Out: Knowledge</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#working-memory" data-astro-cid-iyxugrip>Working Memory</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-working-memory" data-astro-cid-iyxugrip>8. Working Memory</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-try-it-out-working-memory" data-astro-cid-iyxugrip>9. Try It Out: Working Memory</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#steerability" data-astro-cid-iyxugrip>Steerability</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-steerability" data-astro-cid-iyxugrip>10. Steerability</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-try-it-out-steerability" data-astro-cid-iyxugrip>11. Try It Out: Steerability</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#putting-it-all-together-and-next-steps" data-astro-cid-iyxugrip>Putting it all together and next steps</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-when-properties-collide" data-astro-cid-iyxugrip>12. When Properties Collide</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-next-steps" data-astro-cid-iyxugrip>13. Next Steps</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="ai-capabilities-and-limitations">AI capabilities and limitations</h1>
+<p>13 уроків · 210 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations">Сторінка курсу</a></p>
+<p>Курс не про конкретну модель, а про чотири властивості, які є в будь-якої мовної моделі. Кожна властивість одночасно дає і силу, і слабкість. Хто їх розуміє, той знає, де AI можна довіряти, а де треба перевіряти.</p>
+<pre class="sketch-src">hub
+!Мовна модель
+Передбачення наступного токена
+Знання з навчання
+Робоча пам'ять
+Керованість</pre>
+<p>Мені подобається, що курс не застаріє з наступною моделлю: межі зсуваються, а самі властивості лишаються.</p>
+<h2 id="getting-started">Getting started</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-intro-to-ai-capabilities-and-limitations">1. Intro to AI Capabilities and Limitations</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/intro-to-ai-capabilities-and-limitations">Першоджерело</a></p>
+<p>Курс — пара до 4D Framework: там навички людини, тут властивості машини. Вправа на старт: випиши 4–6 задач, з якими ти звертався до AI за останні два тижні, і познач, чи вийшло з першого разу. Цей список знадобиться в кожному наступному уроці.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-what-we-mean-by-ai">2. What We Mean by AI</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/what-we-mean-by-ai">Першоджерело</a></p>
+<pre class="sketch-src">compare
+Генеративний AI | створює новий контент; текст токен за токеном
+!Класифікація і прогноз | спам-фільтр, рекомендації; сортує й ранжує</pre>
+<p>Головна ідея: кожна властивість — це шкала, і той самий механізм дає і можливість, і обмеження. «Калібрована довіра» — розуміти, де на шкалі твоя задача.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-how-ai-gets-its-character">3. How AI Gets Its Character</h3>
+<p>20 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character">Першоджерело</a></p>
+<p>Ввічливість і обережність — з двох етапів навчання:</p>
+<pre class="sketch-src">flow
+Pretraining: доповнити документ
+!Fine-tuning: оцінки людей
+Відбитки: підлабузництво, багатослів'я, надмірна обережність</pre>
+<p>Вправа: одну задачу три рази — звичайно; з хибним твердженням і запрошенням заперечити (тест на підлабузництво); «відповідай одним реченням» (тест на багатослів’я).</p>
+<ul>
+<li><strong>Перевірка</strong> · Тест на підлабузництво варто робити й мені: свідомо дати хибне припущення і подивитись, чи модель з ним погодиться.</li>
+</ul>
+<h2 id="next-token-prediction">Next Token Prediction</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-next-token-prediction">4. Next Token Prediction</h3>
+<p>20 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction">Першоджерело</a></p>
+<p>Генеративний AI ближчий до дуже розумного автодоповнення, ніж до пошуку. Той самий процес дає і плавний текст, і галюцинації.</p>
+<pre class="sketch-src">compare
+Сильна зона | часто бачені патерни; підсумки, переформатування
+!Слабка зона | рідкісне й нове; «правда» проти «звучить правдиво»</pre>
+<p>Вигадки зосереджуються в конкретиці: імена, дати, статистика, цитати, URL. Ліки: посилання на джерела, сигнали невпевненості, перевірка іншою моделлю.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-try-it-out-next-token-prediction">5. Try It Out: Next Token Prediction</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out">Першоджерело</a></p>
+<p>Інтерактивна вправа: на сторінці вона не відображається текстом, тому не переказую. Судячи з попереднього уроку, це його вправа — «The Verification Test».</p>
+<h2 id="knowledge">Knowledge</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-knowledge">6. Knowledge</h3>
+<p>25 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge">Першоджерело</a></p>
+<p>Модель знає лише те, що було в даних навчання, і ці знання заморожені на даті відсічення. Слабкі місця: свіже, рідкісне, локальне, суперечливе, а ще упередження щодо того, що вважати «нормою».</p>
+<p>Латки: веб-пошук, RAG і MCP, інструменти. Вправа «Outsider Test»: дві популярні теми, дві нішеві й одна, де модель часто має хибне «за замовчуванням».</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-try-it-out-knowledge">7. Try It Out: Knowledge</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-31vzkl2dgi907">Першоджерело</a></p>
+<p>Інтерактивна вправа: на сторінці вона не відображається текстом, тому не переказую. Судячи з попереднього уроку, це його вправа — «The Outsider Test».</p>
+<h2 id="working-memory">Working Memory</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-working-memory">8. Working Memory</h3>
+<p>25 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory">Першоджерело</a></p>
+<p>Контекст — робочий стіл фіксованого розміру. Модель бачить лише те, що на ньому. І провал тут — обрив, а не схил: зайве просто тихо обрізається. Модель не вчиться з виправлень, вона лише реагує на поточний контекст.</p>
+<pre class="sketch-src">checklist
+!Важливе — на початок
+Ділити великі входи на шматки
+Нагадувати контекст у новій сесії</pre>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-try-it-out-working-memory">9. Try It Out: Working Memory</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-q7hdjm9twcbt">Першоджерело</a></p>
+<p>Текст про «деградацію контексту»: більше контексту може зробити результат гіршим, як у людей з ефектом позиції в списку. Курс посилається на дослідження Stanford 2023 року: факт посеред довгого контексту знижує точність більш ніж на 30% (цифру я не перевіряв). Порада: ключові інструкції на початок і в кінець, жорсткі обмеження повторювати.</p>
+<h2 id="steerability">Steerability</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-steerability">10. Steerability</h3>
+<p>25 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability">Першоджерело</a></p>
+<p>Модель виконує інструкції, продовжуючи патерни, тому контроль сильний, але ніколи не точний.</p>
+<pre class="sketch-src">compare
+Тісний контроль | короткі конкретні інструкції; формат, довжина, роль
+!Слабкий контроль | довгі ланцюги міркувань; точна математика й логіка</pre>
+<p>Провали: дрейф міркувань (дрібні помилки накопичуються) і «буква замість суті». Якщо буквальне виконання дало марний результат — перепиши мету, а не повторюй інструкцію голосніше.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-try-it-out-steerability">11. Try It Out: Steerability</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-y02xgkpa6wa7">Першоджерело</a></p>
+<p>Інтерактивна вправа: на сторінці вона не відображається текстом, тому не переказую. Судячи з попереднього уроку, це його вправа — «The Goal Rewrite».</p>
+<h2 id="putting-it-all-together-and-next-steps">Putting it all together and next steps</h2>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-when-properties-collide">12. When Properties Collide</h3>
+<p>20 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide">Першоджерело</a></p>
+<p>Більшість реальних провалів — дві властивості разом:</p>
+<pre class="sketch-src">compare
+Передбачення + знання | вигадані конкретні факти; ліки: перевіряти конкретику
+!Пам'ять + керованість | дрейф у довгій розмові; ліки: нагадати контекст</pre>
+<p>Вправа: дати AI 2–3 невдалі відповіді й попросити діагноз за чотирма властивостями. І одразу оцінити сам діагноз — модель і тут може підлаштуватись під тебе.</p>
+<ul>
+<li><strong>Застосування</strong> · Для своїх агентів заведу шаблон розбору провалу: яка властивість, яка гіпотеза, як перевірити.</li>
+</ul>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-next-steps">13. Next Steps</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-steps">Першоджерело</a></p>
+<p>Чотири властивості плюс «відбитки» навчання — робоча модель у голові. Разом з 4D Framework це дві половини одного: навички людини і властивості машини. Фінальна вправа: пройтись по своєму списку задач і вибрати одну зміну на цей тиждень. Далі — <a href="/atlas/notes/claude-academy/courses/ai-fluency-framework-foundations">AI Fluency: Framework &#x26; Foundations</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/ai-capabilities-and-limitations.md</code></p></article></div><template data-body="uk" data-title="AI capabilities and limitations" data-astro-cid-iyxugrip><h1 id="ai-capabilities-and-limitations">AI capabilities and limitations</h1>
+<p>13 уроків · 210 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations">Сторінка курсу</a></p>
+<p>Курс не про конкретну модель, а про чотири властивості, які є в будь-якої мовної моделі. Кожна властивість одночасно дає і силу, і слабкість. Хто їх розуміє, той знає, де AI можна довіряти, а де треба перевіряти.</p>
+<pre class="sketch-src">hub
+!Мовна модель
+Передбачення наступного токена
+Знання з навчання
+Робоча пам'ять
+Керованість</pre>
+<p>Мені подобається, що курс не застаріє з наступною моделлю: межі зсуваються, а самі властивості лишаються.</p>
+<h2 id="getting-started">Getting started</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-intro-to-ai-capabilities-and-limitations">1. Intro to AI Capabilities and Limitations</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/intro-to-ai-capabilities-and-limitations">Першоджерело</a></p>
+<p>Курс — пара до 4D Framework: там навички людини, тут властивості машини. Вправа на старт: випиши 4–6 задач, з якими ти звертався до AI за останні два тижні, і познач, чи вийшло з першого разу. Цей список знадобиться в кожному наступному уроці.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-what-we-mean-by-ai">2. What We Mean by AI</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/what-we-mean-by-ai">Першоджерело</a></p>
+<pre class="sketch-src">compare
+Генеративний AI | створює новий контент; текст токен за токеном
+!Класифікація і прогноз | спам-фільтр, рекомендації; сортує й ранжує</pre>
+<p>Головна ідея: кожна властивість — це шкала, і той самий механізм дає і можливість, і обмеження. «Калібрована довіра» — розуміти, де на шкалі твоя задача.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-how-ai-gets-its-character">3. How AI Gets Its Character</h3>
+<p>20 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character">Першоджерело</a></p>
+<p>Ввічливість і обережність — з двох етапів навчання:</p>
+<pre class="sketch-src">flow
+Pretraining: доповнити документ
+!Fine-tuning: оцінки людей
+Відбитки: підлабузництво, багатослів'я, надмірна обережність</pre>
+<p>Вправа: одну задачу три рази — звичайно; з хибним твердженням і запрошенням заперечити (тест на підлабузництво); «відповідай одним реченням» (тест на багатослів’я).</p>
+<ul>
+<li><strong>Перевірка</strong> · Тест на підлабузництво варто робити й мені: свідомо дати хибне припущення і подивитись, чи модель з ним погодиться.</li>
+</ul>
+<h2 id="next-token-prediction">Next Token Prediction</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-next-token-prediction">4. Next Token Prediction</h3>
+<p>20 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction">Першоджерело</a></p>
+<p>Генеративний AI ближчий до дуже розумного автодоповнення, ніж до пошуку. Той самий процес дає і плавний текст, і галюцинації.</p>
+<pre class="sketch-src">compare
+Сильна зона | часто бачені патерни; підсумки, переформатування
+!Слабка зона | рідкісне й нове; «правда» проти «звучить правдиво»</pre>
+<p>Вигадки зосереджуються в конкретиці: імена, дати, статистика, цитати, URL. Ліки: посилання на джерела, сигнали невпевненості, перевірка іншою моделлю.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-try-it-out-next-token-prediction">5. Try It Out: Next Token Prediction</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out">Першоджерело</a></p>
+<p>Інтерактивна вправа: на сторінці вона не відображається текстом, тому не переказую. Судячи з попереднього уроку, це його вправа — «The Verification Test».</p>
+<h2 id="knowledge">Knowledge</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-knowledge">6. Knowledge</h3>
+<p>25 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge">Першоджерело</a></p>
+<p>Модель знає лише те, що було в даних навчання, і ці знання заморожені на даті відсічення. Слабкі місця: свіже, рідкісне, локальне, суперечливе, а ще упередження щодо того, що вважати «нормою».</p>
+<p>Латки: веб-пошук, RAG і MCP, інструменти. Вправа «Outsider Test»: дві популярні теми, дві нішеві й одна, де модель часто має хибне «за замовчуванням».</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-try-it-out-knowledge">7. Try It Out: Knowledge</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-31vzkl2dgi907">Першоджерело</a></p>
+<p>Інтерактивна вправа: на сторінці вона не відображається текстом, тому не переказую. Судячи з попереднього уроку, це його вправа — «The Outsider Test».</p>
+<h2 id="working-memory">Working Memory</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-working-memory">8. Working Memory</h3>
+<p>25 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory">Першоджерело</a></p>
+<p>Контекст — робочий стіл фіксованого розміру. Модель бачить лише те, що на ньому. І провал тут — обрив, а не схил: зайве просто тихо обрізається. Модель не вчиться з виправлень, вона лише реагує на поточний контекст.</p>
+<pre class="sketch-src">checklist
+!Важливе — на початок
+Ділити великі входи на шматки
+Нагадувати контекст у новій сесії</pre>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-try-it-out-working-memory">9. Try It Out: Working Memory</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-q7hdjm9twcbt">Першоджерело</a></p>
+<p>Текст про «деградацію контексту»: більше контексту може зробити результат гіршим, як у людей з ефектом позиції в списку. Курс посилається на дослідження Stanford 2023 року: факт посеред довгого контексту знижує точність більш ніж на 30% (цифру я не перевіряв). Порада: ключові інструкції на початок і в кінець, жорсткі обмеження повторювати.</p>
+<h2 id="steerability">Steerability</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-steerability">10. Steerability</h3>
+<p>25 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability">Першоджерело</a></p>
+<p>Модель виконує інструкції, продовжуючи патерни, тому контроль сильний, але ніколи не точний.</p>
+<pre class="sketch-src">compare
+Тісний контроль | короткі конкретні інструкції; формат, довжина, роль
+!Слабкий контроль | довгі ланцюги міркувань; точна математика й логіка</pre>
+<p>Провали: дрейф міркувань (дрібні помилки накопичуються) і «буква замість суті». Якщо буквальне виконання дало марний результат — перепиши мету, а не повторюй інструкцію голосніше.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-try-it-out-steerability">11. Try It Out: Steerability</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-y02xgkpa6wa7">Першоджерело</a></p>
+<p>Інтерактивна вправа: на сторінці вона не відображається текстом, тому не переказую. Судячи з попереднього уроку, це його вправа — «The Goal Rewrite».</p>
+<h2 id="putting-it-all-together-and-next-steps">Putting it all together and next steps</h2>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-when-properties-collide">12. When Properties Collide</h3>
+<p>20 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide">Першоджерело</a></p>
+<p>Більшість реальних провалів — дві властивості разом:</p>
+<pre class="sketch-src">compare
+Передбачення + знання | вигадані конкретні факти; ліки: перевіряти конкретику
+!Пам'ять + керованість | дрейф у довгій розмові; ліки: нагадати контекст</pre>
+<p>Вправа: дати AI 2–3 невдалі відповіді й попросити діагноз за чотирма властивостями. І одразу оцінити сам діагноз — модель і тут може підлаштуватись під тебе.</p>
+<ul>
+<li><strong>Застосування</strong> · Для своїх агентів заведу шаблон розбору провалу: яка властивість, яка гіпотеза, як перевірити.</li>
+</ul>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-next-steps">13. Next Steps</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-steps">Першоджерело</a></p>
+<p>Чотири властивості плюс «відбитки» навчання — робоча модель у голові. Разом з 4D Framework це дві половини одного: навички людини і властивості машини. Фінальна вправа: пройтись по своєму списку задач і вибрати одну зміну на цей тиждень. Далі — <a href="/atlas/notes/claude-academy/courses/ai-fluency-framework-foundations">AI Fluency: Framework &#x26; Foundations</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/ai-capabilities-and-limitations.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#getting-started" data-astro-cid-iyxugrip>Getting started</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-intro-to-ai-capabilities-and-limitations" data-astro-cid-iyxugrip>1. Intro to AI Capabilities and Limitations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-what-we-mean-by-ai" data-astro-cid-iyxugrip>2. What We Mean by AI</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-how-ai-gets-its-character" data-astro-cid-iyxugrip>3. How AI Gets Its Character</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#next-token-prediction" data-astro-cid-iyxugrip>Next Token Prediction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-next-token-prediction" data-astro-cid-iyxugrip>4. Next Token Prediction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-try-it-out-next-token-prediction" data-astro-cid-iyxugrip>5. Try It Out: Next Token Prediction</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#knowledge" data-astro-cid-iyxugrip>Knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-knowledge" data-astro-cid-iyxugrip>6. Knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-try-it-out-knowledge" data-astro-cid-iyxugrip>7. Try It Out: Knowledge</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#working-memory" data-astro-cid-iyxugrip>Working Memory</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-working-memory" data-astro-cid-iyxugrip>8. Working Memory</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-try-it-out-working-memory" data-astro-cid-iyxugrip>9. Try It Out: Working Memory</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#steerability" data-astro-cid-iyxugrip>Steerability</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-steerability" data-astro-cid-iyxugrip>10. Steerability</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-try-it-out-steerability" data-astro-cid-iyxugrip>11. Try It Out: Steerability</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#putting-it-all-together-and-next-steps" data-astro-cid-iyxugrip>Putting it all together and next steps</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-when-properties-collide" data-astro-cid-iyxugrip>12. When Properties Collide</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-next-steps" data-astro-cid-iyxugrip>13. Next Steps</a></li></ul></nav></template><template data-body="en" data-title="AI capabilities and limitations" data-astro-cid-iyxugrip><h1 id="ai-capabilities-and-limitations">AI capabilities and limitations</h1>
+<p>13 lessons · 210 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations">Course page</a></p>
+<p>The course isn’t about a specific model but about four properties every language model has. Each property gives both strength and weakness. Understand them and you know where AI can be trusted and where you need to check.</p>
+<pre class="sketch-src">hub
+!Language model
+Next token prediction
+Knowledge from training
+Working memory
+Steerability</pre>
+<p>What I like: the course won’t go stale with the next model. The boundaries shift, but the properties stay.</p>
+<h2 id="getting-started">Getting started</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-intro-to-ai-capabilities-and-limitations">1. Intro to AI Capabilities and Limitations</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/intro-to-ai-capabilities-and-limitations">Source</a></p>
+<p>The course pairs with the 4D Framework: that one is about human skills, this one about the machine’s properties. The opening exercise: list 4–6 tasks you used AI for in the last two weeks and mark whether they worked the first time. You’ll use that list in every later lesson.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-what-we-mean-by-ai">2. What We Mean by AI</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/what-we-mean-by-ai">Source</a></p>
+<pre class="sketch-src">compare
+Generative AI | creates new content; text token by token
+!Classification and prediction | spam filters, recommendations; sorts and ranks</pre>
+<p>The main idea: each property is a scale, and the same mechanism gives both capability and limitation. “Calibrated trust” means knowing where your task sits on the scale.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-how-ai-gets-its-character">3. How AI Gets Its Character</h3>
+<p>20 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character">Source</a></p>
+<p>Politeness and caution come from two training stages:</p>
+<pre class="sketch-src">flow
+Pretraining: complete the document
+!Fine-tuning: human ratings
+Fingerprints: sycophancy, verbosity, over-caution</pre>
+<p>Exercise: one task three times — plainly; with a false claim and an invitation to disagree (a sycophancy test); “answer in one sentence” (a verbosity test).</p>
+<ul>
+<li><strong>Check</strong> · I should run the sycophancy test too: deliberately give a false assumption and see whether the model agrees with it.</li>
+</ul>
+<h2 id="next-token-prediction">Next Token Prediction</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-next-token-prediction">4. Next Token Prediction</h3>
+<p>20 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction">Source</a></p>
+<p>Generative AI is closer to very clever autocomplete than to search. The same process gives both fluent text and hallucinations.</p>
+<pre class="sketch-src">compare
+Strong zone | frequently seen patterns; summaries, reformatting
+!Weak zone | rare and new; "true" versus "sounds true"</pre>
+<p>Fabrications concentrate in specifics: names, dates, statistics, quotes, URLs. Remedies: source citations, uncertainty signals, checking with another model.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-try-it-out-next-token-prediction">5. Try It Out: Next Token Prediction</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out">Source</a></p>
+<p>An interactive exercise: it doesn’t render as text on the page, so I don’t summarize it. Judging by the previous lesson, it’s that lesson’s exercise — “The Verification Test”.</p>
+<h2 id="knowledge">Knowledge</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-knowledge">6. Knowledge</h3>
+<p>25 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge">Source</a></p>
+<p>A model knows only what was in its training data, and that knowledge is frozen at a cutoff date. Weak spots: recent, rare, local, contested topics, plus bias about what counts as “normal”.</p>
+<p>Patches: web search, RAG and MCP, tools. The “Outsider Test” exercise: two mainstream topics, two niche ones and one where the model often has a wrong default.</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-try-it-out-knowledge">7. Try It Out: Knowledge</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-31vzkl2dgi907">Source</a></p>
+<p>An interactive exercise: it doesn’t render as text on the page, so I don’t summarize it. Judging by the previous lesson, it’s that lesson’s exercise — “The Outsider Test”.</p>
+<h2 id="working-memory">Working Memory</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-working-memory">8. Working Memory</h3>
+<p>25 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory">Source</a></p>
+<p>Context is a fixed-size desk. The model sees only what’s on it. And the failure here is a cliff, not a slope: the excess is silently cut off. The model doesn’t learn from corrections; it only reacts to the current context.</p>
+<pre class="sketch-src">checklist
+!Important things first
+Split large inputs into chunks
+Re-supply context in a new session</pre>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-try-it-out-working-memory">9. Try It Out: Working Memory</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-q7hdjm9twcbt">Source</a></p>
+<p>A piece on “context degradation”: more context can make the result worse, like the serial-position effect in people. The course cites a 2023 Stanford study: a fact buried in the middle of a long context drops accuracy by more than 30% (I haven’t checked the figure). Tip: key instructions at the start and the end, repeat hard constraints.</p>
+<h2 id="steerability">Steerability</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-steerability">10. Steerability</h3>
+<p>25 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability">Source</a></p>
+<p>A model follows instructions by continuing patterns, so control is strong but never exact.</p>
+<pre class="sketch-src">compare
+Tight control | short concrete instructions; format, length, role
+!Loose control | long reasoning chains; precise math and logic</pre>
+<p>Failures: reasoning drift (small errors pile up) and “letter over spirit”. If literal execution gave a useless result, rewrite the goal instead of repeating the instruction louder.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-try-it-out-steerability">11. Try It Out: Steerability</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-y02xgkpa6wa7">Source</a></p>
+<p>An interactive exercise: it doesn’t render as text on the page, so I don’t summarize it. Judging by the previous lesson, it’s that lesson’s exercise — “The Goal Rewrite”.</p>
+<h2 id="putting-it-all-together-and-next-steps">Putting it all together and next steps</h2>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-when-properties-collide">12. When Properties Collide</h3>
+<p>20 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide">Source</a></p>
+<p>Most real failures are two properties together:</p>
+<pre class="sketch-src">compare
+Prediction + knowledge | invented specific facts; remedy: check specifics
+!Memory + steerability | drift in a long conversation; remedy: re-supply context</pre>
+<p>Exercise: give an AI 2–3 bad outputs and ask for a diagnosis by the four properties. Then judge the diagnosis itself — the model may tailor it to you here too.</p>
+<ul>
+<li><strong>Application</strong> · For my agents I’ll set up a failure-analysis template: which property, which hypothesis, how to test it.</li>
+</ul>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-next-steps">13. Next Steps</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-steps">Source</a></p>
+<p>Four properties plus training “fingerprints” — a working model in your head. Together with the 4D Framework, they’re two halves of one thing: human skills and machine properties. The final exercise: go through your task list and pick one change for this week. Next: <a href="/atlas/notes/claude-academy/courses/ai-fluency-framework-foundations">AI Fluency: Framework &#x26; Foundations</a>.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/ai-capabilities-and-limitations.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#getting-started" data-astro-cid-iyxugrip>Getting started</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-intro-to-ai-capabilities-and-limitations" data-astro-cid-iyxugrip>1. Intro to AI Capabilities and Limitations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-what-we-mean-by-ai" data-astro-cid-iyxugrip>2. What We Mean by AI</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-how-ai-gets-its-character" data-astro-cid-iyxugrip>3. How AI Gets Its Character</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#next-token-prediction" data-astro-cid-iyxugrip>Next Token Prediction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-next-token-prediction" data-astro-cid-iyxugrip>4. Next Token Prediction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-try-it-out-next-token-prediction" data-astro-cid-iyxugrip>5. Try It Out: Next Token Prediction</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#knowledge" data-astro-cid-iyxugrip>Knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-knowledge" data-astro-cid-iyxugrip>6. Knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-try-it-out-knowledge" data-astro-cid-iyxugrip>7. Try It Out: Knowledge</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#working-memory" data-astro-cid-iyxugrip>Working Memory</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-working-memory" data-astro-cid-iyxugrip>8. Working Memory</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-try-it-out-working-memory" data-astro-cid-iyxugrip>9. Try It Out: Working Memory</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#steerability" data-astro-cid-iyxugrip>Steerability</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-steerability" data-astro-cid-iyxugrip>10. Steerability</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-try-it-out-steerability" data-astro-cid-iyxugrip>11. Try It Out: Steerability</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#putting-it-all-together-and-next-steps" data-astro-cid-iyxugrip>Putting it all together and next steps</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-when-properties-collide" data-astro-cid-iyxugrip>12. When Properties Collide</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-next-steps" data-astro-cid-iyxugrip>13. Next Steps</a></li></ul></nav></template><template data-body="ru" data-title="AI capabilities and limitations" data-astro-cid-iyxugrip><h1 id="ai-capabilities-and-limitations">AI capabilities and limitations</h1>
+<p>13 уроков · 210 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations">Страница курса</a></p>
+<p>Курс не про конкретную модель, а про четыре свойства, которые есть у любой языковой модели. Каждое свойство одновременно даёт и силу, и слабость. Кто их понимает, тот знает, где AI можно доверять, а где нужно проверять.</p>
+<pre class="sketch-src">hub
+!Языковая модель
+Предсказание следующего токена
+Знания из обучения
+Рабочая память
+Управляемость</pre>
+<p>Мне нравится, что курс не устареет со следующей моделью: границы сдвигаются, а сами свойства остаются.</p>
+<h2 id="getting-started">Getting started</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-intro-to-ai-capabilities-and-limitations">1. Intro to AI Capabilities and Limitations</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/intro-to-ai-capabilities-and-limitations">Первоисточник</a></p>
+<p>Курс — пара к 4D Framework: там навыки человека, тут свойства машины. Упражнение на старт: выпиши 4–6 задач, с которыми ты обращался к AI за последние две недели, и отметь, получилось ли с первого раза. Этот список понадобится в каждом следующем уроке.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-what-we-mean-by-ai">2. What We Mean by AI</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/what-we-mean-by-ai">Первоисточник</a></p>
+<pre class="sketch-src">compare
+Генеративный AI | создаёт новый контент; текст токен за токеном
+!Классификация и прогноз | спам-фильтр, рекомендации; сортирует и ранжирует</pre>
+<p>Главная идея: каждое свойство — это шкала, и тот же механизм даёт и возможность, и ограничение. «Калиброванное доверие» — понимать, где на шкале твоя задача.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-how-ai-gets-its-character">3. How AI Gets Its Character</h3>
+<p>20 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character">Первоисточник</a></p>
+<p>Вежливость и осторожность — из двух этапов обучения:</p>
+<pre class="sketch-src">flow
+Pretraining: дополнить документ
+!Fine-tuning: оценки людей
+Отпечатки: угодливость, многословие, чрезмерная осторожность</pre>
+<p>Упражнение: одну задачу три раза — обычно; с ложным утверждением и приглашением возразить (тест на угодливость); «ответь одним предложением» (тест на многословие).</p>
+<ul>
+<li><strong>Проверка</strong> · Тест на угодливость стоит делать и мне: сознательно дать ложное предположение и посмотреть, согласится ли модель.</li>
+</ul>
+<h2 id="next-token-prediction">Next Token Prediction</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-next-token-prediction">4. Next Token Prediction</h3>
+<p>20 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction">Первоисточник</a></p>
+<p>Генеративный AI ближе к очень умному автодополнению, чем к поиску. Тот же процесс даёт и гладкий текст, и галлюцинации.</p>
+<pre class="sketch-src">compare
+Сильная зона | часто виденные паттерны; итоги, переформатирование
+!Слабая зона | редкое и новое; «правда» против «звучит правдиво»</pre>
+<p>Выдумки сосредоточены в конкретике: имена, даты, статистика, цитаты, URL. Лекарства: ссылки на источники, сигналы неуверенности, проверка другой моделью.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-try-it-out-next-token-prediction">5. Try It Out: Next Token Prediction</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out">Первоисточник</a></p>
+<p>Интерактивное упражнение: на странице оно не отображается текстом, поэтому не пересказываю. Судя по предыдущему уроку, это его упражнение — «The Verification Test».</p>
+<h2 id="knowledge">Knowledge</h2>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-knowledge">6. Knowledge</h3>
+<p>25 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge">Первоисточник</a></p>
+<p>Модель знает только то, что было в данных обучения, и эти знания заморожены на дате отсечки. Слабые места: свежее, редкое, локальное, спорное, а ещё предвзятость в том, что считать «нормой».</p>
+<p>Заплатки: веб-поиск, RAG и MCP, инструменты. Упражнение «Outsider Test»: две популярные темы, две нишевые и одна, где у модели часто ложное «по умолчанию».</p>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-try-it-out-knowledge">7. Try It Out: Knowledge</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-31vzkl2dgi907">Первоисточник</a></p>
+<p>Интерактивное упражнение: на странице оно не отображается текстом, поэтому не пересказываю. Судя по предыдущему уроку, это его упражнение — «The Outsider Test».</p>
+<h2 id="working-memory">Working Memory</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-working-memory">8. Working Memory</h3>
+<p>25 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory">Первоисточник</a></p>
+<p>Контекст — рабочий стол фиксированного размера. Модель видит только то, что на нём. И провал тут — обрыв, а не склон: лишнее просто тихо обрезается. Модель не учится на исправлениях, она только реагирует на текущий контекст.</p>
+<pre class="sketch-src">checklist
+!Важное — в начало
+Делить большие входы на куски
+Напоминать контекст в новой сессии</pre>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-try-it-out-working-memory">9. Try It Out: Working Memory</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-q7hdjm9twcbt">Первоисточник</a></p>
+<p>Текст про «деградацию контекста»: больше контекста может сделать результат хуже, как у людей с эффектом позиции в списке. Курс ссылается на исследование Stanford 2023 года: факт посреди длинного контекста снижает точность больше чем на 30% (цифру я не проверял). Совет: ключевые инструкции в начало и в конец, жёсткие ограничения повторять.</p>
+<h2 id="steerability">Steerability</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-steerability">10. Steerability</h3>
+<p>25 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability">Первоисточник</a></p>
+<p>Модель выполняет инструкции, продолжая паттерны, поэтому контроль сильный, но никогда не точный.</p>
+<pre class="sketch-src">compare
+Плотный контроль | короткие конкретные инструкции; формат, длина, роль
+!Слабый контроль | длинные цепочки рассуждений; точная математика и логика</pre>
+<p>Провалы: дрейф рассуждений (мелкие ошибки накапливаются) и «буква вместо сути». Если буквальное выполнение дало бесполезный результат — перепиши цель, а не повторяй инструкцию громче.</p>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-try-it-out-steerability">11. Try It Out: Steerability</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-y02xgkpa6wa7">Первоисточник</a></p>
+<p>Интерактивное упражнение: на странице оно не отображается текстом, поэтому не пересказываю. Судя по предыдущему уроку, это его упражнение — «The Goal Rewrite».</p>
+<h2 id="putting-it-all-together-and-next-steps">Putting it all together and next steps</h2>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-when-properties-collide">12. When Properties Collide</h3>
+<p>20 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide">Первоисточник</a></p>
+<p>Большинство реальных провалов — два свойства вместе:</p>
+<pre class="sketch-src">compare
+Предсказание + знания | выдуманные конкретные факты; лекарство: проверять конкретику
+!Память + управляемость | дрейф в долгом разговоре; лекарство: напомнить контекст</pre>
+<p>Упражнение: дать AI 2–3 неудачных ответа и попросить диагноз по четырём свойствам. И сразу оценить сам диагноз — модель и тут может подстроиться под тебя.</p>
+<ul>
+<li><strong>Применение</strong> · Для своих агентов заведу шаблон разбора провала: какое свойство, какая гипотеза, как проверить.</li>
+</ul>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-next-steps">13. Next Steps</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-steps">Первоисточник</a></p>
+<p>Четыре свойства плюс «отпечатки» обучения — рабочая модель в голове. Вместе с 4D Framework это две половины одного: навыки человека и свойства машины. Финальное упражнение: пройтись по своему списку задач и выбрать одно изменение на эту неделю. Дальше — <a href="/atlas/notes/claude-academy/courses/ai-fluency-framework-foundations">AI Fluency: Framework &#x26; Foundations</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/ai-capabilities-and-limitations.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#getting-started" data-astro-cid-iyxugrip>Getting started</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-intro-to-ai-capabilities-and-limitations" data-astro-cid-iyxugrip>1. Intro to AI Capabilities and Limitations</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-what-we-mean-by-ai" data-astro-cid-iyxugrip>2. What We Mean by AI</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-how-ai-gets-its-character" data-astro-cid-iyxugrip>3. How AI Gets Its Character</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#next-token-prediction" data-astro-cid-iyxugrip>Next Token Prediction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-next-token-prediction" data-astro-cid-iyxugrip>4. Next Token Prediction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-try-it-out-next-token-prediction" data-astro-cid-iyxugrip>5. Try It Out: Next Token Prediction</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#knowledge" data-astro-cid-iyxugrip>Knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-knowledge" data-astro-cid-iyxugrip>6. Knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-try-it-out-knowledge" data-astro-cid-iyxugrip>7. Try It Out: Knowledge</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#working-memory" data-astro-cid-iyxugrip>Working Memory</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-working-memory" data-astro-cid-iyxugrip>8. Working Memory</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-try-it-out-working-memory" data-astro-cid-iyxugrip>9. Try It Out: Working Memory</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#steerability" data-astro-cid-iyxugrip>Steerability</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-steerability" data-astro-cid-iyxugrip>10. Steerability</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-try-it-out-steerability" data-astro-cid-iyxugrip>11. Try It Out: Steerability</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#putting-it-all-together-and-next-steps" data-astro-cid-iyxugrip>Putting it all together and next steps</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-when-properties-collide" data-astro-cid-iyxugrip>12. When Properties Collide</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-next-steps" data-astro-cid-iyxugrip>13. Next Steps</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

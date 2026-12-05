@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Introduction to evals</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#before-launch" data-astro-cid-iyxugrip>Before launch</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-when-to-use-what-model" data-astro-cid-iyxugrip>1. When to use what model</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-build-a-minimum-viable-eval" data-astro-cid-iyxugrip>2. Build a minimum viable eval</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-iterate-the-prompt-before-you-upgrade-the-model" data-astro-cid-iyxugrip>3. Iterate the prompt before you upgrade the model</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#after-launch" data-astro-cid-iyxugrip>After launch</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-evals-in-production-ci-batch-and-drift" data-astro-cid-iyxugrip>4. Evals in production: CI, batch, and drift</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz-and-next-steps" data-astro-cid-iyxugrip>Quiz and next steps</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="introduction-to-evals">Introduction to evals</h1>
+<p>4 уроки · 60 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals">Сторінка курсу</a></p>
+<p>Eval — це набір прикладів із правильними відповідями, на якому ти перевіряєш модель чи промпт. Курс веде одну задачу від початку до кінця: вигадана компанія Meridian витягує три поля з 50 звітів про проєкти. На цьому прикладі видно все: як вибрати модель, як зібрати перший eval, як лагодити промпт і як тримати якість після запуску.</p>
+<pre class="sketch-src">flow
+Вибрати модель
+Зібрати перший eval
+Полагодити промпт
+!Eval у CI і на проді
+# шлях курсу</pre>
+<p>Мені курс сподобався тим, що там справжні цифри, а не загальні слова.</p>
+<h2 id="before-launch">Before launch</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-when-to-use-what-model">1. When to use what model</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model">Першоджерело</a></p>
+<p>Правило просте: спершу точність, потім ціна. Вибирай найдешевшу модель, яка проходить поріг якості.</p>
+<p>Поріг рахують від ціни помилки. У Meridian кожна помилка коштує людині близько 5 хвилин перевірки. Терпимо 5 помилок із 50, отже поріг 90%. Якби помилка коштувала $1000, поріг був би 100%.</p>
+<pre class="sketch-src">ladder
+Haiku 4.5: 84%, нижче порогу
+!Sonnet 5: 100%, $0.0020 за задачу
+Opus 5: 100%, $0.0046 за задачу
+# поріг 90%: перемагає найдешевша модель, яка його проходить</pre>
+<p>Корисні деталі:</p>
+<ul>
+<li>
+<p>Рахувати треба ціну <strong>виконаної</strong> задачі, а не одного запиту.</p>
+</li>
+<li>
+<p>Sonnet 5 і Opus 5 мають токенізатор, який дає приблизно на 30% більше токенів на той самий текст. Це теж ціна.</p>
+</li>
+<li>
+<p>Batch API вдвічі дешевший, але не змішуй batch і звичайні ціни в одному порівнянні.</p>
+</li>
+<li>
+<p>Затримку цей eval не міряє. Якщо вона важлива, міряй окремо.</p>
+</li>
+<li>
+<p><strong>Перевірка</strong> · Ціна моделі — не вся ціна. Якщо дешева модель частіше помиляється, людина витрачає час на перевірку, і «економія» зникає. Саме тому поріг рахується від ціни помилки.</p>
+</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-build-a-minimum-viable-eval">2. Build a minimum viable eval</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval">Першоджерело</a></p>
+<p>Eval складається з трьох частин: реалістичні входи, очікувані відповіді і grader, який порівнює.</p>
+<p>Grader буває трьох видів, від найшвидшого:</p>
+<pre class="sketch-src">ladder
+!Код: точний збіг
+LLM-judge за rubric
+Людина
+# бери найпростіший, який впорається</pre>
+<p>Код перевіряє все, що можна перевірити точно: ID проєкту, статус (<code>on_track</code>, <code>at_risk</code>, <code>delayed</code>), <code>null</code>, якщо ризику немає. Judge лишається тільки для вільного тексту, як-от опис головного ризику.</p>
+<p>Як зібрати приклади:</p>
+<ul>
+<li>брати справжні звіти, а не вигадані;</li>
+<li>для старту вистачить 20–50 простих прикладів;</li>
+<li>рідкісні випадки в тій самій пропорції, що й у реальності: 5% сканів → приблизно 5% прикладів.</li>
+</ul>
+<p>У Meridian 50 прикладів: 30 звичайних, 10 з кількома проєктами, 10 без ризику.</p>
+<p>Judge налаштовують так: звіт, відповідь і rubric — кожне в окремих XML-тегах. Правильну відповідь judge не бачить. Відповідає JSON-ом з поясненням і вердиктом <code>correct</code>, <code>incorrect</code> або <code>unknown</code>. <code>unknown</code> — запасний вихід, щоб judge не вгадував.</p>
+<ul>
+<li><strong>Застосування</strong> · Для SkillForge спершу код-перевірки там, де можна (поля резюме, формат), а judge тільки для якості пояснення.</li>
+<li><strong>Перевірка</strong> · Частину вручну перевір сам. Judge має бути іншою моделлю, ніж та, що писала відповіді, інакше вона оцінює сама себе.</li>
+</ul>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-iterate-the-prompt-before-you-upgrade-the-model">3. Iterate the prompt before you upgrade the model</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model">Першоджерело</a></p>
+<p>Перш ніж платити за більшу модель, полагодь промпт.</p>
+<p>Haiku завалила 8 прикладів із 50. П’ять — коли ризику немає: замість <code>null</code> модель писала речення. Причина в промпті: там було «або null», але не сказано, <strong>коли</strong> null.</p>
+<p>П’ять стандартних виправлень промпту:</p>
+<pre class="sketch-src">checklist
+!Дозволь сказати «не знаю»
+!Спершу цитата з документа, потім відповідь
+Посилання на місце в документі
+Окремий крок перевірки
+Заборона брати знання ззовні
+# Meridian використав перші два</pre>
+<p>Результат: Haiku з 84% піднялась до 100%, жодна правильна відповідь не зламалась. І тепер найдешевша модель стала правильним вибором.</p>
+<pre class="sketch-src">compare
+Старий промпт | Haiku 84%; треба брати Sonnet; $0.0020 за задачу
+!Новий промпт | Haiku 100%; Haiku достатньо; $0.0009 за задачу</pre>
+<p>Ще дві поради: проганяй кожен варіант мінімум двічі (частина помилок зникла при повторі без змін), а якщо результат застряг, спробуй вищий effort до того, як міняти модель.</p>
+<ul>
+<li><strong>Перевірка</strong> · Лагодиш промпт — проганяй <strong>усі</strong> приклади на <strong>всіх</strong> моделях. Виправлення під п’ять провалених випадків легко ламає інші.</li>
+</ul>
+<h2 id="after-launch">After launch</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-evals-in-production-ci-batch-and-drift">4. Evals in production: CI, batch, and drift</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/evals-in-production">Першоджерело</a></p>
+<p>Після запуску eval живе на трьох рівнях:</p>
+<pre class="sketch-src">flow
+!Smoke eval на кожен PR
+Повний набір через Batch API
+Нічна вибірка живого трафіку
+# швидко, повно, на реальних даних</pre>
+<p><strong>Smoke eval.</strong> 10 прикладів із 50, усі типи звітів, близько хвилини. Поріг 88%, тобто 9 із 10. Через branch protection це обов’язкова перевірка. Приклад: PR «спростити промпт» прибрав два правила, отримав 80% і не пройшов.</p>
+<p><strong>Batch.</strong> Повний набір на всіх трьох моделях, 150 запитів, за пів ціни. Кожен запит з унікальним <code>custom_id</code>. Thinking-токени входять у <code>max_tokens</code>. Batch живе 24 години, після цього відповіді немає.</p>
+<p><strong>Drift.</strong> Щоночі 1–5% живого трафіку оцінює judge без правильних відповідей. Тривога — коли нічна оцінка падає більш ніж на два стандартні відхилення від звичного рівня. Кожна погана відповідь стає новим прикладом у наборі.</p>
+<ul>
+<li><strong>Перевірка</strong> · Курс увесь про один виклик моделі. Для агента цього мало: треба дивитись ще на кроки, які він зробив, і на стан середовища після нього. Це в мене в <a href="/atlas/notes/claude-academy/evaluations/agent-evaluation">Agent Evaluation</a>.</li>
+</ul>
+<h2 id="quiz-and-next-steps">Quiz and next steps</h2>
+<p>Офіційний quiz є, після нього бейдж. Як eval вбудувати в увесь процес розробки — у <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>, урок 9.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-evals.md</code></p></article></div><template data-body="uk" data-title="Introduction to evals" data-astro-cid-iyxugrip><h1 id="introduction-to-evals">Introduction to evals</h1>
+<p>4 уроки · 60 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals">Сторінка курсу</a></p>
+<p>Eval — це набір прикладів із правильними відповідями, на якому ти перевіряєш модель чи промпт. Курс веде одну задачу від початку до кінця: вигадана компанія Meridian витягує три поля з 50 звітів про проєкти. На цьому прикладі видно все: як вибрати модель, як зібрати перший eval, як лагодити промпт і як тримати якість після запуску.</p>
+<pre class="sketch-src">flow
+Вибрати модель
+Зібрати перший eval
+Полагодити промпт
+!Eval у CI і на проді
+# шлях курсу</pre>
+<p>Мені курс сподобався тим, що там справжні цифри, а не загальні слова.</p>
+<h2 id="before-launch">Before launch</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-when-to-use-what-model">1. When to use what model</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model">Першоджерело</a></p>
+<p>Правило просте: спершу точність, потім ціна. Вибирай найдешевшу модель, яка проходить поріг якості.</p>
+<p>Поріг рахують від ціни помилки. У Meridian кожна помилка коштує людині близько 5 хвилин перевірки. Терпимо 5 помилок із 50, отже поріг 90%. Якби помилка коштувала $1000, поріг був би 100%.</p>
+<pre class="sketch-src">ladder
+Haiku 4.5: 84%, нижче порогу
+!Sonnet 5: 100%, $0.0020 за задачу
+Opus 5: 100%, $0.0046 за задачу
+# поріг 90%: перемагає найдешевша модель, яка його проходить</pre>
+<p>Корисні деталі:</p>
+<ul>
+<li>
+<p>Рахувати треба ціну <strong>виконаної</strong> задачі, а не одного запиту.</p>
+</li>
+<li>
+<p>Sonnet 5 і Opus 5 мають токенізатор, який дає приблизно на 30% більше токенів на той самий текст. Це теж ціна.</p>
+</li>
+<li>
+<p>Batch API вдвічі дешевший, але не змішуй batch і звичайні ціни в одному порівнянні.</p>
+</li>
+<li>
+<p>Затримку цей eval не міряє. Якщо вона важлива, міряй окремо.</p>
+</li>
+<li>
+<p><strong>Перевірка</strong> · Ціна моделі — не вся ціна. Якщо дешева модель частіше помиляється, людина витрачає час на перевірку, і «економія» зникає. Саме тому поріг рахується від ціни помилки.</p>
+</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-build-a-minimum-viable-eval">2. Build a minimum viable eval</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval">Першоджерело</a></p>
+<p>Eval складається з трьох частин: реалістичні входи, очікувані відповіді і grader, який порівнює.</p>
+<p>Grader буває трьох видів, від найшвидшого:</p>
+<pre class="sketch-src">ladder
+!Код: точний збіг
+LLM-judge за rubric
+Людина
+# бери найпростіший, який впорається</pre>
+<p>Код перевіряє все, що можна перевірити точно: ID проєкту, статус (<code>on_track</code>, <code>at_risk</code>, <code>delayed</code>), <code>null</code>, якщо ризику немає. Judge лишається тільки для вільного тексту, як-от опис головного ризику.</p>
+<p>Як зібрати приклади:</p>
+<ul>
+<li>брати справжні звіти, а не вигадані;</li>
+<li>для старту вистачить 20–50 простих прикладів;</li>
+<li>рідкісні випадки в тій самій пропорції, що й у реальності: 5% сканів → приблизно 5% прикладів.</li>
+</ul>
+<p>У Meridian 50 прикладів: 30 звичайних, 10 з кількома проєктами, 10 без ризику.</p>
+<p>Judge налаштовують так: звіт, відповідь і rubric — кожне в окремих XML-тегах. Правильну відповідь judge не бачить. Відповідає JSON-ом з поясненням і вердиктом <code>correct</code>, <code>incorrect</code> або <code>unknown</code>. <code>unknown</code> — запасний вихід, щоб judge не вгадував.</p>
+<ul>
+<li><strong>Застосування</strong> · Для SkillForge спершу код-перевірки там, де можна (поля резюме, формат), а judge тільки для якості пояснення.</li>
+<li><strong>Перевірка</strong> · Частину вручну перевір сам. Judge має бути іншою моделлю, ніж та, що писала відповіді, інакше вона оцінює сама себе.</li>
+</ul>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-iterate-the-prompt-before-you-upgrade-the-model">3. Iterate the prompt before you upgrade the model</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model">Першоджерело</a></p>
+<p>Перш ніж платити за більшу модель, полагодь промпт.</p>
+<p>Haiku завалила 8 прикладів із 50. П’ять — коли ризику немає: замість <code>null</code> модель писала речення. Причина в промпті: там було «або null», але не сказано, <strong>коли</strong> null.</p>
+<p>П’ять стандартних виправлень промпту:</p>
+<pre class="sketch-src">checklist
+!Дозволь сказати «не знаю»
+!Спершу цитата з документа, потім відповідь
+Посилання на місце в документі
+Окремий крок перевірки
+Заборона брати знання ззовні
+# Meridian використав перші два</pre>
+<p>Результат: Haiku з 84% піднялась до 100%, жодна правильна відповідь не зламалась. І тепер найдешевша модель стала правильним вибором.</p>
+<pre class="sketch-src">compare
+Старий промпт | Haiku 84%; треба брати Sonnet; $0.0020 за задачу
+!Новий промпт | Haiku 100%; Haiku достатньо; $0.0009 за задачу</pre>
+<p>Ще дві поради: проганяй кожен варіант мінімум двічі (частина помилок зникла при повторі без змін), а якщо результат застряг, спробуй вищий effort до того, як міняти модель.</p>
+<ul>
+<li><strong>Перевірка</strong> · Лагодиш промпт — проганяй <strong>усі</strong> приклади на <strong>всіх</strong> моделях. Виправлення під п’ять провалених випадків легко ламає інші.</li>
+</ul>
+<h2 id="after-launch">After launch</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-evals-in-production-ci-batch-and-drift">4. Evals in production: CI, batch, and drift</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/evals-in-production">Першоджерело</a></p>
+<p>Після запуску eval живе на трьох рівнях:</p>
+<pre class="sketch-src">flow
+!Smoke eval на кожен PR
+Повний набір через Batch API
+Нічна вибірка живого трафіку
+# швидко, повно, на реальних даних</pre>
+<p><strong>Smoke eval.</strong> 10 прикладів із 50, усі типи звітів, близько хвилини. Поріг 88%, тобто 9 із 10. Через branch protection це обов’язкова перевірка. Приклад: PR «спростити промпт» прибрав два правила, отримав 80% і не пройшов.</p>
+<p><strong>Batch.</strong> Повний набір на всіх трьох моделях, 150 запитів, за пів ціни. Кожен запит з унікальним <code>custom_id</code>. Thinking-токени входять у <code>max_tokens</code>. Batch живе 24 години, після цього відповіді немає.</p>
+<p><strong>Drift.</strong> Щоночі 1–5% живого трафіку оцінює judge без правильних відповідей. Тривога — коли нічна оцінка падає більш ніж на два стандартні відхилення від звичного рівня. Кожна погана відповідь стає новим прикладом у наборі.</p>
+<ul>
+<li><strong>Перевірка</strong> · Курс увесь про один виклик моделі. Для агента цього мало: треба дивитись ще на кроки, які він зробив, і на стан середовища після нього. Це в мене в <a href="/atlas/notes/claude-academy/evaluations/agent-evaluation">Agent Evaluation</a>.</li>
+</ul>
+<h2 id="quiz-and-next-steps">Quiz and next steps</h2>
+<p>Офіційний quiz є, після нього бейдж. Як eval вбудувати в увесь процес розробки — у <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>, урок 9.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-evals.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#before-launch" data-astro-cid-iyxugrip>Before launch</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-when-to-use-what-model" data-astro-cid-iyxugrip>1. When to use what model</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-build-a-minimum-viable-eval" data-astro-cid-iyxugrip>2. Build a minimum viable eval</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-iterate-the-prompt-before-you-upgrade-the-model" data-astro-cid-iyxugrip>3. Iterate the prompt before you upgrade the model</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#after-launch" data-astro-cid-iyxugrip>After launch</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-evals-in-production-ci-batch-and-drift" data-astro-cid-iyxugrip>4. Evals in production: CI, batch, and drift</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz-and-next-steps" data-astro-cid-iyxugrip>Quiz and next steps</a></li></ul></nav></template><template data-body="en" data-title="Introduction to evals" data-astro-cid-iyxugrip><h1 id="introduction-to-evals">Introduction to evals</h1>
+<p>4 lessons · 60 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals">Course page</a></p>
+<p>An eval is a set of examples with correct answers that you test a model or prompt against. The course follows one task from start to finish: a fictional company, Meridian, pulls three fields out of 50 project reports. That one example shows everything: how to pick a model, build a first eval, fix the prompt, and keep quality up after launch.</p>
+<pre class="sketch-src">flow
+Pick a model
+Build a first eval
+Fix the prompt
+!Evals in CI and production
+# the course's path</pre>
+<p>What I liked: real numbers instead of general advice.</p>
+<h2 id="before-launch">Before launch</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-when-to-use-what-model">1. When to use what model</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model">Source</a></p>
+<p>The rule is simple: accuracy first, cost second. Pick the cheapest model that clears the quality bar.</p>
+<p>The bar comes from the cost of a mistake. At Meridian, each mistake costs a person about 5 minutes of checking. They can live with 5 mistakes out of 50, so the bar is 90%. If a mistake cost $1,000, the bar would be 100%.</p>
+<pre class="sketch-src">ladder
+Haiku 4.5: 84%, below the bar
+!Sonnet 5: 100%, $0.0020 per task
+Opus 5: 100%, $0.0046 per task
+# 90% bar: the cheapest model that clears it wins</pre>
+<p>Useful details:</p>
+<ul>
+<li>
+<p>Count the cost of a <strong>completed</strong> task, not of a single request.</p>
+</li>
+<li>
+<p>Sonnet 5 and Opus 5 use a tokenizer that produces about 30% more tokens for the same text. That’s cost too.</p>
+</li>
+<li>
+<p>The Batch API is half price, but don’t mix batch and standard prices in one comparison.</p>
+</li>
+<li>
+<p>This eval doesn’t measure latency. If latency matters, measure it separately.</p>
+</li>
+<li>
+<p><strong>Check</strong> · The model’s price isn’t the whole price. If a cheaper model makes more mistakes, a person spends time checking, and the “savings” disappear. That’s exactly why the bar comes from the cost of a mistake.</p>
+</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-build-a-minimum-viable-eval">2. Build a minimum viable eval</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval">Source</a></p>
+<p>An eval has three parts: realistic inputs, expected answers, and a grader that compares them.</p>
+<p>There are three kinds of grader, fastest first:</p>
+<pre class="sketch-src">ladder
+!Code: exact match
+LLM judge with a rubric
+A person
+# use the simplest one that can do the job</pre>
+<p>Code checks everything that can be checked exactly: the project ID, the status (<code>on_track</code>, <code>at_risk</code>, <code>delayed</code>), <code>null</code> when there’s no risk. The judge is only for free text, such as the description of the top risk.</p>
+<p>How to collect examples:</p>
+<ul>
+<li>use real reports, not made-up ones;</li>
+<li>20–50 simple examples are enough to start;</li>
+<li>rare cases in the same proportion as in reality: 5% scans → about 5% of examples.</li>
+</ul>
+<p>Meridian has 50 examples: 30 typical, 10 with several projects, 10 with no risk.</p>
+<p>The judge setup: report, answer, and rubric each in their own XML tags. The judge doesn’t see the correct answer. It replies with JSON: an explanation and a verdict of <code>correct</code>, <code>incorrect</code> or <code>unknown</code>. <code>unknown</code> is an escape hatch so the judge doesn’t guess.</p>
+<ul>
+<li><strong>Application</strong> · For SkillForge: code checks wherever possible first (resume fields, format), and a judge only for the quality of the explanation.</li>
+<li><strong>Check</strong> · Hand-grade part of it yourself. The judge should be a different model from the one that wrote the answers, or it’s grading itself.</li>
+</ul>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-iterate-the-prompt-before-you-upgrade-the-model">3. Iterate the prompt before you upgrade the model</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model">Source</a></p>
+<p>Before paying for a bigger model, fix the prompt.</p>
+<p>Haiku failed 8 examples out of 50. Five were cases with no risk: instead of <code>null</code> the model wrote a sentence. The cause was in the prompt: it said “or null” but never said <strong>when</strong> null applies.</p>
+<p>Five standard prompt fixes:</p>
+<pre class="sketch-src">checklist
+!Allow "I don't know"
+!Quote the document first, then answer
+Cite where in the document
+A separate verification step
+No outside knowledge
+# Meridian used the first two</pre>
+<p>Result: Haiku went from 84% to 100%, and not one correct answer broke. Now the cheapest model became the right choice.</p>
+<pre class="sketch-src">compare
+Old prompt | Haiku 84%; need Sonnet; $0.0020 per task
+!New prompt | Haiku 100%; Haiku is enough; $0.0009 per task</pre>
+<p>Two more tips: run each setup at least twice (some failures disappeared on a rerun with no changes), and if scores stall, try a higher effort level before switching models.</p>
+<ul>
+<li><strong>Check</strong> · When you fix the prompt, rerun <strong>all</strong> examples on <strong>all</strong> models. A fix aimed at five failed cases can easily break others.</li>
+</ul>
+<h2 id="after-launch">After launch</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-evals-in-production-ci-batch-and-drift">4. Evals in production: CI, batch, and drift</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/evals-in-production">Source</a></p>
+<p>After launch, the eval lives on three levels:</p>
+<pre class="sketch-src">flow
+!Smoke eval on every PR
+Full suite via the Batch API
+Nightly sample of live traffic
+# fast, complete, on real data</pre>
+<p><strong>Smoke eval.</strong> 10 of the 50 examples, every report type, about a minute. The bar is 88%, i.e. 9 of 10. Branch protection makes it a required check. Example: a “simplify the prompt” PR removed two rules, scored 80% and failed.</p>
+<p><strong>Batch.</strong> The full suite on all three models, 150 requests, at half price. Each request has a unique <code>custom_id</code>. Thinking tokens count toward <code>max_tokens</code>. A batch lives 24 hours; after that there’s no answer.</p>
+<p><strong>Drift.</strong> Every night, a judge grades 1–5% of live traffic without correct answers. Alert when the night’s score drops more than two standard deviations below the usual level. Every bad answer becomes a new example in the suite.</p>
+<ul>
+<li><strong>Check</strong> · The whole course is about a single model call. For an agent that’s not enough: you also need to look at the steps it took and the state of the environment afterwards. I cover that in <a href="/atlas/notes/claude-academy/evaluations/agent-evaluation">Agent Evaluation</a>.</li>
+</ul>
+<h2 id="quiz-and-next-steps">Quiz and next steps</h2>
+<p>There’s an official quiz, and a badge after it. How to build evals into the whole development process: the <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>, lesson 9.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-evals.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#before-launch" data-astro-cid-iyxugrip>Before launch</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-when-to-use-what-model" data-astro-cid-iyxugrip>1. When to use what model</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-build-a-minimum-viable-eval" data-astro-cid-iyxugrip>2. Build a minimum viable eval</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-iterate-the-prompt-before-you-upgrade-the-model" data-astro-cid-iyxugrip>3. Iterate the prompt before you upgrade the model</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#after-launch" data-astro-cid-iyxugrip>After launch</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-evals-in-production-ci-batch-and-drift" data-astro-cid-iyxugrip>4. Evals in production: CI, batch, and drift</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz-and-next-steps" data-astro-cid-iyxugrip>Quiz and next steps</a></li></ul></nav></template><template data-body="ru" data-title="Introduction to evals" data-astro-cid-iyxugrip><h1 id="introduction-to-evals">Introduction to evals</h1>
+<p>4 урока · 60 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals">Страница курса</a></p>
+<p>Eval — это набор примеров с правильными ответами, на котором ты проверяешь модель или промпт. Курс ведёт одну задачу от начала до конца: вымышленная компания Meridian вытаскивает три поля из 50 отчётов о проектах. На этом примере видно всё: как выбрать модель, как собрать первый eval, как чинить промпт и как держать качество после запуска.</p>
+<pre class="sketch-src">flow
+Выбрать модель
+Собрать первый eval
+Починить промпт
+!Eval в CI и на проде
+# путь курса</pre>
+<p>Мне курс понравился тем, что там настоящие цифры, а не общие слова.</p>
+<h2 id="before-launch">Before launch</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-when-to-use-what-model">1. When to use what model</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model">Первоисточник</a></p>
+<p>Правило простое: сначала точность, потом цена. Выбирай самую дешёвую модель, которая проходит порог качества.</p>
+<p>Порог считают от цены ошибки. В Meridian каждая ошибка стоит человеку около 5 минут проверки. Терпимо 5 ошибок из 50, значит порог 90%. Если бы ошибка стоила $1000, порог был бы 100%.</p>
+<pre class="sketch-src">ladder
+Haiku 4.5: 84%, ниже порога
+!Sonnet 5: 100%, $0.0020 за задачу
+Opus 5: 100%, $0.0046 за задачу
+# порог 90%: побеждает самая дешёвая модель, которая его проходит</pre>
+<p>Полезные детали:</p>
+<ul>
+<li>
+<p>Считать надо цену <strong>выполненной</strong> задачи, а не одного запроса.</p>
+</li>
+<li>
+<p>У Sonnet 5 и Opus 5 токенизатор даёт примерно на 30% больше токенов на тот же текст. Это тоже цена.</p>
+</li>
+<li>
+<p>Batch API вдвое дешевле, но не смешивай batch и обычные цены в одном сравнении.</p>
+</li>
+<li>
+<p>Задержку этот eval не меряет. Если она важна, меряй отдельно.</p>
+</li>
+<li>
+<p><strong>Проверка</strong> · Цена модели — не вся цена. Если дешёвая модель чаще ошибается, человек тратит время на проверку, и «экономия» исчезает. Именно поэтому порог считается от цены ошибки.</p>
+</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-build-a-minimum-viable-eval">2. Build a minimum viable eval</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval">Первоисточник</a></p>
+<p>Eval состоит из трёх частей: реалистичные входы, ожидаемые ответы и grader, который сравнивает.</p>
+<p>Grader бывает трёх видов, от самого быстрого:</p>
+<pre class="sketch-src">ladder
+!Код: точное совпадение
+LLM-judge по rubric
+Человек
+# бери самый простой, который справится</pre>
+<p>Код проверяет всё, что можно проверить точно: ID проекта, статус (<code>on_track</code>, <code>at_risk</code>, <code>delayed</code>), <code>null</code>, если риска нет. Judge остаётся только для свободного текста, вроде описания главного риска.</p>
+<p>Как собрать примеры:</p>
+<ul>
+<li>брать настоящие отчёты, а не выдуманные;</li>
+<li>для старта хватит 20–50 простых примеров;</li>
+<li>редкие случаи в той же пропорции, что и в реальности: 5% сканов → примерно 5% примеров.</li>
+</ul>
+<p>В Meridian 50 примеров: 30 обычных, 10 с несколькими проектами, 10 без риска.</p>
+<p>Judge настраивают так: отчёт, ответ и rubric — каждое в отдельных XML-тегах. Правильный ответ judge не видит. Отвечает JSON-ом с объяснением и вердиктом <code>correct</code>, <code>incorrect</code> или <code>unknown</code>. <code>unknown</code> — запасной выход, чтобы judge не угадывал.</p>
+<ul>
+<li><strong>Применение</strong> · Для SkillForge сначала код-проверки там, где можно (поля резюме, формат), а judge только для качества объяснения.</li>
+<li><strong>Проверка</strong> · Часть вручную проверь сам. Judge должен быть другой моделью, чем та, что писала ответы, иначе она оценивает сама себя.</li>
+</ul>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-iterate-the-prompt-before-you-upgrade-the-model">3. Iterate the prompt before you upgrade the model</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model">Первоисточник</a></p>
+<p>Прежде чем платить за модель побольше, почини промпт.</p>
+<p>Haiku завалила 8 примеров из 50. Пять — когда риска нет: вместо <code>null</code> модель писала предложение. Причина в промпте: там было «или null», но не сказано, <strong>когда</strong> null.</p>
+<p>Пять стандартных исправлений промпта:</p>
+<pre class="sketch-src">checklist
+!Разреши сказать «не знаю»
+!Сначала цитата из документа, потом ответ
+Ссылка на место в документе
+Отдельный шаг проверки
+Запрет брать знания извне
+# Meridian использовал первые два</pre>
+<p>Результат: Haiku с 84% поднялась до 100%, ни один правильный ответ не сломался. И теперь самая дешёвая модель стала правильным выбором.</p>
+<pre class="sketch-src">compare
+Старый промпт | Haiku 84%; нужен Sonnet; $0.0020 за задачу
+!Новый промпт | Haiku 100%; Haiku достаточно; $0.0009 за задачу</pre>
+<p>Ещё два совета: прогоняй каждый вариант минимум дважды (часть ошибок исчезла при повторе без изменений), а если результат застрял, попробуй более высокий effort до того, как менять модель.</p>
+<ul>
+<li><strong>Проверка</strong> · Чинишь промпт — прогоняй <strong>все</strong> примеры на <strong>всех</strong> моделях. Исправление под пять проваленных случаев легко ломает другие.</li>
+</ul>
+<h2 id="after-launch">After launch</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-evals-in-production-ci-batch-and-drift">4. Evals in production: CI, batch, and drift</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-evals/evals-in-production">Первоисточник</a></p>
+<p>После запуска eval живёт на трёх уровнях:</p>
+<pre class="sketch-src">flow
+!Smoke eval на каждый PR
+Полный набор через Batch API
+Ночная выборка живого трафика
+# быстро, полно, на реальных данных</pre>
+<p><strong>Smoke eval.</strong> 10 примеров из 50, все типы отчётов, около минуты. Порог 88%, то есть 9 из 10. Через branch protection это обязательная проверка. Пример: PR «упростить промпт» убрал два правила, получил 80% и не прошёл.</p>
+<p><strong>Batch.</strong> Полный набор на всех трёх моделях, 150 запросов, за полцены. У каждого запроса уникальный <code>custom_id</code>. Thinking-токены входят в <code>max_tokens</code>. Batch живёт 24 часа, после этого ответа нет.</p>
+<p><strong>Drift.</strong> Каждую ночь 1–5% живого трафика оценивает judge без правильных ответов. Тревога — когда ночная оценка падает больше чем на два стандартных отклонения от привычного уровня. Каждый плохой ответ становится новым примером в наборе.</p>
+<ul>
+<li><strong>Проверка</strong> · Курс целиком про один вызов модели. Для агента этого мало: нужно смотреть ещё на шаги, которые он сделал, и на состояние среды после него. Это у меня в <a href="/atlas/notes/claude-academy/evaluations/agent-evaluation">Agent Evaluation</a>.</li>
+</ul>
+<h2 id="quiz-and-next-steps">Quiz and next steps</h2>
+<p>Официальный quiz есть, после него бейдж. Как встроить eval во весь процесс разработки — в <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>, урок 9.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-evals.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#before-launch" data-astro-cid-iyxugrip>Before launch</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-when-to-use-what-model" data-astro-cid-iyxugrip>1. When to use what model</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-build-a-minimum-viable-eval" data-astro-cid-iyxugrip>2. Build a minimum viable eval</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-iterate-the-prompt-before-you-upgrade-the-model" data-astro-cid-iyxugrip>3. Iterate the prompt before you upgrade the model</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#after-launch" data-astro-cid-iyxugrip>After launch</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-evals-in-production-ci-batch-and-drift" data-astro-cid-iyxugrip>4. Evals in production: CI, batch, and drift</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz-and-next-steps" data-astro-cid-iyxugrip>Quiz and next steps</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

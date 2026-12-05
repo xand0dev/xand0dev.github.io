@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Building effective human-agent teams (beta)</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#the-shift-to-multiplayer" data-astro-cid-iyxugrip>The shift to multiplayer</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-why-multiplayer-ai-matters" data-astro-cid-iyxugrip>1. Why multiplayer AI matters</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#what-makes-an-agent-a-teammate" data-astro-cid-iyxugrip>What makes an agent a teammate</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-how-is-a-multiplayer-agent-different-from-traditional-ai-tools" data-astro-cid-iyxugrip>2. How is a multiplayer agent different from traditional AI tools?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-what-a-strong-human-agent-team-looks-like" data-astro-cid-iyxugrip>3. What a strong human-agent team looks like</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#getting-your-organization-ready" data-astro-cid-iyxugrip>Getting your organization ready</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-organizational-checklist" data-astro-cid-iyxugrip>4. Organizational checklist</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-some-practical-ways-to-get-started" data-astro-cid-iyxugrip>5. Some practical ways to get started</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="building-effective-human-agent-teams-beta">Building effective human-agent teams (beta)</h1>
+<p>5 уроків · 45 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams">Сторінка курсу</a></p>
+<p>Курс про одну просту річ: що буде, коли AI-агент працює не на одну людину, а на всю команду. Порад тут небагато, і більшість старші за агентів. Але агент швидше показує, де команда халтурить: він не знає нічого, що не записано.</p>
+<pre class="sketch-src">flow
+Агент для мене
+Агент для команди
+!Агент як колега
+# куди веде курс</pre>
+<h2 id="the-shift-to-multiplayer">The shift to multiplayer</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-why-multiplayer-ai-matters">1. Why multiplayer AI matters</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/why-multiplayer-ai-matters">Першоджерело</a></p>
+<p>Коли AI сидить у твоєму особистому чаті, ти працюєш швидше, але все, що ви з’ясували, лишається у твоїй вкладці. Команда цього не бачить.</p>
+<p>Коли агент сидить у спільному каналі, його відповіді бачать усі. Знання не губляться, а накопичуються. Що більша команда, то відчутніша різниця.</p>
+<pre class="sketch-src">compare
+Сам із AI | я працюю швидше; знання лишаються в моїй вкладці; колеги питають те саме знову
+!Команда з AI | відповідь бачать усі; знання накопичуються; агент може допомогти сам, без запиту</pre>
+<p>Вправа з уроку: випиши три питання, які в команді звучать щотижня. Хто ще їх ставить? Що ламається, коли двоє отримують різні відповіді?</p>
+<ul>
+<li><strong>Застосування</strong> · Пройду цю вправу з наступною командою. Підозрюю, що на першому місці буде «що вже на проді?».</li>
+<li><strong>Перевірка</strong> · Відповідь у спільному каналі виглядає офіційною. Якщо за каналом ніхто не стежить, стара відповідь агента проживе довше, ніж чиясь помилка в особистому чаті.</li>
+</ul>
+<h2 id="what-makes-an-agent-a-teammate">What makes an agent a teammate</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-how-is-a-multiplayer-agent-different-from-traditional-ai-tools">2. How is a multiplayer agent different from traditional AI tools?</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/how-multiplayer-agents-differ">Першоджерело</a></p>
+<p>Звичайний AI-помічник — це продовження тебе: він заходить під твоїм акаунтом і знає те, що знаєш ти. Командний агент — окремий учасник. У нього своє ім’я і свої доступи, а що йому можна, вирішує команда.</p>
+<pre class="sketch-src">hub
+!Агент-колега
+Свій акаунт і доступи
+Спільна пам'ять
+Бачить спільні канали</pre>
+<p>Курс зводить це до трьох речей: власний акаунт, спільна пам’ять, спільний контекст.</p>
+<p>На мою думку, це найкорисніша ідея курсу. І найлегше її зіпсувати: якщо агент насправді ходить під твоїм токеном, то «колега» — це просто ти з іншою аватаркою.</p>
+<ul>
+<li><strong>Перевірка</strong> · Вимкну доступ агентського акаунта. Якщо зламалось щось моє особисте, значить, агент досі працював від мого імені.</li>
+</ul>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-what-a-strong-human-agent-team-looks-like">3. What a strong human-agent team looks like</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/what-a-strong-team-looks-like">Першоджерело</a></p>
+<p>Сильна команда людей і агентів тримається на чотирьох речах:</p>
+<pre class="sketch-src">checklist
+У кожного своя роль: і в людей, і в агентів
+Мета записана, і її ставить людина
+Агент бачить усю потрібну інформацію
+!Довіру дають поступово, а не одразу</pre>
+<p>Чому з агентами це важливіше? Агент частіше доводить роботу до кінця. Тож якщо він неправильно зрозумів мету, він дуже старанно зробить не те.</p>
+<p>Головна фраза уроку: якщо щось не записано і не лежить у доступі, для агента цього не існує.</p>
+<p>Довіру курс пропонує нарощувати поступово. Я це уявляю так:</p>
+<pre class="sketch-src">ladder
+Агент пропонує, людина робить
+Агент робить, людина перевіряє все
+Людина перевіряє вибірково
+!Агент робить сам цей тип задач
+# сходинки мої, курс каже лише «крок за кроком, для кожного типу задач»</pre>
+<p>Тут я не до кінця згоден. Курс каже «давай більше свободи, коли агент показав надійність», але не каже, як цю надійність міряти. П’ять вдалих звітів поспіль нічого не гарантують у шостий раз, коли джерело даних раптом недоступне.</p>
+<ul>
+<li><strong>Застосування</strong> · Ролі в мене вже розписані в <a href="/atlas/notes/claude-academy/architecture/agent-roles">Agent Roles</a>. Додам туди, яку роботу агенту поки не віддаю взагалі.</li>
+</ul>
+<h2 id="getting-your-organization-ready">Getting your organization ready</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-organizational-checklist">4. Organizational checklist</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/organizational-checklist">Першоджерело</a></p>
+<p>П’ять питань перед стартом. Якщо на якесь відповідь «ні», ось що буде:</p>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Якщо «ні»</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Потрібна інформація відкрита й шукається?</td>
+<td>Агент працює зі старими даними</td>
+</tr>
+<tr>
+<td>Записано, хто за що відповідає?</td>
+<td>Роботу роблять двічі</td>
+</tr>
+<tr>
+<td>У кожного є потрібні інструменти?</td>
+<td>Агент вгадує або помиляється</td>
+</tr>
+<tr>
+<td>Роботу агента можна перевірити тестом чи іншим агентом?</td>
+<td>Людина довго доробляє за ним</td>
+</tr>
+<tr>
+<td>Є записана мета?</td>
+<td>Ніхто не робить нічого з власної ініціативи</td>
+</tr>
+</tbody>
+</table>
+<p>Четверте питання — це, по суті, eval. Його пропускають найчастіше. Детальніше в <a href="/atlas/notes/claude-academy/courses/introduction-to-evals">Introduction to evals</a>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Підступний момент у третьому питанні: коли агент не має доступу, це схоже на «нічого немає». Агент без доступу до трекера напише «відкритих багів немає». Тому інструмент має чесно відповідати <code>blocked</code>, а не повертати порожній список.</li>
+</ul>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-some-practical-ways-to-get-started">5. Some practical ways to get started</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/practical-ways-to-get-started">Першоджерело</a></p>
+<p>Порада курсу: почни скоро, але з малого. План на перші два тижні:</p>
+<pre class="sketch-src">flow
+3–5 людей і один агент
+Записати ролі й мету
+!Одна маленька задача для агента
+Критерій «що таке добре»
+Ретро щотижня
+# перші два тижні</pre>
+<p>Ще кілька деталей з уроку:</p>
+<ol>
+<li>Рішення з дзвінків і особистих чатів публікувати того ж дня.</li>
+<li>Першу задачу агента перші дні переглядає людина. Наприклад, ранкове зведення для команди.</li>
+<li>Довіру розширювати окремо для кожного типу задач.</li>
+<li>Те, що пояснюєш агенту вдруге, записати як інструкцію (skill).</li>
+<li>Агента підключити через <a href="/atlas/notes/claude-academy/courses/introduction-to-claude-tag">Claude Tag</a> або Managed Agents API.</li>
+</ol>
+<ul>
+<li><strong>Застосування</strong> · У FITGYM ми зробили навпаки. Спершу написали весь дизайн: <a href="/atlas/notes/claude-academy/architecture/architecture">архітектуру</a>, PRD, ролі, процес <a href="/atlas/notes/claude-academy/workflows/release-readiness">Release Readiness</a>. А пілот так і не запустили, і проєкт зупинився. Наступного разу почну з однієї маленької задачі, а документи писатиму вже по ходу.</li>
+<li><strong>Перевірка</strong> · На першій задачі порівняю, скільки часу йде до прийнятого звіту і скільки разів я його виправляю, з тим, як було вручну. Якщо виправлень не меншає, проблема не в довірі, а в критерії.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/building-effective-human-agent-teams.md</code></p></article></div><template data-body="uk" data-title="Building effective human-agent teams (beta)" data-astro-cid-iyxugrip><h1 id="building-effective-human-agent-teams-beta">Building effective human-agent teams (beta)</h1>
+<p>5 уроків · 45 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams">Сторінка курсу</a></p>
+<p>Курс про одну просту річ: що буде, коли AI-агент працює не на одну людину, а на всю команду. Порад тут небагато, і більшість старші за агентів. Але агент швидше показує, де команда халтурить: він не знає нічого, що не записано.</p>
+<pre class="sketch-src">flow
+Агент для мене
+Агент для команди
+!Агент як колега
+# куди веде курс</pre>
+<h2 id="the-shift-to-multiplayer">The shift to multiplayer</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-why-multiplayer-ai-matters">1. Why multiplayer AI matters</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/why-multiplayer-ai-matters">Першоджерело</a></p>
+<p>Коли AI сидить у твоєму особистому чаті, ти працюєш швидше, але все, що ви з’ясували, лишається у твоїй вкладці. Команда цього не бачить.</p>
+<p>Коли агент сидить у спільному каналі, його відповіді бачать усі. Знання не губляться, а накопичуються. Що більша команда, то відчутніша різниця.</p>
+<pre class="sketch-src">compare
+Сам із AI | я працюю швидше; знання лишаються в моїй вкладці; колеги питають те саме знову
+!Команда з AI | відповідь бачать усі; знання накопичуються; агент може допомогти сам, без запиту</pre>
+<p>Вправа з уроку: випиши три питання, які в команді звучать щотижня. Хто ще їх ставить? Що ламається, коли двоє отримують різні відповіді?</p>
+<ul>
+<li><strong>Застосування</strong> · Пройду цю вправу з наступною командою. Підозрюю, що на першому місці буде «що вже на проді?».</li>
+<li><strong>Перевірка</strong> · Відповідь у спільному каналі виглядає офіційною. Якщо за каналом ніхто не стежить, стара відповідь агента проживе довше, ніж чиясь помилка в особистому чаті.</li>
+</ul>
+<h2 id="what-makes-an-agent-a-teammate">What makes an agent a teammate</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-how-is-a-multiplayer-agent-different-from-traditional-ai-tools">2. How is a multiplayer agent different from traditional AI tools?</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/how-multiplayer-agents-differ">Першоджерело</a></p>
+<p>Звичайний AI-помічник — це продовження тебе: він заходить під твоїм акаунтом і знає те, що знаєш ти. Командний агент — окремий учасник. У нього своє ім’я і свої доступи, а що йому можна, вирішує команда.</p>
+<pre class="sketch-src">hub
+!Агент-колега
+Свій акаунт і доступи
+Спільна пам'ять
+Бачить спільні канали</pre>
+<p>Курс зводить це до трьох речей: власний акаунт, спільна пам’ять, спільний контекст.</p>
+<p>На мою думку, це найкорисніша ідея курсу. І найлегше її зіпсувати: якщо агент насправді ходить під твоїм токеном, то «колега» — це просто ти з іншою аватаркою.</p>
+<ul>
+<li><strong>Перевірка</strong> · Вимкну доступ агентського акаунта. Якщо зламалось щось моє особисте, значить, агент досі працював від мого імені.</li>
+</ul>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-what-a-strong-human-agent-team-looks-like">3. What a strong human-agent team looks like</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/what-a-strong-team-looks-like">Першоджерело</a></p>
+<p>Сильна команда людей і агентів тримається на чотирьох речах:</p>
+<pre class="sketch-src">checklist
+У кожного своя роль: і в людей, і в агентів
+Мета записана, і її ставить людина
+Агент бачить усю потрібну інформацію
+!Довіру дають поступово, а не одразу</pre>
+<p>Чому з агентами це важливіше? Агент частіше доводить роботу до кінця. Тож якщо він неправильно зрозумів мету, він дуже старанно зробить не те.</p>
+<p>Головна фраза уроку: якщо щось не записано і не лежить у доступі, для агента цього не існує.</p>
+<p>Довіру курс пропонує нарощувати поступово. Я це уявляю так:</p>
+<pre class="sketch-src">ladder
+Агент пропонує, людина робить
+Агент робить, людина перевіряє все
+Людина перевіряє вибірково
+!Агент робить сам цей тип задач
+# сходинки мої, курс каже лише «крок за кроком, для кожного типу задач»</pre>
+<p>Тут я не до кінця згоден. Курс каже «давай більше свободи, коли агент показав надійність», але не каже, як цю надійність міряти. П’ять вдалих звітів поспіль нічого не гарантують у шостий раз, коли джерело даних раптом недоступне.</p>
+<ul>
+<li><strong>Застосування</strong> · Ролі в мене вже розписані в <a href="/atlas/notes/claude-academy/architecture/agent-roles">Agent Roles</a>. Додам туди, яку роботу агенту поки не віддаю взагалі.</li>
+</ul>
+<h2 id="getting-your-organization-ready">Getting your organization ready</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-organizational-checklist">4. Organizational checklist</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/organizational-checklist">Першоджерело</a></p>
+<p>П’ять питань перед стартом. Якщо на якесь відповідь «ні», ось що буде:</p>
+<table>
+<thead>
+<tr>
+<th>Питання</th>
+<th>Якщо «ні»</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Потрібна інформація відкрита й шукається?</td>
+<td>Агент працює зі старими даними</td>
+</tr>
+<tr>
+<td>Записано, хто за що відповідає?</td>
+<td>Роботу роблять двічі</td>
+</tr>
+<tr>
+<td>У кожного є потрібні інструменти?</td>
+<td>Агент вгадує або помиляється</td>
+</tr>
+<tr>
+<td>Роботу агента можна перевірити тестом чи іншим агентом?</td>
+<td>Людина довго доробляє за ним</td>
+</tr>
+<tr>
+<td>Є записана мета?</td>
+<td>Ніхто не робить нічого з власної ініціативи</td>
+</tr>
+</tbody>
+</table>
+<p>Четверте питання — це, по суті, eval. Його пропускають найчастіше. Детальніше в <a href="/atlas/notes/claude-academy/courses/introduction-to-evals">Introduction to evals</a>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Підступний момент у третьому питанні: коли агент не має доступу, це схоже на «нічого немає». Агент без доступу до трекера напише «відкритих багів немає». Тому інструмент має чесно відповідати <code>blocked</code>, а не повертати порожній список.</li>
+</ul>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-some-practical-ways-to-get-started">5. Some practical ways to get started</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/practical-ways-to-get-started">Першоджерело</a></p>
+<p>Порада курсу: почни скоро, але з малого. План на перші два тижні:</p>
+<pre class="sketch-src">flow
+3–5 людей і один агент
+Записати ролі й мету
+!Одна маленька задача для агента
+Критерій «що таке добре»
+Ретро щотижня
+# перші два тижні</pre>
+<p>Ще кілька деталей з уроку:</p>
+<ol>
+<li>Рішення з дзвінків і особистих чатів публікувати того ж дня.</li>
+<li>Першу задачу агента перші дні переглядає людина. Наприклад, ранкове зведення для команди.</li>
+<li>Довіру розширювати окремо для кожного типу задач.</li>
+<li>Те, що пояснюєш агенту вдруге, записати як інструкцію (skill).</li>
+<li>Агента підключити через <a href="/atlas/notes/claude-academy/courses/introduction-to-claude-tag">Claude Tag</a> або Managed Agents API.</li>
+</ol>
+<ul>
+<li><strong>Застосування</strong> · У FITGYM ми зробили навпаки. Спершу написали весь дизайн: <a href="/atlas/notes/claude-academy/architecture/architecture">архітектуру</a>, PRD, ролі, процес <a href="/atlas/notes/claude-academy/workflows/release-readiness">Release Readiness</a>. А пілот так і не запустили, і проєкт зупинився. Наступного разу почну з однієї маленької задачі, а документи писатиму вже по ходу.</li>
+<li><strong>Перевірка</strong> · На першій задачі порівняю, скільки часу йде до прийнятого звіту і скільки разів я його виправляю, з тим, як було вручну. Якщо виправлень не меншає, проблема не в довірі, а в критерії.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/building-effective-human-agent-teams.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#the-shift-to-multiplayer" data-astro-cid-iyxugrip>The shift to multiplayer</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-why-multiplayer-ai-matters" data-astro-cid-iyxugrip>1. Why multiplayer AI matters</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#what-makes-an-agent-a-teammate" data-astro-cid-iyxugrip>What makes an agent a teammate</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-how-is-a-multiplayer-agent-different-from-traditional-ai-tools" data-astro-cid-iyxugrip>2. How is a multiplayer agent different from traditional AI tools?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-what-a-strong-human-agent-team-looks-like" data-astro-cid-iyxugrip>3. What a strong human-agent team looks like</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#getting-your-organization-ready" data-astro-cid-iyxugrip>Getting your organization ready</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-organizational-checklist" data-astro-cid-iyxugrip>4. Organizational checklist</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-some-practical-ways-to-get-started" data-astro-cid-iyxugrip>5. Some practical ways to get started</a></li></ul></nav></template><template data-body="en" data-title="Building effective human-agent teams (beta)" data-astro-cid-iyxugrip><h1 id="building-effective-human-agent-teams-beta">Building effective human-agent teams (beta)</h1>
+<p>5 lessons · 45 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams">Course page</a></p>
+<p>The course is about one simple thing: what happens when an AI agent works for the whole team instead of one person. There aren’t many tips here, and most of them are older than agents. But an agent exposes a sloppy team faster, because it knows nothing that isn’t written down.</p>
+<pre class="sketch-src">flow
+An agent for me
+An agent for the team
+!The agent as a teammate
+# where the course is heading</pre>
+<h2 id="the-shift-to-multiplayer">The shift to multiplayer</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-why-multiplayer-ai-matters">1. Why multiplayer AI matters</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/why-multiplayer-ai-matters">Source</a></p>
+<p>When AI lives in your personal chat, you work faster, but everything you figured out together stays in your tab. The team never sees it.</p>
+<p>When the agent lives in a shared channel, everyone sees its answers. Knowledge doesn’t get lost, it piles up. The bigger the team, the bigger the difference.</p>
+<pre class="sketch-src">compare
+Me and AI | I work faster; knowledge stays in my tab; colleagues ask the same thing again
+!Team and AI | everyone sees the answer; knowledge piles up; the agent can help without being asked</pre>
+<p>The lesson’s exercise: write down three questions your team asks every week. Who else asks them? What breaks when two people get different answers?</p>
+<ul>
+<li><strong>Application</strong> · I’ll run this exercise with my next team. My guess is that “what’s already in production?” will top the list.</li>
+<li><strong>Check</strong> · An answer in a shared channel looks official. If nobody looks after the channel, the agent’s outdated answer will outlive someone’s mistake in a private chat.</li>
+</ul>
+<h2 id="what-makes-an-agent-a-teammate">What makes an agent a teammate</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-how-is-a-multiplayer-agent-different-from-traditional-ai-tools">2. How is a multiplayer agent different from traditional AI tools?</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/how-multiplayer-agents-differ">Source</a></p>
+<p>A regular AI assistant is an extension of you: it signs in with your account and knows what you know. A team agent is a separate member. It has its own name and its own access, and the team decides what it’s allowed to do.</p>
+<pre class="sketch-src">hub
+!Agent as teammate
+Own account and access
+Shared memory
+Sees shared channels</pre>
+<p>The course boils this down to three things: its own account, shared memory, shared context.</p>
+<p>In my view, this is the most useful idea in the course. It’s also the easiest to get wrong: if the agent actually runs on your token, the “teammate” is just you with a different avatar.</p>
+<ul>
+<li><strong>Check</strong> · I’ll revoke the agent account’s access. If something of mine breaks, the agent was still acting in my name.</li>
+</ul>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-what-a-strong-human-agent-team-looks-like">3. What a strong human-agent team looks like</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/what-a-strong-team-looks-like">Source</a></p>
+<p>A strong team of people and agents rests on four things:</p>
+<pre class="sketch-src">checklist
+Everyone has a role, people and agents alike
+The goal is written down, and a person sets it
+The agent can see all the information it needs
+!Trust is given gradually, not all at once</pre>
+<p>Why does this matter more with agents? An agent finishes the job more often. So if it misunderstood the goal, it will very diligently do the wrong thing.</p>
+<p>The key line of the lesson: if something isn’t written down and accessible, it doesn’t exist for the agent.</p>
+<p>The course suggests building trust gradually. This is how I picture it:</p>
+<pre class="sketch-src">ladder
+Agent suggests, person does
+Agent does, person checks everything
+Person spot-checks
+!Agent handles this task type alone
+# the steps are mine; the course only says "step by step, per type of task"</pre>
+<p>This is where I partly disagree. The course says “give more freedom once the agent proves reliable”, but doesn’t say how to measure that. Five good reports in a row guarantee nothing on the sixth, when the data source suddenly goes down.</p>
+<ul>
+<li><strong>Application</strong> · My roles are already written up in <a href="/atlas/notes/claude-academy/architecture/agent-roles">Agent Roles</a>. I’ll add which work I don’t hand to an agent at all yet.</li>
+</ul>
+<h2 id="getting-your-organization-ready">Getting your organization ready</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-organizational-checklist">4. Organizational checklist</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/organizational-checklist">Source</a></p>
+<p>Five questions before you start. If the answer to one is “no”, here’s what happens:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>If “no”</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is the needed information open and searchable?</td>
+<td>The agent works with stale data</td>
+</tr>
+<tr>
+<td>Is it written down who owns what?</td>
+<td>Work gets done twice</td>
+</tr>
+<tr>
+<td>Does everyone have the tools they need?</td>
+<td>The agent guesses or makes mistakes</td>
+</tr>
+<tr>
+<td>Can the agent’s work be checked by a test or another agent?</td>
+<td>A person spends ages fixing it</td>
+</tr>
+<tr>
+<td>Is there a written goal?</td>
+<td>Nobody takes initiative</td>
+</tr>
+</tbody>
+</table>
+<p>The fourth question is basically an eval. It’s the one people skip most often. More in <a href="/atlas/notes/claude-academy/courses/introduction-to-evals">Introduction to evals</a>.</p>
+<ul>
+<li><strong>Check</strong> · The tricky bit in the third question: when the agent has no access, it looks like “there’s nothing”. An agent without access to the tracker will write “no open bugs”. So the tool should honestly answer <code>blocked</code> instead of returning an empty list.</li>
+</ul>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-some-practical-ways-to-get-started">5. Some practical ways to get started</h3>
+<p>4 min · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/practical-ways-to-get-started">Source</a></p>
+<p>The course’s advice: start soon, but start small. A plan for the first two weeks:</p>
+<pre class="sketch-src">flow
+3–5 people and one agent
+Write down roles and the goal
+!One small task for the agent
+A rubric for "good"
+Weekly retro
+# the first two weeks</pre>
+<p>A few more details from the lesson:</p>
+<ol>
+<li>Decisions from calls and private chats get posted the same day.</li>
+<li>A person reviews the agent’s first task for the first few days. For example, a morning briefing for the team.</li>
+<li>Trust is extended separately for each type of task.</li>
+<li>Anything you explain to the agent twice becomes a written instruction (a skill).</li>
+<li>Connect the agent via <a href="/atlas/notes/claude-academy/courses/introduction-to-claude-tag">Claude Tag</a> or the Managed Agents API.</li>
+</ol>
+<ul>
+<li><strong>Application</strong> · On FITGYM we did the opposite. First we wrote the whole design: the <a href="/atlas/notes/claude-academy/architecture/architecture">architecture</a>, the PRD, the roles, the <a href="/atlas/notes/claude-academy/workflows/release-readiness">Release Readiness</a> process. The pilot never ran, and the project stopped. Next time I’ll start with one small task and write the documents along the way.</li>
+<li><strong>Check</strong> · On that first task I’ll compare time to an accepted report and the number of fixes I make against doing it by hand. If the fixes don’t go down, the problem isn’t trust, it’s the rubric.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/building-effective-human-agent-teams.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#the-shift-to-multiplayer" data-astro-cid-iyxugrip>The shift to multiplayer</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-why-multiplayer-ai-matters" data-astro-cid-iyxugrip>1. Why multiplayer AI matters</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#what-makes-an-agent-a-teammate" data-astro-cid-iyxugrip>What makes an agent a teammate</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-how-is-a-multiplayer-agent-different-from-traditional-ai-tools" data-astro-cid-iyxugrip>2. How is a multiplayer agent different from traditional AI tools?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-what-a-strong-human-agent-team-looks-like" data-astro-cid-iyxugrip>3. What a strong human-agent team looks like</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#getting-your-organization-ready" data-astro-cid-iyxugrip>Getting your organization ready</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-organizational-checklist" data-astro-cid-iyxugrip>4. Organizational checklist</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-some-practical-ways-to-get-started" data-astro-cid-iyxugrip>5. Some practical ways to get started</a></li></ul></nav></template><template data-body="ru" data-title="Building effective human-agent teams (beta)" data-astro-cid-iyxugrip><h1 id="building-effective-human-agent-teams-beta">Building effective human-agent teams (beta)</h1>
+<p>5 уроков · 45 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams">Страница курса</a></p>
+<p>Курс про одну простую вещь: что будет, когда AI-агент работает не на одного человека, а на всю команду. Советов тут немного, и большинство старше агентов. Но агент быстрее показывает, где команда халтурит: он не знает ничего, что не записано.</p>
+<pre class="sketch-src">flow
+Агент для меня
+Агент для команды
+!Агент как коллега
+# куда ведёт курс</pre>
+<h2 id="the-shift-to-multiplayer">The shift to multiplayer</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-why-multiplayer-ai-matters">1. Why multiplayer AI matters</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/why-multiplayer-ai-matters">Первоисточник</a></p>
+<p>Когда AI сидит в твоём личном чате, ты работаешь быстрее, но всё, что вы выяснили, остаётся в твоей вкладке. Команда этого не видит.</p>
+<p>Когда агент сидит в общем канале, его ответы видят все. Знания не теряются, а накапливаются. Чем больше команда, тем заметнее разница.</p>
+<pre class="sketch-src">compare
+Сам с AI | я работаю быстрее; знания остаются в моей вкладке; коллеги спрашивают то же самое снова
+!Команда с AI | ответ видят все; знания накапливаются; агент может помочь сам, без запроса</pre>
+<p>Упражнение из урока: выпиши три вопроса, которые в команде звучат каждую неделю. Кто ещё их задаёт? Что ломается, когда двое получают разные ответы?</p>
+<ul>
+<li><strong>Применение</strong> · Пройду это упражнение со следующей командой. Подозреваю, что на первом месте будет «что уже на проде?».</li>
+<li><strong>Проверка</strong> · Ответ в общем канале выглядит официальным. Если за каналом никто не следит, старый ответ агента проживёт дольше, чем чья-то ошибка в личном чате.</li>
+</ul>
+<h2 id="what-makes-an-agent-a-teammate">What makes an agent a teammate</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-how-is-a-multiplayer-agent-different-from-traditional-ai-tools">2. How is a multiplayer agent different from traditional AI tools?</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/how-multiplayer-agents-differ">Первоисточник</a></p>
+<p>Обычный AI-помощник — это продолжение тебя: он заходит под твоим аккаунтом и знает то, что знаешь ты. Командный агент — отдельный участник. У него своё имя и свои доступы, а что ему можно, решает команда.</p>
+<pre class="sketch-src">hub
+!Агент-коллега
+Свой аккаунт и доступы
+Общая память
+Видит общие каналы</pre>
+<p>Курс сводит это к трём вещам: собственный аккаунт, общая память, общий контекст.</p>
+<p>По-моему, это самая полезная идея курса. И её легче всего испортить: если агент на самом деле ходит под твоим токеном, то «коллега» — это просто ты с другой аватаркой.</p>
+<ul>
+<li><strong>Проверка</strong> · Отключу доступ агентского аккаунта. Если сломалось что-то моё личное, значит, агент всё ещё работал от моего имени.</li>
+</ul>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-what-a-strong-human-agent-team-looks-like">3. What a strong human-agent team looks like</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/what-a-strong-team-looks-like">Первоисточник</a></p>
+<p>Сильная команда людей и агентов держится на четырёх вещах:</p>
+<pre class="sketch-src">checklist
+У каждого своя роль: и у людей, и у агентов
+Цель записана, и её ставит человек
+Агент видит всю нужную информацию
+!Доверие дают постепенно, а не сразу</pre>
+<p>Почему с агентами это важнее? Агент чаще доводит работу до конца. Поэтому если он неправильно понял цель, он очень старательно сделает не то.</p>
+<p>Главная фраза урока: если что-то не записано и не лежит в доступе, для агента этого не существует.</p>
+<p>Доверие курс предлагает наращивать постепенно. Я это представляю так:</p>
+<pre class="sketch-src">ladder
+Агент предлагает, человек делает
+Агент делает, человек проверяет всё
+Человек проверяет выборочно
+!Агент сам делает этот тип задач
+# ступеньки мои, курс говорит лишь «шаг за шагом, для каждого типа задач»</pre>
+<p>Тут я не до конца согласен. Курс говорит «давай больше свободы, когда агент показал надёжность», но не говорит, как эту надёжность мерить. Пять удачных отчётов подряд ничего не гарантируют в шестой раз, когда источник данных вдруг недоступен.</p>
+<ul>
+<li><strong>Применение</strong> · Роли у меня уже расписаны в <a href="/atlas/notes/claude-academy/architecture/agent-roles">Agent Roles</a>. Добавлю туда, какую работу агенту пока не отдаю вообще.</li>
+</ul>
+<h2 id="getting-your-organization-ready">Getting your organization ready</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-organizational-checklist">4. Organizational checklist</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/organizational-checklist">Первоисточник</a></p>
+<p>Пять вопросов перед стартом. Если на какой-то ответ «нет», вот что будет:</p>
+<table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Если «нет»</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Нужная информация открыта и ищется?</td>
+<td>Агент работает со старыми данными</td>
+</tr>
+<tr>
+<td>Записано, кто за что отвечает?</td>
+<td>Работу делают дважды</td>
+</tr>
+<tr>
+<td>У каждого есть нужные инструменты?</td>
+<td>Агент угадывает или ошибается</td>
+</tr>
+<tr>
+<td>Работу агента можно проверить тестом или другим агентом?</td>
+<td>Человек долго доделывает за ним</td>
+</tr>
+<tr>
+<td>Есть записанная цель?</td>
+<td>Никто ничего не делает по своей инициативе</td>
+</tr>
+</tbody>
+</table>
+<p>Четвёртый вопрос — по сути eval. Его пропускают чаще всего. Подробнее в <a href="/atlas/notes/claude-academy/courses/introduction-to-evals">Introduction to evals</a>.</p>
+<ul>
+<li><strong>Проверка</strong> · Подвох в третьем вопросе: когда у агента нет доступа, это похоже на «ничего нет». Агент без доступа к трекеру напишет «открытых багов нет». Поэтому инструмент должен честно отвечать <code>blocked</code>, а не возвращать пустой список.</li>
+</ul>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-some-practical-ways-to-get-started">5. Some practical ways to get started</h3>
+<p>4 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/practical-ways-to-get-started">Первоисточник</a></p>
+<p>Совет курса: начни скоро, но с малого. План на первые две недели:</p>
+<pre class="sketch-src">flow
+3–5 человек и один агент
+Записать роли и цель
+!Одна маленькая задача для агента
+Критерий «что такое хорошо»
+Ретро каждую неделю
+# первые две недели</pre>
+<p>Ещё несколько деталей из урока:</p>
+<ol>
+<li>Решения из созвонов и личных чатов публиковать в тот же день.</li>
+<li>Первую задачу агента первые дни просматривает человек. Например, утреннюю сводку для команды.</li>
+<li>Доверие расширять отдельно для каждого типа задач.</li>
+<li>То, что объясняешь агенту второй раз, записать как инструкцию (skill).</li>
+<li>Агента подключить через <a href="/atlas/notes/claude-academy/courses/introduction-to-claude-tag">Claude Tag</a> или Managed Agents API.</li>
+</ol>
+<ul>
+<li><strong>Применение</strong> · В FITGYM мы сделали наоборот. Сначала написали весь дизайн: <a href="/atlas/notes/claude-academy/architecture/architecture">архитектуру</a>, PRD, роли, процесс <a href="/atlas/notes/claude-academy/workflows/release-readiness">Release Readiness</a>. А пилот так и не запустили, и проект остановился. В следующий раз начну с одной маленькой задачи, а документы буду писать по ходу.</li>
+<li><strong>Проверка</strong> · На первой задаче сравню, сколько времени уходит до принятого отчёта и сколько раз я его правлю, с тем, как было вручную. Если правок не становится меньше, проблема не в доверии, а в критерии.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/building-effective-human-agent-teams.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#the-shift-to-multiplayer" data-astro-cid-iyxugrip>The shift to multiplayer</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-why-multiplayer-ai-matters" data-astro-cid-iyxugrip>1. Why multiplayer AI matters</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#what-makes-an-agent-a-teammate" data-astro-cid-iyxugrip>What makes an agent a teammate</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-how-is-a-multiplayer-agent-different-from-traditional-ai-tools" data-astro-cid-iyxugrip>2. How is a multiplayer agent different from traditional AI tools?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-what-a-strong-human-agent-team-looks-like" data-astro-cid-iyxugrip>3. What a strong human-agent team looks like</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#getting-your-organization-ready" data-astro-cid-iyxugrip>Getting your organization ready</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-organizational-checklist" data-astro-cid-iyxugrip>4. Organizational checklist</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-some-practical-ways-to-get-started" data-astro-cid-iyxugrip>5. Some practical ways to get started</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

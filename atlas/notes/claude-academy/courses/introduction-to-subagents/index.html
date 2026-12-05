@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Introduction to subagents</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#lessons" data-astro-cid-iyxugrip>Lessons</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-are-subagents" data-astro-cid-iyxugrip>1. What are subagents?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-creating-a-subagent" data-astro-cid-iyxugrip>2. Creating a subagent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-designing-effective-subagents" data-astro-cid-iyxugrip>3. Designing effective subagents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-using-subagents-effectively" data-astro-cid-iyxugrip>4. Using subagents effectively</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz-and-next-steps" data-astro-cid-iyxugrip>Quiz and next steps</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="introduction-to-subagents">Introduction to subagents</h1>
+<p>4 уроки · 45 хв за каталогом · без офіційного quiz · без бейджа
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents">Сторінка курсу</a></p>
+<p>Subagent — це помічник, якому Claude Code віддає шматок роботи. Він працює у власному контексті й повертає тільки висновок. Курс короткий і дуже практичний: як такого помічника створити, як описати, щоб він не розповзався, і коли він узагалі не потрібен.</p>
+<h2 id="lessons">Lessons</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-are-subagents">1. What are subagents?</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/what-are-subagents">Першоджерело</a></p>
+<p>Головна ідея: брудна робота не потрапляє в основну розмову. Subagent читає файли, шукає, викликає інструменти, а головному агенту віддає лише короткий підсумок.</p>
+<pre class="sketch-src">flow
+Головний агент ставить питання
+!Subagent читає 15 файлів у своєму контексті
+Назад приходить тільки висновок
+# основний контекст лишається чистим</pre>
+<p>Приклад з курсу: знайти, який сервіс обробляє повернення коштів. Без subagent у розмову завантажується близько 15 файлів. З ним — тільки питання і відповідь.</p>
+<p>Subagent стартує з двох речей: системного промпту з його конфігурації і завдання, яке пише головний агент. Повний лог його роботи Claude Code зберігає окремо, але головний агент цього шляху не бачить.</p>
+<p>Вбудовані subagents: General purpose (багатокрокові задачі), Explore (швидкий пошук по коду) і Plan (дослідження в plan mode). Власні можна зробити під що завгодно: reviewer, автор тестів, документація.</p>
+<ul>
+<li><strong>Перевірка</strong> · Головний агент не бачить, як subagent дійшов до висновку. Якщо висновок без посилань на файли й рядки, перевірити його нема чим.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-creating-a-subagent">2. Creating a subagent</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/creating-a-subagent">Першоджерело</a></p>
+<p>Subagent — це markdown-файл із YAML-шапкою. Лежить у <code>.claude/agents/</code> (для проєкту) або в <code>~/.claude/agents/</code> (для всіх твоїх проєктів). Текст під шапкою стає його системним промптом.</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Ім’я, викликається як <code>@agent-&#x3C;name></code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Головне поле: за ним Claude вирішує, коли делегувати</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Список інструментів, наприклад <code>Read, Grep, Bash</code></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>sonnet</code>, <code>opus</code>, <code>haiku</code>, <code>fable</code>, повний ID або <code>inherit</code></td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Колір в інтерфейсі, щоб бачити, хто зараз працює</td>
+</tr>
+</tbody>
+</table>
+<p>Курс радить не писати файл руками, а попросити Claude згенерувати його з опису. Майстер <code>/agents</code> прибрали у v2.1.198, формат лишився той самий.</p>
+<p>Дві дрібниці, на яких легко спіткнутись. Багаторядковий <code>description</code> треба відступати пробілами, не табами, інакше рядок загубиться або агент не завантажиться. А якщо папки <code>agents</code> не було на старті сесії, Claude Code треба перезапустити.</p>
+<p>Слово «proactively» в описі заохочує Claude делегувати автоматично.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-designing-effective-subagents">3. Designing effective subagents</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/designing-effective-subagents">Першоджерело</a></p>
+<p>Чотири речі, які роблять subagent корисним:</p>
+<pre class="sketch-src">checklist
+Конкретний опис: з нього головний агент пише завдання
+!Чіткий формат відповіді
+Окремий розділ «з чим зіткнувся»
+Тільки потрібні інструменти</pre>
+<p>Опис працює двічі. За ним Claude вирішує, коли кликати subagent, і за ним же пише йому завдання. Допиши в опис «скажи точно, які файли переглянути», і завдання почне містити список файлів.</p>
+<p>Формат відповіді курс називає найважливішим покращенням. Він дає агенту точку, де зупинитись, і не дає йому працювати до нескінченності. Приклад для reviewer: Summary, Critical, Major, Minor, Recommendations, Approval Status і окремо Obstacles Encountered — що не працювало, які обхідні шляхи знадобились.</p>
+<p>Інструменти — за роллю:</p>
+<pre class="sketch-src">compare
+Дослідник і reviewer | Glob, Grep, Read; reviewer ще Bash для git diff; без Edit і Write
+!Той, хто змінює код | плюс Edit і Write; тільки йому</pre>
+<ul>
+<li><strong>Застосування</strong> · У <a href="/atlas/notes/claude-academy/architecture/agent-roles">Agent Roles</a> Reviewer задуманий без права на запис. Додам йому розділ Obstacles, щоб він не міг мовчки пропустити незапущені тести.</li>
+<li><strong>Перевірка</strong> · Формат перевіряє тільки форму. Якщо в Approval Status стоїть «approved», а в Obstacles «тести не запустились», це не approval.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-using-subagents-effectively">4. Using subagents effectively</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/using-subagents-effectively">Першоджерело</a></p>
+<p>Одне питання вирішує все: чи важливий проміжний процес? Якщо ні — делегуй. Якщо так — тримай у головній розмові.</p>
+<pre class="sketch-src">compare
+Добре | дослідження: «JWT перевіряється в middleware/auth.js, рядок 42»; code review в окремому контексті; задачі зі своїм промптом: тон, дизайн-система
+!Погано | «ти експерт з Python»: роль нічого не додає; ланцюжок відтворити, знайти, виправити: деталі губляться; запуск тестів: ховає повний вивід</pre>
+<p>Найцікавіше: у тестах Anthropic варіант «subagent запускає тести» показав себе найгірше з усіх. Логічно: тести і так дешеві, а підсумок «2 впали» без повного виводу нікому не допомагає.</p>
+<ul>
+<li><strong>Застосування</strong> · Висновок для себе: тести запускати напряму, без агента, а subagent лишати для пошуку по чужому коду і для review.</li>
+</ul>
+<h2 id="quiz-and-next-steps">Quiz and next steps</h2>
+<p>Офіційного quiz немає. Логічне продовження — <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>, урок про паралельні сесії.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-subagents.md</code></p></article></div><template data-body="uk" data-title="Introduction to subagents" data-astro-cid-iyxugrip><h1 id="introduction-to-subagents">Introduction to subagents</h1>
+<p>4 уроки · 45 хв за каталогом · без офіційного quiz · без бейджа
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents">Сторінка курсу</a></p>
+<p>Subagent — це помічник, якому Claude Code віддає шматок роботи. Він працює у власному контексті й повертає тільки висновок. Курс короткий і дуже практичний: як такого помічника створити, як описати, щоб він не розповзався, і коли він узагалі не потрібен.</p>
+<h2 id="lessons">Lessons</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-are-subagents">1. What are subagents?</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/what-are-subagents">Першоджерело</a></p>
+<p>Головна ідея: брудна робота не потрапляє в основну розмову. Subagent читає файли, шукає, викликає інструменти, а головному агенту віддає лише короткий підсумок.</p>
+<pre class="sketch-src">flow
+Головний агент ставить питання
+!Subagent читає 15 файлів у своєму контексті
+Назад приходить тільки висновок
+# основний контекст лишається чистим</pre>
+<p>Приклад з курсу: знайти, який сервіс обробляє повернення коштів. Без subagent у розмову завантажується близько 15 файлів. З ним — тільки питання і відповідь.</p>
+<p>Subagent стартує з двох речей: системного промпту з його конфігурації і завдання, яке пише головний агент. Повний лог його роботи Claude Code зберігає окремо, але головний агент цього шляху не бачить.</p>
+<p>Вбудовані subagents: General purpose (багатокрокові задачі), Explore (швидкий пошук по коду) і Plan (дослідження в plan mode). Власні можна зробити під що завгодно: reviewer, автор тестів, документація.</p>
+<ul>
+<li><strong>Перевірка</strong> · Головний агент не бачить, як subagent дійшов до висновку. Якщо висновок без посилань на файли й рядки, перевірити його нема чим.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-creating-a-subagent">2. Creating a subagent</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/creating-a-subagent">Першоджерело</a></p>
+<p>Subagent — це markdown-файл із YAML-шапкою. Лежить у <code>.claude/agents/</code> (для проєкту) або в <code>~/.claude/agents/</code> (для всіх твоїх проєктів). Текст під шапкою стає його системним промптом.</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Ім’я, викликається як <code>@agent-&#x3C;name></code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Головне поле: за ним Claude вирішує, коли делегувати</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Список інструментів, наприклад <code>Read, Grep, Bash</code></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>sonnet</code>, <code>opus</code>, <code>haiku</code>, <code>fable</code>, повний ID або <code>inherit</code></td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Колір в інтерфейсі, щоб бачити, хто зараз працює</td>
+</tr>
+</tbody>
+</table>
+<p>Курс радить не писати файл руками, а попросити Claude згенерувати його з опису. Майстер <code>/agents</code> прибрали у v2.1.198, формат лишився той самий.</p>
+<p>Дві дрібниці, на яких легко спіткнутись. Багаторядковий <code>description</code> треба відступати пробілами, не табами, інакше рядок загубиться або агент не завантажиться. А якщо папки <code>agents</code> не було на старті сесії, Claude Code треба перезапустити.</p>
+<p>Слово «proactively» в описі заохочує Claude делегувати автоматично.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-designing-effective-subagents">3. Designing effective subagents</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/designing-effective-subagents">Першоджерело</a></p>
+<p>Чотири речі, які роблять subagent корисним:</p>
+<pre class="sketch-src">checklist
+Конкретний опис: з нього головний агент пише завдання
+!Чіткий формат відповіді
+Окремий розділ «з чим зіткнувся»
+Тільки потрібні інструменти</pre>
+<p>Опис працює двічі. За ним Claude вирішує, коли кликати subagent, і за ним же пише йому завдання. Допиши в опис «скажи точно, які файли переглянути», і завдання почне містити список файлів.</p>
+<p>Формат відповіді курс називає найважливішим покращенням. Він дає агенту точку, де зупинитись, і не дає йому працювати до нескінченності. Приклад для reviewer: Summary, Critical, Major, Minor, Recommendations, Approval Status і окремо Obstacles Encountered — що не працювало, які обхідні шляхи знадобились.</p>
+<p>Інструменти — за роллю:</p>
+<pre class="sketch-src">compare
+Дослідник і reviewer | Glob, Grep, Read; reviewer ще Bash для git diff; без Edit і Write
+!Той, хто змінює код | плюс Edit і Write; тільки йому</pre>
+<ul>
+<li><strong>Застосування</strong> · У <a href="/atlas/notes/claude-academy/architecture/agent-roles">Agent Roles</a> Reviewer задуманий без права на запис. Додам йому розділ Obstacles, щоб він не міг мовчки пропустити незапущені тести.</li>
+<li><strong>Перевірка</strong> · Формат перевіряє тільки форму. Якщо в Approval Status стоїть «approved», а в Obstacles «тести не запустились», це не approval.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-using-subagents-effectively">4. Using subagents effectively</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/using-subagents-effectively">Першоджерело</a></p>
+<p>Одне питання вирішує все: чи важливий проміжний процес? Якщо ні — делегуй. Якщо так — тримай у головній розмові.</p>
+<pre class="sketch-src">compare
+Добре | дослідження: «JWT перевіряється в middleware/auth.js, рядок 42»; code review в окремому контексті; задачі зі своїм промптом: тон, дизайн-система
+!Погано | «ти експерт з Python»: роль нічого не додає; ланцюжок відтворити, знайти, виправити: деталі губляться; запуск тестів: ховає повний вивід</pre>
+<p>Найцікавіше: у тестах Anthropic варіант «subagent запускає тести» показав себе найгірше з усіх. Логічно: тести і так дешеві, а підсумок «2 впали» без повного виводу нікому не допомагає.</p>
+<ul>
+<li><strong>Застосування</strong> · Висновок для себе: тести запускати напряму, без агента, а subagent лишати для пошуку по чужому коду і для review.</li>
+</ul>
+<h2 id="quiz-and-next-steps">Quiz and next steps</h2>
+<p>Офіційного quiz немає. Логічне продовження — <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>, урок про паралельні сесії.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-subagents.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#lessons" data-astro-cid-iyxugrip>Lessons</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-are-subagents" data-astro-cid-iyxugrip>1. What are subagents?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-creating-a-subagent" data-astro-cid-iyxugrip>2. Creating a subagent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-designing-effective-subagents" data-astro-cid-iyxugrip>3. Designing effective subagents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-using-subagents-effectively" data-astro-cid-iyxugrip>4. Using subagents effectively</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz-and-next-steps" data-astro-cid-iyxugrip>Quiz and next steps</a></li></ul></nav></template><template data-body="en" data-title="Introduction to subagents" data-astro-cid-iyxugrip><h1 id="introduction-to-subagents">Introduction to subagents</h1>
+<p>4 lessons · 45 min per catalog · no official quiz · no badge
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents">Course page</a></p>
+<p>A subagent is a helper that Claude Code hands a piece of work to. It works in its own context and returns only the conclusion. The course is short and very practical: how to create one, how to describe it so it doesn’t sprawl, and when you don’t need one at all.</p>
+<h2 id="lessons">Lessons</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-are-subagents">1. What are subagents?</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/what-are-subagents">Source</a></p>
+<p>The main idea: the messy work stays out of the main conversation. The subagent reads files, searches, calls tools, and gives the main agent just a short summary.</p>
+<pre class="sketch-src">flow
+The main agent asks a question
+!The subagent reads 15 files in its own context
+Only the conclusion comes back
+# the main context stays clean</pre>
+<p>The course’s example: find which service handles refunds. Without a subagent, about 15 files get loaded into the conversation. With one, only the question and the answer.</p>
+<p>A subagent starts from two things: the system prompt in its config, and the task the main agent writes. Claude Code saves the full log of its work separately, but the main agent never sees that path.</p>
+<p>Built-in subagents: General purpose (multi-step tasks), Explore (fast code search) and Plan (research in plan mode). You can build your own for anything: a reviewer, a test writer, docs.</p>
+<ul>
+<li><strong>Check</strong> · The main agent doesn’t see how the subagent reached its conclusion. If the conclusion has no file and line references, there’s nothing to verify it against.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-creating-a-subagent">2. Creating a subagent</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/creating-a-subagent">Source</a></p>
+<p>A subagent is a markdown file with a YAML header. It lives in <code>.claude/agents/</code> (per project) or <code>~/.claude/agents/</code> (for all your projects). The text below the header becomes its system prompt.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Its name, invoked as <code>@agent-&#x3C;name></code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>The key field: Claude uses it to decide when to delegate</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Tool list, e.g. <code>Read, Grep, Bash</code></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>sonnet</code>, <code>opus</code>, <code>haiku</code>, <code>fable</code>, a full ID, or <code>inherit</code></td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>UI colour, so you can see who’s working right now</td>
+</tr>
+</tbody>
+</table>
+<p>The course suggests not writing the file by hand but asking Claude to generate it from a description. The <code>/agents</code> wizard was removed in v2.1.198; the format stayed the same.</p>
+<p>Two small things that trip people up. A multi-line <code>description</code> must be indented with spaces, not tabs, or a line gets dropped or the agent won’t load. And if the <code>agents</code> folder didn’t exist when the session started, restart Claude Code.</p>
+<p>The word “proactively” in the description nudges Claude to delegate automatically.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-designing-effective-subagents">3. Designing effective subagents</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/designing-effective-subagents">Source</a></p>
+<p>Four things that make a subagent useful:</p>
+<pre class="sketch-src">checklist
+A specific description: the main agent writes the task from it
+!A clear output format
+A separate "obstacles I hit" section
+Only the tools it needs</pre>
+<p>The description works twice. Claude uses it to decide when to call the subagent, and also to write its task. Add “say exactly which files to review” to the description, and the task starts listing files.</p>
+<p>The course calls the output format the single most important improvement. It gives the agent a point to stop and keeps it from running forever. Example for a reviewer: Summary, Critical, Major, Minor, Recommendations, Approval Status, and separately Obstacles Encountered: what didn’t work and which workarounds were needed.</p>
+<p>Tools by role:</p>
+<pre class="sketch-src">compare
+Researcher and reviewer | Glob, Grep, Read; reviewer also gets Bash for git diff; no Edit or Write
+!The one changing code | plus Edit and Write; only this one</pre>
+<ul>
+<li><strong>Application</strong> · In <a href="/atlas/notes/claude-academy/architecture/agent-roles">Agent Roles</a> the Reviewer is designed without write access. I’ll add an Obstacles section so it can’t silently skip tests that didn’t run.</li>
+<li><strong>Check</strong> · The format only checks shape. If Approval Status says “approved” and Obstacles says “tests didn’t run”, that’s not an approval.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-using-subagents-effectively">4. Using subagents effectively</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/using-subagents-effectively">Source</a></p>
+<p>One question decides it: does the intermediate work matter? If not, delegate. If it does, keep it in the main conversation.</p>
+<pre class="sketch-src">compare
+Good | research: "JWT is checked in middleware/auth.js, line 42"; code review in a separate context; tasks with their own prompt: tone, design system
+!Bad | "you are a Python expert": the persona adds nothing; reproduce, then find, then fix: details get lost; running tests: hides the full output</pre>
+<p>The most interesting bit: in Anthropic’s testing, “a subagent runs the tests” performed worst of all setups. Makes sense: tests are cheap anyway, and a summary like “2 failed” without the full output helps nobody.</p>
+<ul>
+<li><strong>Application</strong> · My takeaway: run tests directly, without an agent, and keep subagents for searching unfamiliar code and for review.</li>
+</ul>
+<h2 id="quiz-and-next-steps">Quiz and next steps</h2>
+<p>No official quiz. The natural next step is the <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>, the lesson on parallel sessions.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-subagents.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#lessons" data-astro-cid-iyxugrip>Lessons</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-are-subagents" data-astro-cid-iyxugrip>1. What are subagents?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-creating-a-subagent" data-astro-cid-iyxugrip>2. Creating a subagent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-designing-effective-subagents" data-astro-cid-iyxugrip>3. Designing effective subagents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-using-subagents-effectively" data-astro-cid-iyxugrip>4. Using subagents effectively</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz-and-next-steps" data-astro-cid-iyxugrip>Quiz and next steps</a></li></ul></nav></template><template data-body="ru" data-title="Introduction to subagents" data-astro-cid-iyxugrip><h1 id="introduction-to-subagents">Introduction to subagents</h1>
+<p>4 урока · 45 мин по каталогу · без официального quiz · без бейджа
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents">Страница курса</a></p>
+<p>Subagent — это помощник, которому Claude Code отдаёт кусок работы. Он работает в собственном контексте и возвращает только вывод. Курс короткий и очень практичный: как такого помощника создать, как описать, чтобы он не расползался, и когда он вообще не нужен.</p>
+<h2 id="lessons">Lessons</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-are-subagents">1. What are subagents?</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/what-are-subagents">Первоисточник</a></p>
+<p>Главная идея: грязная работа не попадает в основной разговор. Subagent читает файлы, ищет, вызывает инструменты, а главному агенту отдаёт только короткий итог.</p>
+<pre class="sketch-src">flow
+Главный агент задаёт вопрос
+!Subagent читает 15 файлов в своём контексте
+Назад приходит только вывод
+# основной контекст остаётся чистым</pre>
+<p>Пример из курса: найти, какой сервис обрабатывает возврат денег. Без subagent в разговор загружается около 15 файлов. С ним — только вопрос и ответ.</p>
+<p>Subagent стартует с двух вещей: системного промпта из его конфигурации и задания, которое пишет главный агент. Полный лог его работы Claude Code сохраняет отдельно, но главный агент этого пути не видит.</p>
+<p>Встроенные subagents: General purpose (многошаговые задачи), Explore (быстрый поиск по коду) и Plan (исследование в plan mode). Свои можно сделать подо что угодно: reviewer, автор тестов, документация.</p>
+<ul>
+<li><strong>Проверка</strong> · Главный агент не видит, как subagent пришёл к выводу. Если в выводе нет ссылок на файлы и строки, проверить его нечем.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-creating-a-subagent">2. Creating a subagent</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/creating-a-subagent">Первоисточник</a></p>
+<p>Subagent — это markdown-файл с YAML-шапкой. Лежит в <code>.claude/agents/</code> (для проекта) или в <code>~/.claude/agents/</code> (для всех твоих проектов). Текст под шапкой становится его системным промптом.</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Имя, вызывается как <code>@agent-&#x3C;name></code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Главное поле: по нему Claude решает, когда делегировать</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>Список инструментов, например <code>Read, Grep, Bash</code></td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>sonnet</code>, <code>opus</code>, <code>haiku</code>, <code>fable</code>, полный ID или <code>inherit</code></td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Цвет в интерфейсе, чтобы видеть, кто сейчас работает</td>
+</tr>
+</tbody>
+</table>
+<p>Курс советует не писать файл руками, а попросить Claude сгенерировать его по описанию. Мастер <code>/agents</code> убрали в v2.1.198, формат остался тот же.</p>
+<p>Две мелочи, на которых легко споткнуться. Многострочный <code>description</code> нужно отбивать пробелами, не табами, иначе строка потеряется или агент не загрузится. А если папки <code>agents</code> не было на старте сессии, Claude Code надо перезапустить.</p>
+<p>Слово «proactively» в описании подталкивает Claude делегировать автоматически.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-designing-effective-subagents">3. Designing effective subagents</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/designing-effective-subagents">Первоисточник</a></p>
+<p>Четыре вещи, которые делают subagent полезным:</p>
+<pre class="sketch-src">checklist
+Конкретное описание: по нему главный агент пишет задание
+!Чёткий формат ответа
+Отдельный раздел «с чем столкнулся»
+Только нужные инструменты</pre>
+<p>Описание работает дважды. По нему Claude решает, когда звать subagent, и по нему же пишет ему задание. Допиши в описание «скажи точно, какие файлы посмотреть», и задание начнёт содержать список файлов.</p>
+<p>Формат ответа курс называет самым важным улучшением. Он даёт агенту точку, где остановиться, и не даёт ему работать бесконечно. Пример для reviewer: Summary, Critical, Major, Minor, Recommendations, Approval Status и отдельно Obstacles Encountered — что не работало, какие обходные пути понадобились.</p>
+<p>Инструменты — по роли:</p>
+<pre class="sketch-src">compare
+Исследователь и reviewer | Glob, Grep, Read; reviewer ещё Bash для git diff; без Edit и Write
+!Тот, кто меняет код | плюс Edit и Write; только ему</pre>
+<ul>
+<li><strong>Применение</strong> · В <a href="/atlas/notes/claude-academy/architecture/agent-roles">Agent Roles</a> Reviewer задуман без права на запись. Добавлю ему раздел Obstacles, чтобы он не мог молча пропустить незапущенные тесты.</li>
+<li><strong>Проверка</strong> · Формат проверяет только форму. Если в Approval Status стоит «approved», а в Obstacles «тесты не запустились», это не approval.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-using-subagents-effectively">4. Using subagents effectively</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-subagents/using-subagents-effectively">Первоисточник</a></p>
+<p>Один вопрос решает всё: важен ли промежуточный процесс? Если нет — делегируй. Если да — держи в главном разговоре.</p>
+<pre class="sketch-src">compare
+Хорошо | исследование: «JWT проверяется в middleware/auth.js, строка 42»; code review в отдельном контексте; задачи со своим промптом: тон, дизайн-система
+!Плохо | «ты эксперт по Python»: роль ничего не добавляет; цепочка воспроизвести, найти, исправить: детали теряются; запуск тестов: прячет полный вывод</pre>
+<p>Самое интересное: в тестах Anthropic вариант «subagent запускает тесты» показал себя хуже всех. Логично: тесты и так дешёвые, а итог «2 упали» без полного вывода никому не помогает.</p>
+<ul>
+<li><strong>Применение</strong> · Вывод для себя: тесты запускать напрямую, без агента, а subagent оставлять для поиска по чужому коду и для review.</li>
+</ul>
+<h2 id="quiz-and-next-steps">Quiz and next steps</h2>
+<p>Официального quiz нет. Логичное продолжение — <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC playbook</a>, урок про параллельные сессии.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-subagents.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#lessons" data-astro-cid-iyxugrip>Lessons</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-are-subagents" data-astro-cid-iyxugrip>1. What are subagents?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-creating-a-subagent" data-astro-cid-iyxugrip>2. Creating a subagent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-designing-effective-subagents" data-astro-cid-iyxugrip>3. Designing effective subagents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-using-subagents-effectively" data-astro-cid-iyxugrip>4. Using subagents effectively</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz-and-next-steps" data-astro-cid-iyxugrip>Quiz and next steps</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

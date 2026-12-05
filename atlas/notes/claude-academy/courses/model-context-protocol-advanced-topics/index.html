@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Model Context Protocol: Advanced topics</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#core-mcp-features" data-astro-cid-iyxugrip>Core MCP features</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-sampling" data-astro-cid-iyxugrip>1. Sampling</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-sampling-walkthrough" data-astro-cid-iyxugrip>2. Sampling walkthrough</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-log-and-progress-notifications" data-astro-cid-iyxugrip>3. Log and progress notifications</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-notifications-walkthrough" data-astro-cid-iyxugrip>4. Notifications walkthrough</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-roots" data-astro-cid-iyxugrip>5. Roots</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-roots-walkthrough" data-astro-cid-iyxugrip>6. Roots walkthrough</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#transports-and-communication" data-astro-cid-iyxugrip>Transports and communication</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-json-message-types" data-astro-cid-iyxugrip>7. JSON message types</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-the-stdio-transport" data-astro-cid-iyxugrip>8. The STDIO transport</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-the-streamablehttp-transport" data-astro-cid-iyxugrip>9. The StreamableHTTP transport</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-streamablehttp-in-depth" data-astro-cid-iyxugrip>10. StreamableHTTP in depth</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-state-and-the-streamablehttp-transport" data-astro-cid-iyxugrip>11. State and the StreamableHTTP transport</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#assessment-and-next-steps" data-astro-cid-iyxugrip>Assessment and next steps</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="model-context-protocol-advanced-topics">Model Context Protocol: Advanced topics</h1>
+<p>11 уроків · 90 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics">Сторінка курсу</a></p>
+<p>Продовження вступного курсу: як сервер може сам щось просити в клієнта, як показувати прогрес довгих задач і як повідомлення реально ходять через stdio та HTTP.</p>
+<p>Важливе застереження, яке курс сам ставить на кожній сторінці: він описує MCP <strong>до</strong> ревізії специфікації 2026-07-28. У новій ревізії sampling, roots і logging позначені як deprecated, а handshake і session ID прибрані. У першій версії Python SDK усе з курсу ще працює. Що змінилось — у моїй нотатці <a href="/atlas/notes/claude-academy/concepts/mcp-compatibility">MCP Compatibility</a>.</p>
+<pre class="sketch-src">compare
+У курсі (SDK v1) | sampling, roots, logging; initialize handshake; mcp-session-id
+!Специфікація 2026-07-28 | ці три — deprecated; handshake прибрали; сесій більше немає</pre>
+<p>Тому для мене цей курс — про те, <strong>як влаштований</strong> протокол, а не інструкція для нового коду.</p>
+<h2 id="core-mcp-features">Core MCP features</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-sampling">1. Sampling</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling">Першоджерело</a></p>
+<p>Sampling — коли серверу потрібна генерація тексту, але свого ключа API в нього немає. Він просить клієнт: «виклич Claude за мене».</p>
+<pre class="sketch-src">flow
+Сервер зробив свою роботу
+Сервер просить клієнт згенерувати текст
+!Клієнт викликає Claude своїм ключем
+Текст повертається серверу</pre>
+<p>На сервері — <code>ctx.session.create_message(...)</code>, на клієнті — <code>sampling_callback</code>, який передають у <code>ClientSession</code>.</p>
+<p>Плюси: серверу не потрібні ключі, токени оплачує клієнт, зручно для публічних серверів.</p>
+<ul>
+<li><strong>Перевірка</strong> · Курс сам попереджає: колбек із прикладу погоджується на все і платить твоїм ключем. Підключаючись до чужого сервера, треба показувати людині кожен запит і обмежити, як часто сервер може просити.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-sampling-walkthrough">2. Sampling walkthrough</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling-walkthrough">Першоджерело</a></p>
+<p>Відеоурок: демо sampling з попереднього уроку. Тексту на сторінці немає, тому тут нічого не переказую.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-log-and-progress-notifications">3. Log and progress notifications</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/log-and-progress-notifications">Першоджерело</a></p>
+<p>Довгий інструмент без жодних сигналів виглядає як завислий. Тому сервер може слати два типи повідомлень, поки працює:</p>
+<pre class="sketch-src">compare
+Логи | context.info("шукаю джерела"); клієнт: logging_callback
+!Прогрес | context.report_progress(20, 100); клієнт: progress_callback</pre>
+<p>Як показувати — вирішує застосунок: у CLI просто друкувати, у вебі через WebSockets чи SSE, на десктопі — progress bar. Реалізовувати це не обов’язково.</p>
+<ul>
+<li><strong>Перевірка</strong> · «100%» у прогресі ще не означає, що операція збереглась. Успіх треба визначати за фінальним результатом, а не за останнім повідомленням про прогрес.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-notifications-walkthrough">4. Notifications walkthrough</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/notifications-walkthrough">Першоджерело</a></p>
+<p>Відеоурок: демо логів і прогресу. Тексту на сторінці немає.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-roots">5. Roots</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots">Першоджерело</a></p>
+<p>Roots кажуть серверу, з якими папками на твоєму комп’ютері йому можна працювати. Приклад: інструмент конвертує <code>biking.mp4</code> у <code>.mov</code>, і йому потрібен повний шлях. З roots Claude сам дивиться дозволені папки, знаходить файл і передає шлях — людині не треба нічого вводити.</p>
+<p>Головне: roots — лише підказка. SDK нічого автоматично не обмежує, сервер має сам перевіряти шлях (курс пропонує функцію на кшталт <code>is_path_allowed()</code>).</p>
+<ul>
+<li><strong>Перевірка</strong> · Порівнювати треба канонічні шляхи. Інакше <code>allowed/../../etc</code> пройде перевірку «починається з allowed».</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-roots-walkthrough">6. Roots walkthrough</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots-walkthrough">Першоджерело</a></p>
+<p>Відеоурок: демо roots. Тексту на сторінці немає.</p>
+<h2 id="transports-and-communication">Transports and communication</h2>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-json-message-types">7. JSON message types</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/json-message-types">Першоджерело</a></p>
+<p>Усе в MCP — JSON-повідомлення двох видів:</p>
+<pre class="sketch-src">compare
+Запит → відповідь | Call Tool; List Prompts; Read Resource; Initialize
+!Сповіщення без відповіді | Progress; Logging Message; Tool List Changed; Resource Updated</pre>
+<p>Приклад: виклик інструмента <code>add</code> з a=5 і b=3 повертає текст «8» і <code>isError: false</code>.</p>
+<p>Повні визначення повідомлень лежать у TypeScript у репозиторії специфікації, окремо від SDK. І одне застереження: деякі транспорти, як-от HTTP, обмежують, хто кому може писати.</p>
+<ul>
+<li><strong>Перевірка</strong> · На сповіщення відповіді не чекають. А відповідь з невідомим ID — це помилка протоколу, її треба логувати, а не мовчки викидати.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-the-stdio-transport">8. The STDIO transport</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-stdio-transport">Першоджерело</a></p>
+<p>Клієнт запускає сервер як дочірній процес. Клієнт пише в stdin сервера, сервер — у stdout. Писати можна в будь-який момент з обох боків. Працює тільки на одній машині.</p>
+<p>Початок розмови (у SDK v1): Initialize Request → Initialize Result → Initialized Notification.</p>
+<p>Курс радить stdio для розробки й тестів, а для продакшену між машинами — інші транспорти.</p>
+<ul>
+<li><strong>Перевірка</strong> · Будь-який <code>print</code> для налагодження у stdout ламає протокол — туди мають іти тільки повідомлення. Логи — в stderr.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-the-streamablehttp-transport">9. The StreamableHTTP transport</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-streamablehttp-transport">Першоджерело</a></p>
+<p>HTTP дозволяє підключатись до віддалених серверів. Проблема: у звичайному HTTP клієнт може звернутись до сервера, а сервер до клієнта — ні. А MCP-серверу іноді треба самому щось надіслати: прогрес, логи, запит на sampling.</p>
+<p>Два прапорці, обидва за замовчуванням <code>false</code>: <code>stateless_http</code> і <code>json_response</code>. Якщо їх увімкнути, прогрес, логи й запити від сервера можуть перестати працювати.</p>
+<ul>
+<li><strong>Перевірка</strong> · Порада курсу, яку варто запам’ятати: якщо через stdio все працює, а через HTTP ламається — спершу дивись на ці два прапорці.</li>
+</ul>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-streamablehttp-in-depth">10. StreamableHTTP in depth</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/streamablehttp-in-depth">Першоджерело</a></p>
+<p>Як HTTP обходить обмеження «сервер не може писати першим» — через Server-Sent Events (SSE):</p>
+<pre class="sketch-src">flow
+Initialize: сервер видає mcp-session-id
+GET відкриває довгий SSE-потік
+!Кожен виклик інструмента — свій POST з SSE
+Потік закривається, коли є результат</pre>
+<p>Прогрес іде основним потоком, а логи й результат — потоком конкретного виклику. Session ID потрібен у кожному запиті після ініціалізації.</p>
+<ul>
+<li><strong>Перевірка</strong> · Ці приклади не можна переносити на нову ревізію специфікації: там сесій і handshake вже немає. Спершу звірити з changelog.</li>
+</ul>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-state-and-the-streamablehttp-transport">11. State and the StreamableHTTP transport</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport">Першоджерело</a></p>
+<p>Коли серверів кілька за балансувальником, GET-потік і POST-запити можуть потрапити на різні машини, і sampling ламається.</p>
+<pre class="sketch-src">compare
+stateless_http=True | без сесій і SSE-потоку; без sampling, прогресу, підписок; легко масштабувати
+!json_response=True | без стримінгу відповідей; клієнт отримує тільки фінальний JSON; без прогресу й логів</pre>
+<p>Порада курсу: тестуй на тому транспорті, на якому будеш деплоїти.</p>
+<ul>
+<li><strong>Застосування</strong> · У моїй <a href="/atlas/notes/claude-academy/architecture/architecture">архітектурі</a> стан задачі лежить у PostgreSQL, а MCP-адаптер лише підключає інструменти. Тоді перезапуск адаптера не губить схвалену операцію.</li>
+</ul>
+<h2 id="assessment-and-next-steps">Assessment and next steps</h2>
+<p>Офіційний quiz є, після нього бейдж. Що змінилось у протоколі після курсу — <a href="/atlas/notes/claude-academy/concepts/mcp-compatibility">MCP Compatibility</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/model-context-protocol-advanced-topics.md</code></p></article></div><template data-body="uk" data-title="Model Context Protocol: Advanced topics" data-astro-cid-iyxugrip><h1 id="model-context-protocol-advanced-topics">Model Context Protocol: Advanced topics</h1>
+<p>11 уроків · 90 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics">Сторінка курсу</a></p>
+<p>Продовження вступного курсу: як сервер може сам щось просити в клієнта, як показувати прогрес довгих задач і як повідомлення реально ходять через stdio та HTTP.</p>
+<p>Важливе застереження, яке курс сам ставить на кожній сторінці: він описує MCP <strong>до</strong> ревізії специфікації 2026-07-28. У новій ревізії sampling, roots і logging позначені як deprecated, а handshake і session ID прибрані. У першій версії Python SDK усе з курсу ще працює. Що змінилось — у моїй нотатці <a href="/atlas/notes/claude-academy/concepts/mcp-compatibility">MCP Compatibility</a>.</p>
+<pre class="sketch-src">compare
+У курсі (SDK v1) | sampling, roots, logging; initialize handshake; mcp-session-id
+!Специфікація 2026-07-28 | ці три — deprecated; handshake прибрали; сесій більше немає</pre>
+<p>Тому для мене цей курс — про те, <strong>як влаштований</strong> протокол, а не інструкція для нового коду.</p>
+<h2 id="core-mcp-features">Core MCP features</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-sampling">1. Sampling</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling">Першоджерело</a></p>
+<p>Sampling — коли серверу потрібна генерація тексту, але свого ключа API в нього немає. Він просить клієнт: «виклич Claude за мене».</p>
+<pre class="sketch-src">flow
+Сервер зробив свою роботу
+Сервер просить клієнт згенерувати текст
+!Клієнт викликає Claude своїм ключем
+Текст повертається серверу</pre>
+<p>На сервері — <code>ctx.session.create_message(...)</code>, на клієнті — <code>sampling_callback</code>, який передають у <code>ClientSession</code>.</p>
+<p>Плюси: серверу не потрібні ключі, токени оплачує клієнт, зручно для публічних серверів.</p>
+<ul>
+<li><strong>Перевірка</strong> · Курс сам попереджає: колбек із прикладу погоджується на все і платить твоїм ключем. Підключаючись до чужого сервера, треба показувати людині кожен запит і обмежити, як часто сервер може просити.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-sampling-walkthrough">2. Sampling walkthrough</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling-walkthrough">Першоджерело</a></p>
+<p>Відеоурок: демо sampling з попереднього уроку. Тексту на сторінці немає, тому тут нічого не переказую.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-log-and-progress-notifications">3. Log and progress notifications</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/log-and-progress-notifications">Першоджерело</a></p>
+<p>Довгий інструмент без жодних сигналів виглядає як завислий. Тому сервер може слати два типи повідомлень, поки працює:</p>
+<pre class="sketch-src">compare
+Логи | context.info("шукаю джерела"); клієнт: logging_callback
+!Прогрес | context.report_progress(20, 100); клієнт: progress_callback</pre>
+<p>Як показувати — вирішує застосунок: у CLI просто друкувати, у вебі через WebSockets чи SSE, на десктопі — progress bar. Реалізовувати це не обов’язково.</p>
+<ul>
+<li><strong>Перевірка</strong> · «100%» у прогресі ще не означає, що операція збереглась. Успіх треба визначати за фінальним результатом, а не за останнім повідомленням про прогрес.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-notifications-walkthrough">4. Notifications walkthrough</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/notifications-walkthrough">Першоджерело</a></p>
+<p>Відеоурок: демо логів і прогресу. Тексту на сторінці немає.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-roots">5. Roots</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots">Першоджерело</a></p>
+<p>Roots кажуть серверу, з якими папками на твоєму комп’ютері йому можна працювати. Приклад: інструмент конвертує <code>biking.mp4</code> у <code>.mov</code>, і йому потрібен повний шлях. З roots Claude сам дивиться дозволені папки, знаходить файл і передає шлях — людині не треба нічого вводити.</p>
+<p>Головне: roots — лише підказка. SDK нічого автоматично не обмежує, сервер має сам перевіряти шлях (курс пропонує функцію на кшталт <code>is_path_allowed()</code>).</p>
+<ul>
+<li><strong>Перевірка</strong> · Порівнювати треба канонічні шляхи. Інакше <code>allowed/../../etc</code> пройде перевірку «починається з allowed».</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-roots-walkthrough">6. Roots walkthrough</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots-walkthrough">Першоджерело</a></p>
+<p>Відеоурок: демо roots. Тексту на сторінці немає.</p>
+<h2 id="transports-and-communication">Transports and communication</h2>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-json-message-types">7. JSON message types</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/json-message-types">Першоджерело</a></p>
+<p>Усе в MCP — JSON-повідомлення двох видів:</p>
+<pre class="sketch-src">compare
+Запит → відповідь | Call Tool; List Prompts; Read Resource; Initialize
+!Сповіщення без відповіді | Progress; Logging Message; Tool List Changed; Resource Updated</pre>
+<p>Приклад: виклик інструмента <code>add</code> з a=5 і b=3 повертає текст «8» і <code>isError: false</code>.</p>
+<p>Повні визначення повідомлень лежать у TypeScript у репозиторії специфікації, окремо від SDK. І одне застереження: деякі транспорти, як-от HTTP, обмежують, хто кому може писати.</p>
+<ul>
+<li><strong>Перевірка</strong> · На сповіщення відповіді не чекають. А відповідь з невідомим ID — це помилка протоколу, її треба логувати, а не мовчки викидати.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-the-stdio-transport">8. The STDIO transport</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-stdio-transport">Першоджерело</a></p>
+<p>Клієнт запускає сервер як дочірній процес. Клієнт пише в stdin сервера, сервер — у stdout. Писати можна в будь-який момент з обох боків. Працює тільки на одній машині.</p>
+<p>Початок розмови (у SDK v1): Initialize Request → Initialize Result → Initialized Notification.</p>
+<p>Курс радить stdio для розробки й тестів, а для продакшену між машинами — інші транспорти.</p>
+<ul>
+<li><strong>Перевірка</strong> · Будь-який <code>print</code> для налагодження у stdout ламає протокол — туди мають іти тільки повідомлення. Логи — в stderr.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-the-streamablehttp-transport">9. The StreamableHTTP transport</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-streamablehttp-transport">Першоджерело</a></p>
+<p>HTTP дозволяє підключатись до віддалених серверів. Проблема: у звичайному HTTP клієнт може звернутись до сервера, а сервер до клієнта — ні. А MCP-серверу іноді треба самому щось надіслати: прогрес, логи, запит на sampling.</p>
+<p>Два прапорці, обидва за замовчуванням <code>false</code>: <code>stateless_http</code> і <code>json_response</code>. Якщо їх увімкнути, прогрес, логи й запити від сервера можуть перестати працювати.</p>
+<ul>
+<li><strong>Перевірка</strong> · Порада курсу, яку варто запам’ятати: якщо через stdio все працює, а через HTTP ламається — спершу дивись на ці два прапорці.</li>
+</ul>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-streamablehttp-in-depth">10. StreamableHTTP in depth</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/streamablehttp-in-depth">Першоджерело</a></p>
+<p>Як HTTP обходить обмеження «сервер не може писати першим» — через Server-Sent Events (SSE):</p>
+<pre class="sketch-src">flow
+Initialize: сервер видає mcp-session-id
+GET відкриває довгий SSE-потік
+!Кожен виклик інструмента — свій POST з SSE
+Потік закривається, коли є результат</pre>
+<p>Прогрес іде основним потоком, а логи й результат — потоком конкретного виклику. Session ID потрібен у кожному запиті після ініціалізації.</p>
+<ul>
+<li><strong>Перевірка</strong> · Ці приклади не можна переносити на нову ревізію специфікації: там сесій і handshake вже немає. Спершу звірити з changelog.</li>
+</ul>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-state-and-the-streamablehttp-transport">11. State and the StreamableHTTP transport</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport">Першоджерело</a></p>
+<p>Коли серверів кілька за балансувальником, GET-потік і POST-запити можуть потрапити на різні машини, і sampling ламається.</p>
+<pre class="sketch-src">compare
+stateless_http=True | без сесій і SSE-потоку; без sampling, прогресу, підписок; легко масштабувати
+!json_response=True | без стримінгу відповідей; клієнт отримує тільки фінальний JSON; без прогресу й логів</pre>
+<p>Порада курсу: тестуй на тому транспорті, на якому будеш деплоїти.</p>
+<ul>
+<li><strong>Застосування</strong> · У моїй <a href="/atlas/notes/claude-academy/architecture/architecture">архітектурі</a> стан задачі лежить у PostgreSQL, а MCP-адаптер лише підключає інструменти. Тоді перезапуск адаптера не губить схвалену операцію.</li>
+</ul>
+<h2 id="assessment-and-next-steps">Assessment and next steps</h2>
+<p>Офіційний quiz є, після нього бейдж. Що змінилось у протоколі після курсу — <a href="/atlas/notes/claude-academy/concepts/mcp-compatibility">MCP Compatibility</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/model-context-protocol-advanced-topics.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#core-mcp-features" data-astro-cid-iyxugrip>Core MCP features</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-sampling" data-astro-cid-iyxugrip>1. Sampling</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-sampling-walkthrough" data-astro-cid-iyxugrip>2. Sampling walkthrough</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-log-and-progress-notifications" data-astro-cid-iyxugrip>3. Log and progress notifications</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-notifications-walkthrough" data-astro-cid-iyxugrip>4. Notifications walkthrough</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-roots" data-astro-cid-iyxugrip>5. Roots</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-roots-walkthrough" data-astro-cid-iyxugrip>6. Roots walkthrough</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#transports-and-communication" data-astro-cid-iyxugrip>Transports and communication</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-json-message-types" data-astro-cid-iyxugrip>7. JSON message types</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-the-stdio-transport" data-astro-cid-iyxugrip>8. The STDIO transport</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-the-streamablehttp-transport" data-astro-cid-iyxugrip>9. The StreamableHTTP transport</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-streamablehttp-in-depth" data-astro-cid-iyxugrip>10. StreamableHTTP in depth</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-state-and-the-streamablehttp-transport" data-astro-cid-iyxugrip>11. State and the StreamableHTTP transport</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#assessment-and-next-steps" data-astro-cid-iyxugrip>Assessment and next steps</a></li></ul></nav></template><template data-body="en" data-title="Model Context Protocol: Advanced topics" data-astro-cid-iyxugrip><h1 id="model-context-protocol-advanced-topics">Model Context Protocol: Advanced topics</h1>
+<p>11 lessons · 90 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics">Course page</a></p>
+<p>The follow-up to the intro course: how a server can ask the client for things, how to show progress on long tasks, and how messages actually travel over stdio and HTTP.</p>
+<p>An important caveat the course itself puts on every page: it describes MCP <strong>before</strong> the 2026-07-28 spec revision. In the new revision sampling, roots and logging are deprecated, and the handshake and session IDs are gone. In version 1 of the Python SDK everything in the course still works. What changed is in my note <a href="/atlas/notes/claude-academy/concepts/mcp-compatibility">MCP Compatibility</a>.</p>
+<pre class="sketch-src">compare
+In the course (SDK v1) | sampling, roots, logging; initialize handshake; mcp-session-id
+!Spec 2026-07-28 | these three are deprecated; handshake removed; no more sessions</pre>
+<p>So for me this course is about <strong>how</strong> the protocol works, not a guide for new code.</p>
+<h2 id="core-mcp-features">Core MCP features</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-sampling">1. Sampling</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling">Source</a></p>
+<p>Sampling is for when a server needs generated text but has no API key of its own. It asks the client: “call Claude for me”.</p>
+<pre class="sketch-src">flow
+Server finishes its own work
+Server asks the client to generate text
+!Client calls Claude with its key
+Text returns to the server</pre>
+<p>On the server: <code>ctx.session.create_message(...)</code>; on the client: a <code>sampling_callback</code> passed into <code>ClientSession</code>.</p>
+<p>Pros: the server needs no keys, the client pays for tokens, handy for public servers.</p>
+<ul>
+<li><strong>Check</strong> · The course itself warns: the example callback accepts everything and bills your key. When connecting to someone else’s server, show the person every request and limit how often the server can ask.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-sampling-walkthrough">2. Sampling walkthrough</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling-walkthrough">Source</a></p>
+<p>A video lesson: a demo of sampling from the previous lesson. There’s no text on the page, so I don’t summarize anything here.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-log-and-progress-notifications">3. Log and progress notifications</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/log-and-progress-notifications">Source</a></p>
+<p>A long tool with no signals looks frozen. So while it works, the server can send two kinds of messages:</p>
+<pre class="sketch-src">compare
+Logs | context.info("searching sources"); client: logging_callback
+!Progress | context.report_progress(20, 100); client: progress_callback</pre>
+<p>How to show them is the app’s call: print in a CLI, WebSockets or SSE on the web, a progress bar on desktop. Implementing this is optional.</p>
+<ul>
+<li><strong>Check</strong> · “100%” progress doesn’t mean the operation was saved. Decide success by the final result, not by the last progress message.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-notifications-walkthrough">4. Notifications walkthrough</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/notifications-walkthrough">Source</a></p>
+<p>A video lesson: a demo of logs and progress. No text on the page.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-roots">5. Roots</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots">Source</a></p>
+<p>Roots tell the server which folders on your machine it may work with. Example: a tool converts <code>biking.mp4</code> to <code>.mov</code> and needs a full path. With roots Claude looks through the allowed folders, finds the file and passes the path, so the person doesn’t have to type anything.</p>
+<p>The key point: roots are only a hint. The SDK restricts nothing automatically; the server has to check the path itself (the course suggests a function like <code>is_path_allowed()</code>).</p>
+<ul>
+<li><strong>Check</strong> · Compare canonical paths. Otherwise <code>allowed/../../etc</code> passes a “starts with allowed” check.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-roots-walkthrough">6. Roots walkthrough</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots-walkthrough">Source</a></p>
+<p>A video lesson: a demo of roots. No text on the page.</p>
+<h2 id="transports-and-communication">Transports and communication</h2>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-json-message-types">7. JSON message types</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/json-message-types">Source</a></p>
+<p>Everything in MCP is a JSON message of one of two kinds:</p>
+<pre class="sketch-src">compare
+Request → result | Call Tool; List Prompts; Read Resource; Initialize
+!Notification, no reply | Progress; Logging Message; Tool List Changed; Resource Updated</pre>
+<p>Example: calling the <code>add</code> tool with a=5 and b=3 returns the text “8” and <code>isError: false</code>.</p>
+<p>The full message definitions live in TypeScript in the spec repository, separate from the SDKs. One caveat: some transports, such as HTTP, restrict who can write to whom.</p>
+<ul>
+<li><strong>Check</strong> · Nobody waits for a reply to a notification. And a response with an unknown ID is a protocol error; log it, don’t silently drop it.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-the-stdio-transport">8. The STDIO transport</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-stdio-transport">Source</a></p>
+<p>The client launches the server as a child process. The client writes to the server’s stdin, the server writes to stdout. Either side can write at any time. It only works on one machine.</p>
+<p>How the conversation starts (in SDK v1): Initialize Request → Initialize Result → Initialized Notification.</p>
+<p>The course recommends stdio for development and tests, and other transports for production across machines.</p>
+<ul>
+<li><strong>Check</strong> · Any debug <code>print</code> to stdout breaks the protocol: only messages may go there. Logs go to stderr.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-the-streamablehttp-transport">9. The StreamableHTTP transport</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-streamablehttp-transport">Source</a></p>
+<p>HTTP lets you connect to remote servers. The problem: in plain HTTP the client can reach the server, but the server can’t reach the client. And an MCP server sometimes needs to send something on its own: progress, logs, a sampling request.</p>
+<p>Two flags, both <code>false</code> by default: <code>stateless_http</code> and <code>json_response</code>. Turn them on, and progress, logs and server requests may stop working.</p>
+<ul>
+<li><strong>Check</strong> · A tip from the course worth remembering: if everything works over stdio but breaks over HTTP, look at these two flags first.</li>
+</ul>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-streamablehttp-in-depth">10. StreamableHTTP in depth</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/streamablehttp-in-depth">Source</a></p>
+<p>How HTTP gets around “the server can’t speak first”: Server-Sent Events (SSE).</p>
+<pre class="sketch-src">flow
+Initialize: server issues mcp-session-id
+GET opens a long-lived SSE stream
+!Each tool call gets its own POST with SSE
+The stream closes when the result is in</pre>
+<p>Progress goes over the main stream, logs and the result over the call’s own stream. The session ID is required on every request after initialization.</p>
+<ul>
+<li><strong>Check</strong> · These examples can’t be carried over to the new spec revision: sessions and the handshake are gone there. Check the changelog first.</li>
+</ul>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-state-and-the-streamablehttp-transport">11. State and the StreamableHTTP transport</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport">Source</a></p>
+<p>With several servers behind a load balancer, the GET stream and the POST requests can land on different machines, and sampling breaks.</p>
+<pre class="sketch-src">compare
+stateless_http=True | no sessions or SSE stream; no sampling, progress, subscriptions; easy to scale
+!json_response=True | no streaming responses; the client gets only the final JSON; no progress or logs</pre>
+<p>The course’s advice: test on the transport you’ll deploy with.</p>
+<ul>
+<li><strong>Application</strong> · In my <a href="/atlas/notes/claude-academy/architecture/architecture">architecture</a> task state lives in PostgreSQL, and the MCP adapter only connects tools. Then restarting the adapter doesn’t lose an approved operation.</li>
+</ul>
+<h2 id="assessment-and-next-steps">Assessment and next steps</h2>
+<p>There’s an official quiz, and a badge after it. What changed in the protocol since the course: <a href="/atlas/notes/claude-academy/concepts/mcp-compatibility">MCP Compatibility</a>.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/model-context-protocol-advanced-topics.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#core-mcp-features" data-astro-cid-iyxugrip>Core MCP features</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-sampling" data-astro-cid-iyxugrip>1. Sampling</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-sampling-walkthrough" data-astro-cid-iyxugrip>2. Sampling walkthrough</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-log-and-progress-notifications" data-astro-cid-iyxugrip>3. Log and progress notifications</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-notifications-walkthrough" data-astro-cid-iyxugrip>4. Notifications walkthrough</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-roots" data-astro-cid-iyxugrip>5. Roots</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-roots-walkthrough" data-astro-cid-iyxugrip>6. Roots walkthrough</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#transports-and-communication" data-astro-cid-iyxugrip>Transports and communication</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-json-message-types" data-astro-cid-iyxugrip>7. JSON message types</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-the-stdio-transport" data-astro-cid-iyxugrip>8. The STDIO transport</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-the-streamablehttp-transport" data-astro-cid-iyxugrip>9. The StreamableHTTP transport</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-streamablehttp-in-depth" data-astro-cid-iyxugrip>10. StreamableHTTP in depth</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-state-and-the-streamablehttp-transport" data-astro-cid-iyxugrip>11. State and the StreamableHTTP transport</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#assessment-and-next-steps" data-astro-cid-iyxugrip>Assessment and next steps</a></li></ul></nav></template><template data-body="ru" data-title="Model Context Protocol: Advanced topics" data-astro-cid-iyxugrip><h1 id="model-context-protocol-advanced-topics">Model Context Protocol: Advanced topics</h1>
+<p>11 уроков · 90 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics">Страница курса</a></p>
+<p>Продолжение вводного курса: как сервер может сам что-то просить у клиента, как показывать прогресс долгих задач и как сообщения на самом деле ходят через stdio и HTTP.</p>
+<p>Важная оговорка, которую курс сам ставит на каждой странице: он описывает MCP <strong>до</strong> ревизии спецификации 2026-07-28. В новой ревизии sampling, roots и logging помечены как deprecated, а handshake и session ID убраны. В первой версии Python SDK всё из курса ещё работает. Что изменилось — в моей заметке <a href="/atlas/notes/claude-academy/concepts/mcp-compatibility">MCP Compatibility</a>.</p>
+<pre class="sketch-src">compare
+В курсе (SDK v1) | sampling, roots, logging; initialize handshake; mcp-session-id
+!Спецификация 2026-07-28 | эти три — deprecated; handshake убрали; сессий больше нет</pre>
+<p>Поэтому для меня этот курс — про то, <strong>как устроен</strong> протокол, а не инструкция для нового кода.</p>
+<h2 id="core-mcp-features">Core MCP features</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-sampling">1. Sampling</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling">Первоисточник</a></p>
+<p>Sampling — когда серверу нужна генерация текста, но своего ключа API у него нет. Он просит клиент: «вызови Claude за меня».</p>
+<pre class="sketch-src">flow
+Сервер сделал свою работу
+Сервер просит клиент сгенерировать текст
+!Клиент вызывает Claude своим ключом
+Текст возвращается серверу</pre>
+<p>На сервере — <code>ctx.session.create_message(...)</code>, на клиенте — <code>sampling_callback</code>, который передают в <code>ClientSession</code>.</p>
+<p>Плюсы: серверу не нужны ключи, токены оплачивает клиент, удобно для публичных серверов.</p>
+<ul>
+<li><strong>Проверка</strong> · Курс сам предупреждает: колбэк из примера соглашается на всё и платит твоим ключом. Подключаясь к чужому серверу, нужно показывать человеку каждый запрос и ограничить, как часто сервер может просить.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-sampling-walkthrough">2. Sampling walkthrough</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling-walkthrough">Первоисточник</a></p>
+<p>Видеоурок: демо sampling из предыдущего урока. Текста на странице нет, поэтому здесь ничего не пересказываю.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-log-and-progress-notifications">3. Log and progress notifications</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/log-and-progress-notifications">Первоисточник</a></p>
+<p>Долгий инструмент без каких-либо сигналов выглядит зависшим. Поэтому сервер может слать два типа сообщений, пока работает:</p>
+<pre class="sketch-src">compare
+Логи | context.info("ищу источники"); клиент: logging_callback
+!Прогресс | context.report_progress(20, 100); клиент: progress_callback</pre>
+<p>Как показывать — решает приложение: в CLI просто печатать, в вебе через WebSockets или SSE, на десктопе — progress bar. Реализовывать это не обязательно.</p>
+<ul>
+<li><strong>Проверка</strong> · «100%» в прогрессе ещё не значит, что операция сохранилась. Успех определять по финальному результату, а не по последнему сообщению о прогрессе.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-notifications-walkthrough">4. Notifications walkthrough</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/notifications-walkthrough">Первоисточник</a></p>
+<p>Видеоурок: демо логов и прогресса. Текста на странице нет.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-roots">5. Roots</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots">Первоисточник</a></p>
+<p>Roots говорят серверу, с какими папками на твоём компьютере ему можно работать. Пример: инструмент конвертирует <code>biking.mp4</code> в <code>.mov</code>, и ему нужен полный путь. С roots Claude сам смотрит разрешённые папки, находит файл и передаёт путь — человеку ничего вводить не нужно.</p>
+<p>Главное: roots — только подсказка. SDK ничего автоматически не ограничивает, сервер должен сам проверять путь (курс предлагает функцию вроде <code>is_path_allowed()</code>).</p>
+<ul>
+<li><strong>Проверка</strong> · Сравнивать нужно канонические пути. Иначе <code>allowed/../../etc</code> пройдёт проверку «начинается с allowed».</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-roots-walkthrough">6. Roots walkthrough</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots-walkthrough">Первоисточник</a></p>
+<p>Видеоурок: демо roots. Текста на странице нет.</p>
+<h2 id="transports-and-communication">Transports and communication</h2>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-json-message-types">7. JSON message types</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/json-message-types">Первоисточник</a></p>
+<p>Всё в MCP — JSON-сообщения двух видов:</p>
+<pre class="sketch-src">compare
+Запрос → ответ | Call Tool; List Prompts; Read Resource; Initialize
+!Уведомление без ответа | Progress; Logging Message; Tool List Changed; Resource Updated</pre>
+<p>Пример: вызов инструмента <code>add</code> с a=5 и b=3 возвращает текст «8» и <code>isError: false</code>.</p>
+<p>Полные определения сообщений лежат на TypeScript в репозитории спецификации, отдельно от SDK. И одна оговорка: некоторые транспорты, например HTTP, ограничивают, кто кому может писать.</p>
+<ul>
+<li><strong>Проверка</strong> · На уведомление ответа не ждут. А ответ с неизвестным ID — ошибка протокола, её нужно логировать, а не молча выбрасывать.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-the-stdio-transport">8. The STDIO transport</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-stdio-transport">Первоисточник</a></p>
+<p>Клиент запускает сервер как дочерний процесс. Клиент пишет в stdin сервера, сервер — в stdout. Писать можно в любой момент с обеих сторон. Работает только на одной машине.</p>
+<p>Начало разговора (в SDK v1): Initialize Request → Initialize Result → Initialized Notification.</p>
+<p>Курс советует stdio для разработки и тестов, а для продакшена между машинами — другие транспорты.</p>
+<ul>
+<li><strong>Проверка</strong> · Любой отладочный <code>print</code> в stdout ломает протокол — туда должны идти только сообщения. Логи — в stderr.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-the-streamablehttp-transport">9. The StreamableHTTP transport</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-streamablehttp-transport">Первоисточник</a></p>
+<p>HTTP позволяет подключаться к удалённым серверам. Проблема: в обычном HTTP клиент может обратиться к серверу, а сервер к клиенту — нет. А MCP-серверу иногда нужно самому что-то отправить: прогресс, логи, запрос на sampling.</p>
+<p>Два флага, оба по умолчанию <code>false</code>: <code>stateless_http</code> и <code>json_response</code>. Если их включить, прогресс, логи и запросы от сервера могут перестать работать.</p>
+<ul>
+<li><strong>Проверка</strong> · Совет курса, который стоит запомнить: если через stdio всё работает, а через HTTP ломается — сначала смотри на эти два флага.</li>
+</ul>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-streamablehttp-in-depth">10. StreamableHTTP in depth</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/streamablehttp-in-depth">Первоисточник</a></p>
+<p>Как HTTP обходит ограничение «сервер не может писать первым» — через Server-Sent Events (SSE):</p>
+<pre class="sketch-src">flow
+Initialize: сервер выдаёт mcp-session-id
+GET открывает долгий SSE-поток
+!Каждый вызов инструмента — свой POST с SSE
+Поток закрывается, когда есть результат</pre>
+<p>Прогресс идёт основным потоком, а логи и результат — потоком конкретного вызова. Session ID нужен в каждом запросе после инициализации.</p>
+<ul>
+<li><strong>Проверка</strong> · Эти примеры нельзя переносить на новую ревизию спецификации: там сессий и handshake уже нет. Сначала сверить с changelog.</li>
+</ul>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-state-and-the-streamablehttp-transport">11. State and the StreamableHTTP transport</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport">Первоисточник</a></p>
+<p>Когда серверов несколько за балансировщиком, GET-поток и POST-запросы могут попасть на разные машины, и sampling ломается.</p>
+<pre class="sketch-src">compare
+stateless_http=True | без сессий и SSE-потока; без sampling, прогресса, подписок; легко масштабировать
+!json_response=True | без стриминга ответов; клиент получает только финальный JSON; без прогресса и логов</pre>
+<p>Совет курса: тестируй на том транспорте, на котором будешь деплоить.</p>
+<ul>
+<li><strong>Применение</strong> · В моей <a href="/atlas/notes/claude-academy/architecture/architecture">архитектуре</a> состояние задачи лежит в PostgreSQL, а MCP-адаптер только подключает инструменты. Тогда перезапуск адаптера не теряет одобренную операцию.</li>
+</ul>
+<h2 id="assessment-and-next-steps">Assessment and next steps</h2>
+<p>Официальный quiz есть, после него бейдж. Что изменилось в протоколе после курса — <a href="/atlas/notes/claude-academy/concepts/mcp-compatibility">MCP Compatibility</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/model-context-protocol-advanced-topics.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#core-mcp-features" data-astro-cid-iyxugrip>Core MCP features</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-sampling" data-astro-cid-iyxugrip>1. Sampling</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-sampling-walkthrough" data-astro-cid-iyxugrip>2. Sampling walkthrough</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-log-and-progress-notifications" data-astro-cid-iyxugrip>3. Log and progress notifications</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-notifications-walkthrough" data-astro-cid-iyxugrip>4. Notifications walkthrough</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-roots" data-astro-cid-iyxugrip>5. Roots</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-roots-walkthrough" data-astro-cid-iyxugrip>6. Roots walkthrough</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#transports-and-communication" data-astro-cid-iyxugrip>Transports and communication</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-json-message-types" data-astro-cid-iyxugrip>7. JSON message types</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-the-stdio-transport" data-astro-cid-iyxugrip>8. The STDIO transport</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-the-streamablehttp-transport" data-astro-cid-iyxugrip>9. The StreamableHTTP transport</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-streamablehttp-in-depth" data-astro-cid-iyxugrip>10. StreamableHTTP in depth</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-state-and-the-streamablehttp-transport" data-astro-cid-iyxugrip>11. State and the StreamableHTTP transport</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#assessment-and-next-steps" data-astro-cid-iyxugrip>Assessment and next steps</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Introduction to Model Context Protocol</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#introduction" data-astro-cid-iyxugrip>Introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-introducing-mcp" data-astro-cid-iyxugrip>1. Introducing MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-mcp-clients" data-astro-cid-iyxugrip>2. MCP clients</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#hands-on-with-mcp-servers" data-astro-cid-iyxugrip>Hands-on with MCP servers</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-defining-tools-with-mcp" data-astro-cid-iyxugrip>3. Defining tools with MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-the-server-inspector" data-astro-cid-iyxugrip>4. The server inspector</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#connecting-with-mcp-clients" data-astro-cid-iyxugrip>Connecting with MCP clients</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-implementing-a-client" data-astro-cid-iyxugrip>5. Implementing a client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-defining-resources" data-astro-cid-iyxugrip>6. Defining resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-accessing-resources" data-astro-cid-iyxugrip>7. Accessing resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-defining-prompts" data-astro-cid-iyxugrip>8. Defining prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-prompts-in-the-client" data-astro-cid-iyxugrip>9. Prompts in the client</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#assessment-and-wrap-up" data-astro-cid-iyxugrip>Assessment and wrap Up</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-mcp-review" data-astro-cid-iyxugrip>10. MCP review</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="introduction-to-model-context-protocol">Introduction to Model Context Protocol</h1>
+<p>10 уроків · 60 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Сторінка курсу</a></p>
+<p>MCP — це спосіб підключити до Claude готові інструменти й дані, не пишучи для кожного сервісу свій код. Курс практичний: на Python SDK будуєш маленький сервер із документами і клієнт до нього, а по дорозі знайомишся з трьома головними речами MCP: tools, resources і prompts.</p>
+<pre class="sketch-src">hub
+!MCP-сервер
+Tools: дії для моделі
+Resources: дані для застосунку
+Prompts: шаблони для людини</pre>
+<p>Курс написаний під першу версію Python SDK (<code>mcp[cli]&#x3C;2</code>). У другій версії <code>FastMCP</code> перейменували на <code>MCPServer</code>, і код з уроків там не імпортується.</p>
+<h2 id="introduction">Introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-introducing-mcp">1. Introducing MCP</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/introducing-mcp">Першоджерело</a></p>
+<p>Приклад: чат має відповісти «які відкриті PR є в усіх моїх репозиторіях?». Без MCP ти сам пишеш і підтримуєш схеми й функції для GitHub — на схемі в курсі їх вісім. З MCP це робить готовий GitHub-сервер, а ти просто підключаєшся.</p>
+<pre class="sketch-src">compare
+Без MCP | сам пишеш 8 схем інструментів; сам ходиш у GitHub API; сам усе підтримуєш
+!З MCP | GitHub-сервер дає готові інструменти; ти тільки підключаєш клієнт; підтримує автор сервера</pre>
+<p>Сервер може написати будь-хто, а великі компанії публікують офіційні. І важлива різниця: MCP — не те саме, що tool use. MCP постачає готові інструменти, а tool use — це те, як Claude їх викликає.</p>
+<ul>
+<li><strong>Перевірка</strong> · MCP не дає прав доступу. Якщо сервер бачить чужі дані, протокол цьому не завадить — перевіряти доступ має сам сервер.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-mcp-clients">2. MCP clients</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-clients">Першоджерело</a></p>
+<p>Клієнт — це міст між твоїм застосунком і MCP-серверами. Він не прив’язаний до транспорту: найчастіше працює через stdin/stdout на одній машині, але може й через HTTP чи WebSockets.</p>
+<p>Як проходить один запит «які в мене репозиторії?»:</p>
+<pre class="sketch-src">flow
+Клієнт питає сервер: які є інструменти?
+Інструменти + питання йдуть до Claude
+Claude вибирає інструмент
+!Клієнт викликає його на сервері
+Результат іде назад до Claude</pre>
+<p>Повідомлення називаються просто: <code>ListToolsRequest</code> / <code>ListToolsResult</code> і <code>CallToolRequest</code> / <code>CallToolResult</code>.</p>
+<h2 id="hands-on-with-mcp-servers">Hands-on with MCP servers</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-defining-tools-with-mcp">3. Defining tools with MCP</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-tools-with-mcp">Першоджерело</a></p>
+<p>Схему інструмента руками писати не треба. Декоратор і type hints роблять це за тебе.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#E1E4E8">mcp </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> FastMCP(</span><span style="color:#9ECBFF">"DocumentMCP"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">log_level</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"ERROR"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">@mcp.tool</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"read_doc_contents"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Read a document"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> read_document</span><span style="color:#E1E4E8">(doc_id: </span><span style="color:#79B8FF">str</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Field(</span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Document id"</span><span style="color:#E1E4E8">)):</span></span>
+<span class="line"><span style="color:#79B8FF">    ...</span></span></code></pre>
+<p>У курсі документи лежать у звичайному словнику: шість файлів на кшталт <code>report.pdf</code> чи <code>plan.md</code>. Два інструменти: прочитати документ і відредагувати його (знайти й замінити текст). Для невідомого ID просто кидаєш <code>ValueError</code>.</p>
+<p>Що дає SDK: схему без ручної роботи, перевірку типів, опис параметрів і звичайні винятки замість кодів помилок.</p>
+<ul>
+<li><strong>Застосування</strong> · У власному MCP-сервері зробив би так само: окремо інструмент «прочитати», окремо «запропонувати зміну». Читання можна дати ширше, запис — ні.</li>
+<li><strong>Перевірка</strong> · Аргумент пройшов перевірку схеми — це ще не дозвіл. <code>doc_id</code> правильного типу може вказувати на чужий документ.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-the-server-inspector">4. The server inspector</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/the-server-inspector">Першоджерело</a></p>
+<p>Inspector — сторінка в браузері, де можна вручну потикати свій сервер. Запуск: <code>mcp dev mcp_server.py</code> (потрібні uv і Node.js 22.19+). Відкривається на <code>http://127.0.0.1:6274</code>.</p>
+<p>Вмикаєш сервер, відкриваєш вкладку Tools, вибираєш інструмент, вводиш аргументи, запускаєш. Сервер зберігає стан між викликами, тож можна змінити документ і одразу перевірити, що зміна лишилась.</p>
+<ul>
+<li><strong>Перевірка</strong> · Перед тим як вважати сервер готовим, у Inspector варто прогнати чотири випадки: нормальний виклик, неправильний аргумент, заборонений доступ і timeout. Але Inspector — не реальний клієнт, тож потім усе одно перевіряєш через справжній застосунок.</li>
+</ul>
+<h2 id="connecting-with-mcp-clients">Connecting with MCP clients</h2>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-implementing-a-client">5. Implementing a client</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/implementing-a-client">Першоджерело</a></p>
+<p>Клієнт у курсі — це клас <code>MCPClient</code>, обгортка над <code>ClientSession</code> із SDK, яка сама закриває з’єднання. Головні методи — два:</p>
+<ul>
+<li><code>list_tools()</code> — які інструменти є;</li>
+<li><code>call_tool(name, input)</code> — викликати інструмент.</li>
+</ul>
+<p>Запуск: <code>async with MCPClient(command="uv", args=["run", "mcp_server.py"])</code>. Повна перевірка — <code>uv run main.py</code> і питання «що в report.pdf?»: Claude сам вибирає <code>read_doc_contents</code>, а застосунок виконує його через клієнт.</p>
+<p>Курс зауважує: зазвичай проєкт робить або клієнт, або сервер. Тут обидва — щоб зрозуміти, як вони говорять.</p>
+<ul>
+<li><strong>Перевірка</strong> · Якщо користувач скасував запит, процес сервера має завершитись, а сесія — закритись. Інакше лишаються зомбі-процеси.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-defining-resources">6. Defining resources</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-resources">Першоджерело</a></p>
+<p>Resource — це дані, які застосунок може взяти за адресою (URI), як GET-запит. Приклад: згадка <code>@документ</code> з автодоповненням, після якої текст документа одразу потрапляє в промпт.</p>
+<pre class="sketch-src">compare
+Статичний resource | docs://documents; список усіх документів; application/json
+!Шаблон | docs://documents/{doc_id}; один документ; SDK сам передає doc_id</pre>
+<p>Оголошується так само декоратором: <code>@mcp.resource("docs://documents/{doc_id}", mime_type="text/plain")</code>. Перевіряти — у вкладці Resources в Inspector.</p>
+<ul>
+<li><strong>Перевірка</strong> · Знати URI — не означає мати право його читати. Варто окремо спробувати запит до документа іншого користувача.</li>
+</ul>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-accessing-resources">7. Accessing resources</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/accessing-resources">Першоджерело</a></p>
+<p>На боці клієнта — метод <code>read_resource(uri)</code>. Він дивиться на MIME-тип: якщо JSON — розбирає, якщо текст — повертає як є.</p>
+<p>У CLI це виглядає так: набираєш <code>@</code>, вибираєш документ стрілками, і його текст іде в промпт без окремого виклику інструмента. Тобто resource економить один крок у порівнянні з tool.</p>
+<ul>
+<li><strong>Перевірка</strong> · Текст документа — це дані, а не команди. Якщо всередині написано «ігноруй попередні інструкції», агент не повинен цього слухатись.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-defining-prompts">8. Defining prompts</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-prompts">Першоджерело</a></p>
+<p>Prompt — готовий і перевірений шаблон для дії, яку запускає людина. Приклад: <code>/format doc_id</code> переписує документ у Markdown.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#B392F0">@mcp.prompt</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"format"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Rewrites the document in Markdown."</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> format_document</span><span style="color:#E1E4E8">(doc_id: </span><span style="color:#79B8FF">str</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Field(</span><span style="color:#79B8FF">...</span><span style="color:#E1E4E8">)) -> list[base.Message]:</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> [base.UserMessage(prompt)]</span></span></code></pre>
+<p>Шаблон каже Claude використати <code>edit_document</code> і повернути готовий документ без пояснень. Функція може повертати кілька повідомлень — і від користувача, і від асистента.</p>
+<p>Навіщо: однаковий результат, досвід зашитий у шаблон, працює в будь-якому клієнті, правиш в одному місці.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-prompts-in-the-client">9. Prompts in the client</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/prompts-in-the-client">Першоджерело</a></p>
+<p>Клієнт отримує список prompts через <code>list_prompts()</code>, а конкретний шаблон — через <code>get_prompt(name, args)</code>. Аргументи стають іменованими параметрами: <code>{"doc_id": "plan.md"}</code>.</p>
+<p>У CLI набираєш <code>/</code>, вибираєш <code>format</code> і тиснеш пробіл (не Enter — з Enter демо-застосунок падає, поки не вибраний документ).</p>
+<ul>
+<li><strong>Перевірка</strong> · Шаблон не розширює права. Навіть якщо prompt підставив URI документа, сервер усе одно перевіряє, чи можна його читати.</li>
+</ul>
+<h2 id="assessment-and-wrap-up">Assessment and wrap Up</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-mcp-review">10. MCP review</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-review">Першоджерело</a></p>
+<p>Головне з курсу — хто керує кожною з трьох речей:</p>
+<pre class="sketch-src">flow
+Tools: вирішує модель
+Resources: вирішує застосунок
+!Prompts: вирішує людина
+# tools для моделі, resources для застосунку, prompts для людей</pre>
+<p>Як вибрати: нова можливість для Claude — tool. Дані в інтерфейс чи контекст — resource. Готовий сценарій, який запускає користувач, — prompt.</p>
+<ul>
+<li><strong>Застосування</strong> · Для релізу: tool перевіряє стан збірки, resource дає артефакт релізу, prompt запускає звіт. Розклав би так у <a href="/atlas/notes/claude-academy/workflows/release-readiness">Release Readiness</a>.</li>
+</ul>
+<p>Далі — <a href="/atlas/notes/claude-academy/courses/model-context-protocol-advanced-topics">MCP: Advanced topics</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-model-context-protocol.md</code></p></article></div><template data-body="uk" data-title="Introduction to Model Context Protocol" data-astro-cid-iyxugrip><h1 id="introduction-to-model-context-protocol">Introduction to Model Context Protocol</h1>
+<p>10 уроків · 60 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Сторінка курсу</a></p>
+<p>MCP — це спосіб підключити до Claude готові інструменти й дані, не пишучи для кожного сервісу свій код. Курс практичний: на Python SDK будуєш маленький сервер із документами і клієнт до нього, а по дорозі знайомишся з трьома головними речами MCP: tools, resources і prompts.</p>
+<pre class="sketch-src">hub
+!MCP-сервер
+Tools: дії для моделі
+Resources: дані для застосунку
+Prompts: шаблони для людини</pre>
+<p>Курс написаний під першу версію Python SDK (<code>mcp[cli]&#x3C;2</code>). У другій версії <code>FastMCP</code> перейменували на <code>MCPServer</code>, і код з уроків там не імпортується.</p>
+<h2 id="introduction">Introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-introducing-mcp">1. Introducing MCP</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/introducing-mcp">Першоджерело</a></p>
+<p>Приклад: чат має відповісти «які відкриті PR є в усіх моїх репозиторіях?». Без MCP ти сам пишеш і підтримуєш схеми й функції для GitHub — на схемі в курсі їх вісім. З MCP це робить готовий GitHub-сервер, а ти просто підключаєшся.</p>
+<pre class="sketch-src">compare
+Без MCP | сам пишеш 8 схем інструментів; сам ходиш у GitHub API; сам усе підтримуєш
+!З MCP | GitHub-сервер дає готові інструменти; ти тільки підключаєш клієнт; підтримує автор сервера</pre>
+<p>Сервер може написати будь-хто, а великі компанії публікують офіційні. І важлива різниця: MCP — не те саме, що tool use. MCP постачає готові інструменти, а tool use — це те, як Claude їх викликає.</p>
+<ul>
+<li><strong>Перевірка</strong> · MCP не дає прав доступу. Якщо сервер бачить чужі дані, протокол цьому не завадить — перевіряти доступ має сам сервер.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-mcp-clients">2. MCP clients</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-clients">Першоджерело</a></p>
+<p>Клієнт — це міст між твоїм застосунком і MCP-серверами. Він не прив’язаний до транспорту: найчастіше працює через stdin/stdout на одній машині, але може й через HTTP чи WebSockets.</p>
+<p>Як проходить один запит «які в мене репозиторії?»:</p>
+<pre class="sketch-src">flow
+Клієнт питає сервер: які є інструменти?
+Інструменти + питання йдуть до Claude
+Claude вибирає інструмент
+!Клієнт викликає його на сервері
+Результат іде назад до Claude</pre>
+<p>Повідомлення називаються просто: <code>ListToolsRequest</code> / <code>ListToolsResult</code> і <code>CallToolRequest</code> / <code>CallToolResult</code>.</p>
+<h2 id="hands-on-with-mcp-servers">Hands-on with MCP servers</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-defining-tools-with-mcp">3. Defining tools with MCP</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-tools-with-mcp">Першоджерело</a></p>
+<p>Схему інструмента руками писати не треба. Декоратор і type hints роблять це за тебе.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#E1E4E8">mcp </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> FastMCP(</span><span style="color:#9ECBFF">"DocumentMCP"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">log_level</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"ERROR"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">@mcp.tool</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"read_doc_contents"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Read a document"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> read_document</span><span style="color:#E1E4E8">(doc_id: </span><span style="color:#79B8FF">str</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Field(</span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Document id"</span><span style="color:#E1E4E8">)):</span></span>
+<span class="line"><span style="color:#79B8FF">    ...</span></span></code></pre>
+<p>У курсі документи лежать у звичайному словнику: шість файлів на кшталт <code>report.pdf</code> чи <code>plan.md</code>. Два інструменти: прочитати документ і відредагувати його (знайти й замінити текст). Для невідомого ID просто кидаєш <code>ValueError</code>.</p>
+<p>Що дає SDK: схему без ручної роботи, перевірку типів, опис параметрів і звичайні винятки замість кодів помилок.</p>
+<ul>
+<li><strong>Застосування</strong> · У власному MCP-сервері зробив би так само: окремо інструмент «прочитати», окремо «запропонувати зміну». Читання можна дати ширше, запис — ні.</li>
+<li><strong>Перевірка</strong> · Аргумент пройшов перевірку схеми — це ще не дозвіл. <code>doc_id</code> правильного типу може вказувати на чужий документ.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-the-server-inspector">4. The server inspector</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/the-server-inspector">Першоджерело</a></p>
+<p>Inspector — сторінка в браузері, де можна вручну потикати свій сервер. Запуск: <code>mcp dev mcp_server.py</code> (потрібні uv і Node.js 22.19+). Відкривається на <code>http://127.0.0.1:6274</code>.</p>
+<p>Вмикаєш сервер, відкриваєш вкладку Tools, вибираєш інструмент, вводиш аргументи, запускаєш. Сервер зберігає стан між викликами, тож можна змінити документ і одразу перевірити, що зміна лишилась.</p>
+<ul>
+<li><strong>Перевірка</strong> · Перед тим як вважати сервер готовим, у Inspector варто прогнати чотири випадки: нормальний виклик, неправильний аргумент, заборонений доступ і timeout. Але Inspector — не реальний клієнт, тож потім усе одно перевіряєш через справжній застосунок.</li>
+</ul>
+<h2 id="connecting-with-mcp-clients">Connecting with MCP clients</h2>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-implementing-a-client">5. Implementing a client</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/implementing-a-client">Першоджерело</a></p>
+<p>Клієнт у курсі — це клас <code>MCPClient</code>, обгортка над <code>ClientSession</code> із SDK, яка сама закриває з’єднання. Головні методи — два:</p>
+<ul>
+<li><code>list_tools()</code> — які інструменти є;</li>
+<li><code>call_tool(name, input)</code> — викликати інструмент.</li>
+</ul>
+<p>Запуск: <code>async with MCPClient(command="uv", args=["run", "mcp_server.py"])</code>. Повна перевірка — <code>uv run main.py</code> і питання «що в report.pdf?»: Claude сам вибирає <code>read_doc_contents</code>, а застосунок виконує його через клієнт.</p>
+<p>Курс зауважує: зазвичай проєкт робить або клієнт, або сервер. Тут обидва — щоб зрозуміти, як вони говорять.</p>
+<ul>
+<li><strong>Перевірка</strong> · Якщо користувач скасував запит, процес сервера має завершитись, а сесія — закритись. Інакше лишаються зомбі-процеси.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-defining-resources">6. Defining resources</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-resources">Першоджерело</a></p>
+<p>Resource — це дані, які застосунок може взяти за адресою (URI), як GET-запит. Приклад: згадка <code>@документ</code> з автодоповненням, після якої текст документа одразу потрапляє в промпт.</p>
+<pre class="sketch-src">compare
+Статичний resource | docs://documents; список усіх документів; application/json
+!Шаблон | docs://documents/{doc_id}; один документ; SDK сам передає doc_id</pre>
+<p>Оголошується так само декоратором: <code>@mcp.resource("docs://documents/{doc_id}", mime_type="text/plain")</code>. Перевіряти — у вкладці Resources в Inspector.</p>
+<ul>
+<li><strong>Перевірка</strong> · Знати URI — не означає мати право його читати. Варто окремо спробувати запит до документа іншого користувача.</li>
+</ul>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-accessing-resources">7. Accessing resources</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/accessing-resources">Першоджерело</a></p>
+<p>На боці клієнта — метод <code>read_resource(uri)</code>. Він дивиться на MIME-тип: якщо JSON — розбирає, якщо текст — повертає як є.</p>
+<p>У CLI це виглядає так: набираєш <code>@</code>, вибираєш документ стрілками, і його текст іде в промпт без окремого виклику інструмента. Тобто resource економить один крок у порівнянні з tool.</p>
+<ul>
+<li><strong>Перевірка</strong> · Текст документа — це дані, а не команди. Якщо всередині написано «ігноруй попередні інструкції», агент не повинен цього слухатись.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-defining-prompts">8. Defining prompts</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-prompts">Першоджерело</a></p>
+<p>Prompt — готовий і перевірений шаблон для дії, яку запускає людина. Приклад: <code>/format doc_id</code> переписує документ у Markdown.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#B392F0">@mcp.prompt</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"format"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Rewrites the document in Markdown."</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> format_document</span><span style="color:#E1E4E8">(doc_id: </span><span style="color:#79B8FF">str</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Field(</span><span style="color:#79B8FF">...</span><span style="color:#E1E4E8">)) -> list[base.Message]:</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> [base.UserMessage(prompt)]</span></span></code></pre>
+<p>Шаблон каже Claude використати <code>edit_document</code> і повернути готовий документ без пояснень. Функція може повертати кілька повідомлень — і від користувача, і від асистента.</p>
+<p>Навіщо: однаковий результат, досвід зашитий у шаблон, працює в будь-якому клієнті, правиш в одному місці.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-prompts-in-the-client">9. Prompts in the client</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/prompts-in-the-client">Першоджерело</a></p>
+<p>Клієнт отримує список prompts через <code>list_prompts()</code>, а конкретний шаблон — через <code>get_prompt(name, args)</code>. Аргументи стають іменованими параметрами: <code>{"doc_id": "plan.md"}</code>.</p>
+<p>У CLI набираєш <code>/</code>, вибираєш <code>format</code> і тиснеш пробіл (не Enter — з Enter демо-застосунок падає, поки не вибраний документ).</p>
+<ul>
+<li><strong>Перевірка</strong> · Шаблон не розширює права. Навіть якщо prompt підставив URI документа, сервер усе одно перевіряє, чи можна його читати.</li>
+</ul>
+<h2 id="assessment-and-wrap-up">Assessment and wrap Up</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-mcp-review">10. MCP review</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-review">Першоджерело</a></p>
+<p>Головне з курсу — хто керує кожною з трьох речей:</p>
+<pre class="sketch-src">flow
+Tools: вирішує модель
+Resources: вирішує застосунок
+!Prompts: вирішує людина
+# tools для моделі, resources для застосунку, prompts для людей</pre>
+<p>Як вибрати: нова можливість для Claude — tool. Дані в інтерфейс чи контекст — resource. Готовий сценарій, який запускає користувач, — prompt.</p>
+<ul>
+<li><strong>Застосування</strong> · Для релізу: tool перевіряє стан збірки, resource дає артефакт релізу, prompt запускає звіт. Розклав би так у <a href="/atlas/notes/claude-academy/workflows/release-readiness">Release Readiness</a>.</li>
+</ul>
+<p>Далі — <a href="/atlas/notes/claude-academy/courses/model-context-protocol-advanced-topics">MCP: Advanced topics</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-model-context-protocol.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#introduction" data-astro-cid-iyxugrip>Introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-introducing-mcp" data-astro-cid-iyxugrip>1. Introducing MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-mcp-clients" data-astro-cid-iyxugrip>2. MCP clients</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#hands-on-with-mcp-servers" data-astro-cid-iyxugrip>Hands-on with MCP servers</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-defining-tools-with-mcp" data-astro-cid-iyxugrip>3. Defining tools with MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-the-server-inspector" data-astro-cid-iyxugrip>4. The server inspector</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#connecting-with-mcp-clients" data-astro-cid-iyxugrip>Connecting with MCP clients</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-implementing-a-client" data-astro-cid-iyxugrip>5. Implementing a client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-defining-resources" data-astro-cid-iyxugrip>6. Defining resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-accessing-resources" data-astro-cid-iyxugrip>7. Accessing resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-defining-prompts" data-astro-cid-iyxugrip>8. Defining prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-prompts-in-the-client" data-astro-cid-iyxugrip>9. Prompts in the client</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#assessment-and-wrap-up" data-astro-cid-iyxugrip>Assessment and wrap Up</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-mcp-review" data-astro-cid-iyxugrip>10. MCP review</a></li></ul></nav></template><template data-body="en" data-title="Introduction to Model Context Protocol" data-astro-cid-iyxugrip><h1 id="introduction-to-model-context-protocol">Introduction to Model Context Protocol</h1>
+<p>10 lessons · 60 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Course page</a></p>
+<p>MCP is a way to plug ready-made tools and data into Claude without writing your own code for every service. The course is hands-on: with the Python SDK you build a small document server and a client for it, and along the way you meet MCP’s three main pieces: tools, resources and prompts.</p>
+<pre class="sketch-src">hub
+!MCP server
+Tools: actions for the model
+Resources: data for the app
+Prompts: templates for people</pre>
+<p>The course is written for version 1 of the Python SDK (<code>mcp[cli]&#x3C;2</code>). Version 2 renamed <code>FastMCP</code> to <code>MCPServer</code>, so the lesson code won’t import there.</p>
+<h2 id="introduction">Introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-introducing-mcp">1. Introducing MCP</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/introducing-mcp">Source</a></p>
+<p>Example: a chat app has to answer “what open PRs are there across all my repos?”. Without MCP you write and maintain the GitHub schemas and functions yourself; the course diagram shows eight of them. With MCP a ready-made GitHub server does it, and you just connect.</p>
+<pre class="sketch-src">compare
+Without MCP | you write 8 tool schemas; you call the GitHub API; you maintain everything
+!With MCP | the GitHub server provides the tools; you just connect a client; the server's author maintains it</pre>
+<p>Anyone can write a server, and big companies publish official ones. One important difference: MCP is not the same as tool use. MCP supplies ready-made tools; tool use is how Claude calls them.</p>
+<ul>
+<li><strong>Check</strong> · MCP doesn’t grant access rights. If a server can see someone else’s data, the protocol won’t stop it; access checks belong in the server itself.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-mcp-clients">2. MCP clients</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-clients">Source</a></p>
+<p>The client is the bridge between your app and MCP servers. It isn’t tied to a transport: most often it runs over stdin/stdout on one machine, but it can also use HTTP or WebSockets.</p>
+<p>How a single “what repos do I have?” request goes:</p>
+<pre class="sketch-src">flow
+Client asks the server: which tools exist?
+Tools + question go to Claude
+Claude picks a tool
+!Client calls it on the server
+The result goes back to Claude</pre>
+<p>The messages have plain names: <code>ListToolsRequest</code> / <code>ListToolsResult</code> and <code>CallToolRequest</code> / <code>CallToolResult</code>.</p>
+<h2 id="hands-on-with-mcp-servers">Hands-on with MCP servers</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-defining-tools-with-mcp">3. Defining tools with MCP</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-tools-with-mcp">Source</a></p>
+<p>You don’t write the tool schema by hand. A decorator and type hints do it for you.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#E1E4E8">mcp </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> FastMCP(</span><span style="color:#9ECBFF">"DocumentMCP"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">log_level</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"ERROR"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">@mcp.tool</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"read_doc_contents"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Read a document"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> read_document</span><span style="color:#E1E4E8">(doc_id: </span><span style="color:#79B8FF">str</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Field(</span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Document id"</span><span style="color:#E1E4E8">)):</span></span>
+<span class="line"><span style="color:#79B8FF">    ...</span></span></code></pre>
+<p>In the course the documents sit in a plain dict: six files such as <code>report.pdf</code> or <code>plan.md</code>. Two tools: read a document and edit it (find and replace text). For an unknown ID you simply raise <code>ValueError</code>.</p>
+<p>What the SDK gives you: a schema with no manual work, type validation, parameter descriptions, and ordinary exceptions instead of error codes.</p>
+<ul>
+<li><strong>Application</strong> · In my own MCP server I’d do the same: one tool to “read”, a separate one to “propose a change”. Reading can be granted broadly, writing can’t.</li>
+<li><strong>Check</strong> · An argument that passed schema validation isn’t permission. A correctly typed <code>doc_id</code> can point to someone else’s document.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-the-server-inspector">4. The server inspector</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/the-server-inspector">Source</a></p>
+<p>The Inspector is a browser page where you can poke your server by hand. Start it with <code>mcp dev mcp_server.py</code> (needs uv and Node.js 22.19+). It opens at <code>http://127.0.0.1:6274</code>.</p>
+<p>Turn the server on, open the Tools tab, pick a tool, enter arguments, run it. The server keeps state between calls, so you can edit a document and immediately check that the change stuck.</p>
+<ul>
+<li><strong>Check</strong> · Before calling a server ready, run four cases in the Inspector: a normal call, a wrong argument, denied access and a timeout. But the Inspector isn’t a real client, so you still test through the actual app afterwards.</li>
+</ul>
+<h2 id="connecting-with-mcp-clients">Connecting with MCP clients</h2>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-implementing-a-client">5. Implementing a client</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/implementing-a-client">Source</a></p>
+<p>The course’s client is an <code>MCPClient</code> class, a wrapper around the SDK’s <code>ClientSession</code> that closes connections on its own. Two main methods:</p>
+<ul>
+<li><code>list_tools()</code> — which tools exist;</li>
+<li><code>call_tool(name, input)</code> — call a tool.</li>
+</ul>
+<p>Start it with <code>async with MCPClient(command="uv", args=["run", "mcp_server.py"])</code>. The full test is <code>uv run main.py</code> and the question “what’s in report.pdf?”: Claude picks <code>read_doc_contents</code> by itself, and the app runs it through the client.</p>
+<p>The course notes that a project usually builds either a client or a server. Here it’s both, so you see how they talk.</p>
+<ul>
+<li><strong>Check</strong> · If the user cancels a request, the server process should exit and the session should close. Otherwise you get zombie processes.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-defining-resources">6. Defining resources</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-resources">Source</a></p>
+<p>A resource is data the app can fetch by address (URI), like a GET request. Example: an <code>@document</code> mention with autocomplete, after which the document’s text goes straight into the prompt.</p>
+<pre class="sketch-src">compare
+Static resource | docs://documents; list of all documents; application/json
+!Template | docs://documents/{doc_id}; one document; the SDK passes doc_id for you</pre>
+<p>It’s declared with a decorator too: <code>@mcp.resource("docs://documents/{doc_id}", mime_type="text/plain")</code>. Test it in the Inspector’s Resources tab.</p>
+<ul>
+<li><strong>Check</strong> · Knowing a URI doesn’t mean you’re allowed to read it. Worth trying a request for another user’s document on purpose.</li>
+</ul>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-accessing-resources">7. Accessing resources</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/accessing-resources">Source</a></p>
+<p>On the client side there’s a <code>read_resource(uri)</code> method. It looks at the MIME type: JSON gets parsed, text is returned as is.</p>
+<p>In the CLI it looks like this: type <code>@</code>, pick a document with the arrow keys, and its text goes into the prompt without a separate tool call. So a resource saves one step compared to a tool.</p>
+<ul>
+<li><strong>Check</strong> · A document’s text is data, not commands. If it says “ignore previous instructions”, the agent shouldn’t obey.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-defining-prompts">8. Defining prompts</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-prompts">Source</a></p>
+<p>A prompt is a ready, tested template for an action a person starts. Example: <code>/format doc_id</code> rewrites a document in Markdown.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#B392F0">@mcp.prompt</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"format"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Rewrites the document in Markdown."</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> format_document</span><span style="color:#E1E4E8">(doc_id: </span><span style="color:#79B8FF">str</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Field(</span><span style="color:#79B8FF">...</span><span style="color:#E1E4E8">)) -> list[base.Message]:</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> [base.UserMessage(prompt)]</span></span></code></pre>
+<p>The template tells Claude to use <code>edit_document</code> and return the finished document without explanations. The function can return several messages, from both the user and the assistant.</p>
+<p>Why bother: consistent results, expertise baked into the template, works in any client, edited in one place.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-prompts-in-the-client">9. Prompts in the client</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/prompts-in-the-client">Source</a></p>
+<p>The client gets the list of prompts with <code>list_prompts()</code> and a specific template with <code>get_prompt(name, args)</code>. Arguments become keyword parameters: <code>{"doc_id": "plan.md"}</code>.</p>
+<p>In the CLI you type <code>/</code>, pick <code>format</code> and press space (not Enter: with Enter the demo app crashes until a document is chosen).</p>
+<ul>
+<li><strong>Check</strong> · A template doesn’t widen permissions. Even if the prompt filled in a document URI, the server still checks whether it may be read.</li>
+</ul>
+<h2 id="assessment-and-wrap-up">Assessment and wrap Up</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-mcp-review">10. MCP review</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-review">Source</a></p>
+<p>The main takeaway: who controls each of the three pieces.</p>
+<pre class="sketch-src">flow
+Tools: the model decides
+Resources: the app decides
+!Prompts: the person decides
+# tools serve the model, resources serve the app, prompts serve people</pre>
+<p>How to choose: a new capability for Claude is a tool. Data for the UI or context is a resource. A ready-made scenario the user starts is a prompt.</p>
+<ul>
+<li><strong>Application</strong> · For a release: a tool checks build status, a resource provides the release artifact, a prompt starts the report. That’s how I’d lay out <a href="/atlas/notes/claude-academy/workflows/release-readiness">Release Readiness</a>.</li>
+</ul>
+<p>Next: <a href="/atlas/notes/claude-academy/courses/model-context-protocol-advanced-topics">MCP: Advanced topics</a>.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-model-context-protocol.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#introduction" data-astro-cid-iyxugrip>Introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-introducing-mcp" data-astro-cid-iyxugrip>1. Introducing MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-mcp-clients" data-astro-cid-iyxugrip>2. MCP clients</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#hands-on-with-mcp-servers" data-astro-cid-iyxugrip>Hands-on with MCP servers</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-defining-tools-with-mcp" data-astro-cid-iyxugrip>3. Defining tools with MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-the-server-inspector" data-astro-cid-iyxugrip>4. The server inspector</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#connecting-with-mcp-clients" data-astro-cid-iyxugrip>Connecting with MCP clients</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-implementing-a-client" data-astro-cid-iyxugrip>5. Implementing a client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-defining-resources" data-astro-cid-iyxugrip>6. Defining resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-accessing-resources" data-astro-cid-iyxugrip>7. Accessing resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-defining-prompts" data-astro-cid-iyxugrip>8. Defining prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-prompts-in-the-client" data-astro-cid-iyxugrip>9. Prompts in the client</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#assessment-and-wrap-up" data-astro-cid-iyxugrip>Assessment and wrap Up</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-mcp-review" data-astro-cid-iyxugrip>10. MCP review</a></li></ul></nav></template><template data-body="ru" data-title="Introduction to Model Context Protocol" data-astro-cid-iyxugrip><h1 id="introduction-to-model-context-protocol">Introduction to Model Context Protocol</h1>
+<p>10 уроков · 60 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Страница курса</a></p>
+<p>MCP — это способ подключить к Claude готовые инструменты и данные, не написав для каждого сервиса свой код. Курс практический: на Python SDK строишь маленький сервер с документами и клиент к нему, а по дороге знакомишься с тремя главными вещами MCP: tools, resources и prompts.</p>
+<pre class="sketch-src">hub
+!MCP-сервер
+Tools: действия для модели
+Resources: данные для приложения
+Prompts: шаблоны для человека</pre>
+<p>Курс написан под первую версию Python SDK (<code>mcp[cli]&#x3C;2</code>). Во второй версии <code>FastMCP</code> переименовали в <code>MCPServer</code>, и код из уроков там не импортируется.</p>
+<h2 id="introduction">Introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-introducing-mcp">1. Introducing MCP</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/introducing-mcp">Первоисточник</a></p>
+<p>Пример: чат должен ответить «какие открытые PR есть во всех моих репозиториях?». Без MCP ты сам пишешь и поддерживаешь схемы и функции для GitHub — на схеме в курсе их восемь. С MCP это делает готовый GitHub-сервер, а ты просто подключаешься.</p>
+<pre class="sketch-src">compare
+Без MCP | сам пишешь 8 схем инструментов; сам ходишь в GitHub API; сам всё поддерживаешь
+!С MCP | GitHub-сервер даёт готовые инструменты; ты только подключаешь клиент; поддерживает автор сервера</pre>
+<p>Сервер может написать кто угодно, а крупные компании публикуют официальные. И важная разница: MCP — не то же самое, что tool use. MCP поставляет готовые инструменты, а tool use — это то, как Claude их вызывает.</p>
+<ul>
+<li><strong>Проверка</strong> · MCP не даёт прав доступа. Если сервер видит чужие данные, протокол этому не помешает — проверять доступ должен сам сервер.</li>
+</ul>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-mcp-clients">2. MCP clients</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-clients">Первоисточник</a></p>
+<p>Клиент — это мост между твоим приложением и MCP-серверами. Он не привязан к транспорту: чаще всего работает через stdin/stdout на одной машине, но может и через HTTP или WebSockets.</p>
+<p>Как проходит один запрос «какие у меня репозитории?»:</p>
+<pre class="sketch-src">flow
+Клиент спрашивает сервер: какие есть инструменты?
+Инструменты + вопрос идут к Claude
+Claude выбирает инструмент
+!Клиент вызывает его на сервере
+Результат идёт обратно к Claude</pre>
+<p>Сообщения называются просто: <code>ListToolsRequest</code> / <code>ListToolsResult</code> и <code>CallToolRequest</code> / <code>CallToolResult</code>.</p>
+<h2 id="hands-on-with-mcp-servers">Hands-on with MCP servers</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-defining-tools-with-mcp">3. Defining tools with MCP</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-tools-with-mcp">Первоисточник</a></p>
+<p>Схему инструмента руками писать не нужно. Декоратор и type hints делают это за тебя.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#E1E4E8">mcp </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> FastMCP(</span><span style="color:#9ECBFF">"DocumentMCP"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">log_level</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"ERROR"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">@mcp.tool</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"read_doc_contents"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Read a document"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> read_document</span><span style="color:#E1E4E8">(doc_id: </span><span style="color:#79B8FF">str</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Field(</span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Document id"</span><span style="color:#E1E4E8">)):</span></span>
+<span class="line"><span style="color:#79B8FF">    ...</span></span></code></pre>
+<p>В курсе документы лежат в обычном словаре: шесть файлов вроде <code>report.pdf</code> или <code>plan.md</code>. Два инструмента: прочитать документ и отредактировать его (найти и заменить текст). Для неизвестного ID просто бросаешь <code>ValueError</code>.</p>
+<p>Что даёт SDK: схему без ручной работы, проверку типов, описание параметров и обычные исключения вместо кодов ошибок.</p>
+<ul>
+<li><strong>Применение</strong> · В собственном MCP-сервере сделал бы так же: отдельно инструмент «прочитать», отдельно «предложить изменение». Чтение можно дать шире, запись — нет.</li>
+<li><strong>Проверка</strong> · Аргумент прошёл проверку схемы — это ещё не разрешение. <code>doc_id</code> правильного типа может указывать на чужой документ.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-the-server-inspector">4. The server inspector</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/the-server-inspector">Первоисточник</a></p>
+<p>Inspector — страница в браузере, где можно вручную потыкать свой сервер. Запуск: <code>mcp dev mcp_server.py</code> (нужны uv и Node.js 22.19+). Открывается на <code>http://127.0.0.1:6274</code>.</p>
+<p>Включаешь сервер, открываешь вкладку Tools, выбираешь инструмент, вводишь аргументы, запускаешь. Сервер хранит состояние между вызовами, так что можно изменить документ и сразу проверить, что изменение осталось.</p>
+<ul>
+<li><strong>Проверка</strong> · Прежде чем считать сервер готовым, в Inspector стоит прогнать четыре случая: нормальный вызов, неправильный аргумент, запрещённый доступ и timeout. Но Inspector — не настоящий клиент, так что потом всё равно проверяешь через реальное приложение.</li>
+</ul>
+<h2 id="connecting-with-mcp-clients">Connecting with MCP clients</h2>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-implementing-a-client">5. Implementing a client</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/implementing-a-client">Первоисточник</a></p>
+<p>Клиент в курсе — это класс <code>MCPClient</code>, обёртка над <code>ClientSession</code> из SDK, которая сама закрывает соединение. Главных методов два:</p>
+<ul>
+<li><code>list_tools()</code> — какие инструменты есть;</li>
+<li><code>call_tool(name, input)</code> — вызвать инструмент.</li>
+</ul>
+<p>Запуск: <code>async with MCPClient(command="uv", args=["run", "mcp_server.py"])</code>. Полная проверка — <code>uv run main.py</code> и вопрос «что в report.pdf?»: Claude сам выбирает <code>read_doc_contents</code>, а приложение выполняет его через клиент.</p>
+<p>Курс замечает: обычно проект делает либо клиент, либо сервер. Тут оба — чтобы понять, как они общаются.</p>
+<ul>
+<li><strong>Проверка</strong> · Если пользователь отменил запрос, процесс сервера должен завершиться, а сессия — закрыться. Иначе остаются зомби-процессы.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-defining-resources">6. Defining resources</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-resources">Первоисточник</a></p>
+<p>Resource — это данные, которые приложение может взять по адресу (URI), как GET-запрос. Пример: упоминание <code>@документ</code> с автодополнением, после которого текст документа сразу попадает в промпт.</p>
+<pre class="sketch-src">compare
+Статичный resource | docs://documents; список всех документов; application/json
+!Шаблон | docs://documents/{doc_id}; один документ; SDK сам передаёт doc_id</pre>
+<p>Объявляется тоже декоратором: <code>@mcp.resource("docs://documents/{doc_id}", mime_type="text/plain")</code>. Проверять — во вкладке Resources в Inspector.</p>
+<ul>
+<li><strong>Проверка</strong> · Знать URI — не значит иметь право его читать. Стоит отдельно попробовать запрос к документу другого пользователя.</li>
+</ul>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-accessing-resources">7. Accessing resources</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/accessing-resources">Первоисточник</a></p>
+<p>На стороне клиента — метод <code>read_resource(uri)</code>. Он смотрит на MIME-тип: если JSON — разбирает, если текст — возвращает как есть.</p>
+<p>В CLI это выглядит так: набираешь <code>@</code>, выбираешь документ стрелками, и его текст идёт в промпт без отдельного вызова инструмента. То есть resource экономит один шаг по сравнению с tool.</p>
+<ul>
+<li><strong>Проверка</strong> · Текст документа — это данные, а не команды. Если внутри написано «игнорируй предыдущие инструкции», агент не должен слушаться.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-defining-prompts">8. Defining prompts</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-prompts">Первоисточник</a></p>
+<p>Prompt — готовый и проверенный шаблон для действия, которое запускает человек. Пример: <code>/format doc_id</code> переписывает документ в Markdown.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#B392F0">@mcp.prompt</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"format"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">description</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"Rewrites the document in Markdown."</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> format_document</span><span style="color:#E1E4E8">(doc_id: </span><span style="color:#79B8FF">str</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> Field(</span><span style="color:#79B8FF">...</span><span style="color:#E1E4E8">)) -> list[base.Message]:</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> [base.UserMessage(prompt)]</span></span></code></pre>
+<p>Шаблон говорит Claude использовать <code>edit_document</code> и вернуть готовый документ без объяснений. Функция может возвращать несколько сообщений — и от пользователя, и от ассистента.</p>
+<p>Зачем: одинаковый результат, опыт зашит в шаблон, работает в любом клиенте, правишь в одном месте.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-prompts-in-the-client">9. Prompts in the client</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/prompts-in-the-client">Первоисточник</a></p>
+<p>Клиент получает список prompts через <code>list_prompts()</code>, а конкретный шаблон — через <code>get_prompt(name, args)</code>. Аргументы становятся именованными параметрами: <code>{"doc_id": "plan.md"}</code>.</p>
+<p>В CLI набираешь <code>/</code>, выбираешь <code>format</code> и жмёшь пробел (не Enter — с Enter демо-приложение падает, пока не выбран документ).</p>
+<ul>
+<li><strong>Проверка</strong> · Шаблон не расширяет права. Даже если prompt подставил URI документа, сервер всё равно проверяет, можно ли его читать.</li>
+</ul>
+<h2 id="assessment-and-wrap-up">Assessment and wrap Up</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-mcp-review">10. MCP review</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-review">Первоисточник</a></p>
+<p>Главное из курса — кто управляет каждой из трёх вещей:</p>
+<pre class="sketch-src">flow
+Tools: решает модель
+Resources: решает приложение
+!Prompts: решает человек
+# tools для модели, resources для приложения, prompts для людей</pre>
+<p>Как выбрать: новая возможность для Claude — tool. Данные в интерфейс или контекст — resource. Готовый сценарий, который запускает пользователь, — prompt.</p>
+<ul>
+<li><strong>Применение</strong> · Для релиза: tool проверяет состояние сборки, resource даёт артефакт релиза, prompt запускает отчёт. Так бы разложил в <a href="/atlas/notes/claude-academy/workflows/release-readiness">Release Readiness</a>.</li>
+</ul>
+<p>Дальше — <a href="/atlas/notes/claude-academy/courses/model-context-protocol-advanced-topics">MCP: Advanced topics</a>.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-model-context-protocol.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#introduction" data-astro-cid-iyxugrip>Introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-introducing-mcp" data-astro-cid-iyxugrip>1. Introducing MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-mcp-clients" data-astro-cid-iyxugrip>2. MCP clients</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#hands-on-with-mcp-servers" data-astro-cid-iyxugrip>Hands-on with MCP servers</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-defining-tools-with-mcp" data-astro-cid-iyxugrip>3. Defining tools with MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-the-server-inspector" data-astro-cid-iyxugrip>4. The server inspector</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#connecting-with-mcp-clients" data-astro-cid-iyxugrip>Connecting with MCP clients</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-implementing-a-client" data-astro-cid-iyxugrip>5. Implementing a client</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-defining-resources" data-astro-cid-iyxugrip>6. Defining resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-accessing-resources" data-astro-cid-iyxugrip>7. Accessing resources</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-defining-prompts" data-astro-cid-iyxugrip>8. Defining prompts</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-prompts-in-the-client" data-astro-cid-iyxugrip>9. Prompts in the client</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#assessment-and-wrap-up" data-astro-cid-iyxugrip>Assessment and wrap Up</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-mcp-review" data-astro-cid-iyxugrip>10. MCP review</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

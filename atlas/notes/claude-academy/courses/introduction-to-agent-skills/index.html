@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Introduction to agent skills</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#lessons" data-astro-cid-iyxugrip>Lessons</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-are-skills" data-astro-cid-iyxugrip>1. What are skills?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-creating-your-first-skill" data-astro-cid-iyxugrip>2. Creating your first skill</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-configuration-and-multi-file-skills" data-astro-cid-iyxugrip>3. Configuration and multi-file skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-skills-vs-other-claude-code-features" data-astro-cid-iyxugrip>4. Skills vs. other Claude Code features</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-sharing-skills" data-astro-cid-iyxugrip>5. Sharing skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-troubleshooting-skills" data-astro-cid-iyxugrip>6. Troubleshooting skills</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="introduction-to-agent-skills">Introduction to agent skills</h1>
+<p>6 уроків · 60 хв за каталогом · без офіційного quiz · без бейджа
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills">Сторінка курсу</a></p>
+<p>Skill — папка з інструкцією, яку Claude підхоплює сам, коли запит підходить під опис. Курс показує, як їх писати, налаштовувати, ділитися і лагодити, коли вони не спрацьовують.</p>
+<p>Найкорисніше правило з курсу: якщо ти пояснюєш щось агенту вдруге — це skill, який ще не написали.</p>
+<h2 id="lessons">Lessons</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-are-skills">1. What are skills?</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/what-are-skills">Першоджерело</a></p>
+<p>Кожен skill — <code>SKILL.md</code> з <code>name</code> і <code>description</code> у шапці. Claude порівнює запит з описами і вантажить повний текст лише того skill, який підійшов.</p>
+<pre class="sketch-src">compare
+CLAUDE.md | вантажиться в кожну розмову; загальні правила
+!Skill | вантажиться за потреби; конкретна процедура</pre>
+<p>Особисті skills — у <code>~/.claude/skills</code>, проєктні — у <code>.claude/skills</code> і їздять разом з репо. Slash-команди злили зі skills: <code>/name</code> запускає будь-що з них, а <code>disable-model-invocation: true</code> забороняє Claude запускати skill самому.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-creating-your-first-skill">2. Creating your first skill</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/creating-your-first-skill">Першоджерело</a></p>
+<p>Приклад — skill, що пише опис PR:</p>
+<pre class="sketch-src">flow
+mkdir ~/.claude/skills/pr-description
+SKILL.md: name + description
+Тіло: git diff main...HEAD
+!Розділи What, Why, Changes</pre>
+<p>На старті вантажаться лише назви й описи. Якщо папка skills з’явилась посеред сесії — <code>/reload-skills</code>. Тестувати на закомічених змінах, бо <code>git diff main...HEAD</code> бачить лише їх.</p>
+<p>Якщо імена збігаються, перемагає Enterprise, потім особистий, потім проєктний.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-configuration-and-multi-file-skills">3. Configuration and multi-file skills</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/configuration-and-multi-file-skills">Першоджерело</a></p>
+<p>У Claude Code усі поля шапки необов’язкові, але <code>description</code> варто писати завжди. Для завантаження в Claude.ai чи API <code>name</code> обов’язковий (малі літери, цифри, дефіси, до 64 символів), а <code>description</code> — до 1024 символів.</p>
+<p>Корисні поля: <code>allowed-tools</code> (наперед дозволені інструменти, поки skill активний; можна звузити до <code>Bash(git status *)</code>), <code>disallowed-tools</code>, <code>model</code>.</p>
+<p><code>SKILL.md</code> — до 500 рядків. Довідки, скрипти й шаблони — окремими файлами, які Claude відкриває лише за потреби. Скрипти краще <strong>запускати</strong>, а не читати: тоді в контекст іде лише результат.</p>
+<ul>
+<li><strong>Перевірка</strong> · <code>allowed-tools</code> не обмежує інші інструменти, а лише знімає питання для перелічених. Обмеження — це <code>disallowed-tools</code>.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-skills-vs-other-claude-code-features">4. Skills vs. other Claude Code features</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/skills-vs-other-claude-code-features">Першоджерело</a></p>
+<p>П’ять механізмів, кожен для свого:</p>
+<pre class="sketch-src">hub
+!Claude Code
+CLAUDE.md: стандарти завжди
+Skills: знання на запит
+Subagents: окремий контекст
+Hooks: реакція на події
+MCP: зовнішні системи</pre>
+<p>Головна різниця skill і subagent: skill додає знання в поточну розмову, subagent працює окремо й повертає підсумок.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-sharing-skills">5. Sharing skills</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/sharing-skills">Першоджерело</a></p>
+<p>Три шляхи: закомітити <code>.claude/skills</code> у git; упакувати в plugin і роздавати через marketplace; для компанії — managed settings, які перекривають особисті й проєктні skills.</p>
+<p>Підступний момент: subagents <strong>не успадковують</strong> skills, які викликав головний агент. Власному subagent їх треба перелічити в полі <code>skills</code>. Вбудовані Explore і Plan skills не вантажать.</p>
+<ul>
+<li><strong>Застосування</strong> · Коли робитиму Reviewer’а, який має перевіряти міграції, skill перевірки треба явно вписати йому в <code>skills</code>, інакше він про нього не знатиме.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-troubleshooting-skills">6. Troubleshooting skills</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/troubleshooting-skills">Першоджерело</a></p>
+<p>Першим ділом — <code>claude plugin validate .claude/skills</code>: ловить зламану шапку.</p>
+<table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Що робити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Не спрацьовує</td>
+<td>дописати в опис фрази, якими реально просять</td>
+</tr>
+<tr>
+<td>Не вантажиться</td>
+<td><code>SKILL.md</code> має лежати в папці з іменем skill; <code>claude --debug</code></td>
+</tr>
+<tr>
+<td>Спрацьовує не той</td>
+<td>зробити описи помітно різними</td>
+</tr>
+<tr>
+<td>Перекритий іншим</td>
+<td>перейменувати свій</td>
+</tr>
+<tr>
+<td>Падає при запуску</td>
+<td>залежності в описі, <code>chmod +x</code>, прямі слеші в шляхах</td>
+</tr>
+</tbody>
+</table><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-agent-skills.md</code></p></article></div><template data-body="uk" data-title="Introduction to agent skills" data-astro-cid-iyxugrip><h1 id="introduction-to-agent-skills">Introduction to agent skills</h1>
+<p>6 уроків · 60 хв за каталогом · без офіційного quiz · без бейджа
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills">Сторінка курсу</a></p>
+<p>Skill — папка з інструкцією, яку Claude підхоплює сам, коли запит підходить під опис. Курс показує, як їх писати, налаштовувати, ділитися і лагодити, коли вони не спрацьовують.</p>
+<p>Найкорисніше правило з курсу: якщо ти пояснюєш щось агенту вдруге — це skill, який ще не написали.</p>
+<h2 id="lessons">Lessons</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-are-skills">1. What are skills?</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/what-are-skills">Першоджерело</a></p>
+<p>Кожен skill — <code>SKILL.md</code> з <code>name</code> і <code>description</code> у шапці. Claude порівнює запит з описами і вантажить повний текст лише того skill, який підійшов.</p>
+<pre class="sketch-src">compare
+CLAUDE.md | вантажиться в кожну розмову; загальні правила
+!Skill | вантажиться за потреби; конкретна процедура</pre>
+<p>Особисті skills — у <code>~/.claude/skills</code>, проєктні — у <code>.claude/skills</code> і їздять разом з репо. Slash-команди злили зі skills: <code>/name</code> запускає будь-що з них, а <code>disable-model-invocation: true</code> забороняє Claude запускати skill самому.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-creating-your-first-skill">2. Creating your first skill</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/creating-your-first-skill">Першоджерело</a></p>
+<p>Приклад — skill, що пише опис PR:</p>
+<pre class="sketch-src">flow
+mkdir ~/.claude/skills/pr-description
+SKILL.md: name + description
+Тіло: git diff main...HEAD
+!Розділи What, Why, Changes</pre>
+<p>На старті вантажаться лише назви й описи. Якщо папка skills з’явилась посеред сесії — <code>/reload-skills</code>. Тестувати на закомічених змінах, бо <code>git diff main...HEAD</code> бачить лише їх.</p>
+<p>Якщо імена збігаються, перемагає Enterprise, потім особистий, потім проєктний.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-configuration-and-multi-file-skills">3. Configuration and multi-file skills</h3>
+<p>10 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/configuration-and-multi-file-skills">Першоджерело</a></p>
+<p>У Claude Code усі поля шапки необов’язкові, але <code>description</code> варто писати завжди. Для завантаження в Claude.ai чи API <code>name</code> обов’язковий (малі літери, цифри, дефіси, до 64 символів), а <code>description</code> — до 1024 символів.</p>
+<p>Корисні поля: <code>allowed-tools</code> (наперед дозволені інструменти, поки skill активний; можна звузити до <code>Bash(git status *)</code>), <code>disallowed-tools</code>, <code>model</code>.</p>
+<p><code>SKILL.md</code> — до 500 рядків. Довідки, скрипти й шаблони — окремими файлами, які Claude відкриває лише за потреби. Скрипти краще <strong>запускати</strong>, а не читати: тоді в контекст іде лише результат.</p>
+<ul>
+<li><strong>Перевірка</strong> · <code>allowed-tools</code> не обмежує інші інструменти, а лише знімає питання для перелічених. Обмеження — це <code>disallowed-tools</code>.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-skills-vs-other-claude-code-features">4. Skills vs. other Claude Code features</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/skills-vs-other-claude-code-features">Першоджерело</a></p>
+<p>П’ять механізмів, кожен для свого:</p>
+<pre class="sketch-src">hub
+!Claude Code
+CLAUDE.md: стандарти завжди
+Skills: знання на запит
+Subagents: окремий контекст
+Hooks: реакція на події
+MCP: зовнішні системи</pre>
+<p>Головна різниця skill і subagent: skill додає знання в поточну розмову, subagent працює окремо й повертає підсумок.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-sharing-skills">5. Sharing skills</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/sharing-skills">Першоджерело</a></p>
+<p>Три шляхи: закомітити <code>.claude/skills</code> у git; упакувати в plugin і роздавати через marketplace; для компанії — managed settings, які перекривають особисті й проєктні skills.</p>
+<p>Підступний момент: subagents <strong>не успадковують</strong> skills, які викликав головний агент. Власному subagent їх треба перелічити в полі <code>skills</code>. Вбудовані Explore і Plan skills не вантажать.</p>
+<ul>
+<li><strong>Застосування</strong> · Коли робитиму Reviewer’а, який має перевіряти міграції, skill перевірки треба явно вписати йому в <code>skills</code>, інакше він про нього не знатиме.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-troubleshooting-skills">6. Troubleshooting skills</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/troubleshooting-skills">Першоджерело</a></p>
+<p>Першим ділом — <code>claude plugin validate .claude/skills</code>: ловить зламану шапку.</p>
+<table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Що робити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Не спрацьовує</td>
+<td>дописати в опис фрази, якими реально просять</td>
+</tr>
+<tr>
+<td>Не вантажиться</td>
+<td><code>SKILL.md</code> має лежати в папці з іменем skill; <code>claude --debug</code></td>
+</tr>
+<tr>
+<td>Спрацьовує не той</td>
+<td>зробити описи помітно різними</td>
+</tr>
+<tr>
+<td>Перекритий іншим</td>
+<td>перейменувати свій</td>
+</tr>
+<tr>
+<td>Падає при запуску</td>
+<td>залежності в описі, <code>chmod +x</code>, прямі слеші в шляхах</td>
+</tr>
+</tbody>
+</table><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-agent-skills.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#lessons" data-astro-cid-iyxugrip>Lessons</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-are-skills" data-astro-cid-iyxugrip>1. What are skills?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-creating-your-first-skill" data-astro-cid-iyxugrip>2. Creating your first skill</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-configuration-and-multi-file-skills" data-astro-cid-iyxugrip>3. Configuration and multi-file skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-skills-vs-other-claude-code-features" data-astro-cid-iyxugrip>4. Skills vs. other Claude Code features</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-sharing-skills" data-astro-cid-iyxugrip>5. Sharing skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-troubleshooting-skills" data-astro-cid-iyxugrip>6. Troubleshooting skills</a></li></ul></nav></template><template data-body="en" data-title="Introduction to agent skills" data-astro-cid-iyxugrip><h1 id="introduction-to-agent-skills">Introduction to agent skills</h1>
+<p>6 lessons · 60 min per catalog · no official quiz · no badge
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills">Course page</a></p>
+<p>A skill is a folder with instructions that Claude picks up on its own when a request matches the description. The course shows how to write them, configure them, share them, and fix them when they don’t fire.</p>
+<p>The most useful rule from the course: if you’re explaining something to the agent a second time, it’s a skill nobody has written yet.</p>
+<h2 id="lessons">Lessons</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-are-skills">1. What are skills?</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/what-are-skills">Source</a></p>
+<p>Every skill is a <code>SKILL.md</code> with <code>name</code> and <code>description</code> in its header. Claude compares the request with the descriptions and loads the full text only of the skill that matched.</p>
+<pre class="sketch-src">compare
+CLAUDE.md | loaded into every conversation; general rules
+!Skill | loaded when needed; a specific procedure</pre>
+<p>Personal skills go in <code>~/.claude/skills</code>, project ones in <code>.claude/skills</code> and travel with the repo. Slash commands were merged into skills: <code>/name</code> runs either, and <code>disable-model-invocation: true</code> stops Claude from running a skill on its own.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-creating-your-first-skill">2. Creating your first skill</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/creating-your-first-skill">Source</a></p>
+<p>The example is a skill that writes a PR description:</p>
+<pre class="sketch-src">flow
+mkdir ~/.claude/skills/pr-description
+SKILL.md: name + description
+Body: git diff main...HEAD
+!What, Why, Changes sections</pre>
+<p>Only names and descriptions load at startup. If the skills folder appears mid-session, run <code>/reload-skills</code>. Test on committed changes, because <code>git diff main...HEAD</code> sees only those.</p>
+<p>If names collide, Enterprise wins, then personal, then project.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-configuration-and-multi-file-skills">3. Configuration and multi-file skills</h3>
+<p>10 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/configuration-and-multi-file-skills">Source</a></p>
+<p>In Claude Code every header field is optional, but always write a <code>description</code>. For uploads to Claude.ai or the API, <code>name</code> is required (lowercase, digits, hyphens, up to 64 characters) and <code>description</code> is capped at 1,024 characters.</p>
+<p>Useful fields: <code>allowed-tools</code> (tools pre-approved while the skill is active; can be narrowed to <code>Bash(git status *)</code>), <code>disallowed-tools</code>, <code>model</code>.</p>
+<p><code>SKILL.md</code> up to 500 lines. References, scripts and templates go in separate files that Claude opens only when needed. Scripts are better <strong>run</strong> than read: then only the result enters the context.</p>
+<ul>
+<li><strong>Check</strong> · <code>allowed-tools</code> doesn’t restrict other tools; it only removes the prompt for the listed ones. Restriction is <code>disallowed-tools</code>.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-skills-vs-other-claude-code-features">4. Skills vs. other Claude Code features</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/skills-vs-other-claude-code-features">Source</a></p>
+<p>Five mechanisms, each for its own job:</p>
+<pre class="sketch-src">hub
+!Claude Code
+CLAUDE.md: standards, always
+Skills: knowledge on request
+Subagents: separate context
+Hooks: reacting to events
+MCP: external systems</pre>
+<p>The key difference between a skill and a subagent: a skill adds knowledge to the current conversation, a subagent works separately and returns a summary.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-sharing-skills">5. Sharing skills</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/sharing-skills">Source</a></p>
+<p>Three routes: commit <code>.claude/skills</code> to git; package them in a plugin and distribute through a marketplace; for a company, managed settings that override personal and project skills.</p>
+<p>A tricky bit: subagents <strong>don’t inherit</strong> skills the main agent invoked. A custom subagent needs them listed in its <code>skills</code> field. The built-in Explore and Plan don’t load skills.</p>
+<ul>
+<li><strong>Application</strong> · When I build a Reviewer that should check migrations, the migration-check skill has to be written into its <code>skills</code> explicitly, or it won’t know about it.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-troubleshooting-skills">6. Troubleshooting skills</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/troubleshooting-skills">Source</a></p>
+<p>First thing: <code>claude plugin validate .claude/skills</code> — it catches a broken header.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doesn’t fire</td>
+<td>add the phrases people actually use to the description</td>
+</tr>
+<tr>
+<td>Doesn’t load</td>
+<td><code>SKILL.md</code> must sit in a folder named after the skill; <code>claude --debug</code></td>
+</tr>
+<tr>
+<td>The wrong one fires</td>
+<td>make the descriptions clearly different</td>
+</tr>
+<tr>
+<td>Overridden by another</td>
+<td>rename yours</td>
+</tr>
+<tr>
+<td>Fails at runtime</td>
+<td>dependencies in the description, <code>chmod +x</code>, forward slashes in paths</td>
+</tr>
+</tbody>
+</table><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-agent-skills.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#lessons" data-astro-cid-iyxugrip>Lessons</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-are-skills" data-astro-cid-iyxugrip>1. What are skills?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-creating-your-first-skill" data-astro-cid-iyxugrip>2. Creating your first skill</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-configuration-and-multi-file-skills" data-astro-cid-iyxugrip>3. Configuration and multi-file skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-skills-vs-other-claude-code-features" data-astro-cid-iyxugrip>4. Skills vs. other Claude Code features</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-sharing-skills" data-astro-cid-iyxugrip>5. Sharing skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-troubleshooting-skills" data-astro-cid-iyxugrip>6. Troubleshooting skills</a></li></ul></nav></template><template data-body="ru" data-title="Introduction to agent skills" data-astro-cid-iyxugrip><h1 id="introduction-to-agent-skills">Introduction to agent skills</h1>
+<p>6 уроков · 60 мин по каталогу · без официального quiz · без бейджа
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills">Страница курса</a></p>
+<p>Skill — папка с инструкцией, которую Claude подхватывает сам, когда запрос подходит под описание. Курс показывает, как их писать, настраивать, делиться и чинить, когда они не срабатывают.</p>
+<p>Самое полезное правило из курса: если ты объясняешь что-то агенту второй раз — это skill, который ещё не написали.</p>
+<h2 id="lessons">Lessons</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-are-skills">1. What are skills?</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/what-are-skills">Первоисточник</a></p>
+<p>Каждый skill — <code>SKILL.md</code> с <code>name</code> и <code>description</code> в шапке. Claude сравнивает запрос с описаниями и грузит полный текст только того skill, который подошёл.</p>
+<pre class="sketch-src">compare
+CLAUDE.md | грузится в каждый разговор; общие правила
+!Skill | грузится при необходимости; конкретная процедура</pre>
+<p>Личные skills — в <code>~/.claude/skills</code>, проектные — в <code>.claude/skills</code> и ездят вместе с репо. Slash-команды слили со skills: <code>/name</code> запускает любое из них, а <code>disable-model-invocation: true</code> запрещает Claude запускать skill самому.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-creating-your-first-skill">2. Creating your first skill</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/creating-your-first-skill">Первоисточник</a></p>
+<p>Пример — skill, который пишет описание PR:</p>
+<pre class="sketch-src">flow
+mkdir ~/.claude/skills/pr-description
+SKILL.md: name + description
+Тело: git diff main...HEAD
+!Разделы What, Why, Changes</pre>
+<p>На старте грузятся только названия и описания. Если папка skills появилась посреди сессии — <code>/reload-skills</code>. Тестировать на закоммиченных изменениях, потому что <code>git diff main...HEAD</code> видит только их.</p>
+<p>Если имена совпадают, побеждает Enterprise, потом личный, потом проектный.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-configuration-and-multi-file-skills">3. Configuration and multi-file skills</h3>
+<p>10 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/configuration-and-multi-file-skills">Первоисточник</a></p>
+<p>В Claude Code все поля шапки необязательны, но <code>description</code> стоит писать всегда. Для загрузки в Claude.ai или API <code>name</code> обязателен (строчные буквы, цифры, дефисы, до 64 символов), а <code>description</code> — до 1024 символов.</p>
+<p>Полезные поля: <code>allowed-tools</code> (заранее разрешённые инструменты, пока skill активен; можно сузить до <code>Bash(git status *)</code>), <code>disallowed-tools</code>, <code>model</code>.</p>
+<p><code>SKILL.md</code> — до 500 строк. Справки, скрипты и шаблоны — отдельными файлами, которые Claude открывает только при необходимости. Скрипты лучше <strong>запускать</strong>, а не читать: тогда в контекст идёт только результат.</p>
+<ul>
+<li><strong>Проверка</strong> · <code>allowed-tools</code> не ограничивает другие инструменты, а только снимает вопрос для перечисленных. Ограничение — это <code>disallowed-tools</code>.</li>
+</ul>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-skills-vs-other-claude-code-features">4. Skills vs. other Claude Code features</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/skills-vs-other-claude-code-features">Первоисточник</a></p>
+<p>Пять механизмов, каждый для своего:</p>
+<pre class="sketch-src">hub
+!Claude Code
+CLAUDE.md: стандарты всегда
+Skills: знания по запросу
+Subagents: отдельный контекст
+Hooks: реакция на события
+MCP: внешние системы</pre>
+<p>Главная разница skill и subagent: skill добавляет знания в текущий разговор, subagent работает отдельно и возвращает итог.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-sharing-skills">5. Sharing skills</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/sharing-skills">Первоисточник</a></p>
+<p>Три пути: закоммитить <code>.claude/skills</code> в git; упаковать в plugin и раздавать через marketplace; для компании — managed settings, которые перекрывают личные и проектные skills.</p>
+<p>Коварный момент: subagents <strong>не наследуют</strong> skills, которые вызвал главный агент. Собственному subagent их нужно перечислить в поле <code>skills</code>. Встроенные Explore и Plan skills не грузят.</p>
+<ul>
+<li><strong>Применение</strong> · Когда буду делать Reviewer’а, который должен проверять миграции, skill проверки нужно явно вписать ему в <code>skills</code>, иначе он о нём не узнает.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-troubleshooting-skills">6. Troubleshooting skills</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/introduction-to-agent-skills/troubleshooting-skills">Первоисточник</a></p>
+<p>Первым делом — <code>claude plugin validate .claude/skills</code>: ловит сломанную шапку.</p>
+<table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Не срабатывает</td>
+<td>дописать в описание фразы, которыми реально просят</td>
+</tr>
+<tr>
+<td>Не грузится</td>
+<td><code>SKILL.md</code> должен лежать в папке с именем skill; <code>claude --debug</code></td>
+</tr>
+<tr>
+<td>Срабатывает не тот</td>
+<td>сделать описания заметно разными</td>
+</tr>
+<tr>
+<td>Перекрыт другим</td>
+<td>переименовать свой</td>
+</tr>
+<tr>
+<td>Падает при запуске</td>
+<td>зависимости в описании, <code>chmod +x</code>, прямые слеши в путях</td>
+</tr>
+</tbody>
+</table><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/introduction-to-agent-skills.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#lessons" data-astro-cid-iyxugrip>Lessons</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-are-skills" data-astro-cid-iyxugrip>1. What are skills?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-creating-your-first-skill" data-astro-cid-iyxugrip>2. Creating your first skill</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-configuration-and-multi-file-skills" data-astro-cid-iyxugrip>3. Configuration and multi-file skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-skills-vs-other-claude-code-features" data-astro-cid-iyxugrip>4. Skills vs. other Claude Code features</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-sharing-skills" data-astro-cid-iyxugrip>5. Sharing skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-troubleshooting-skills" data-astro-cid-iyxugrip>6. Troubleshooting skills</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

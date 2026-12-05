@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Implementation Roadmap</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / architecture</p></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="implementation-roadmap">Implementation Roadmap</h1>
+<p>Версія 1.0.0 · 2026-11-22 · проєктна рекомендація</p>
+<p>Сім етапів, кожен закінчується перевірюваною умовою. Головне: запис у зовнішні системи з’являється лише на шостому етапі, коли все до нього вже виміряно.</p>
+<pre class="sketch-src">flow
+1 Baseline
+2 Runtime
+3 Read-only пілот
+4 RAG
+5 Делегування
+!6 Схвалений запис
+7 Нові процеси</pre>
+<table>
+<thead>
+<tr>
+<th>Етап</th>
+<th>Результат</th>
+<th>Власник</th>
+<th>Умова завершення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Baseline та fixtures</td>
+<td>Мета, 20 знеособлених кейсів з доказами, ручний baseline</td>
+<td>Product owner</td>
+<td>Людина підтвердила очікувані результати</td>
+</tr>
+<tr>
+<td>2. Runtime</td>
+<td>Task/Step, outbox, leases, gateway, облік бюджету, traces</td>
+<td>Backend lead</td>
+<td>Проходять перевірки на збій і повтор, чужий tenant і бюджет</td>
+</tr>
+<tr>
+<td>3. Read-only пілот</td>
+<td>Адаптери GitHub/CI, звіт готовності релізу, докази, React UI</td>
+<td>Інтеграція + продукт</td>
+<td>Пороги PRD виконані на історичних релізах</td>
+</tr>
+<tr>
+<td>4. RAG</td>
+<td>Версіонований індекс, пошук з ACL, показ джерел</td>
+<td>Власник знань</td>
+<td>Точні посилання, пошук за aliases, тести відкликання доступу</td>
+</tr>
+<tr>
+<td>5. Вибіркове делегування</td>
+<td>Паралельні читачі або Reviewer за заданими правилами</td>
+<td>Maintainer Orchestrator</td>
+<td>A/B проти одного агента за якістю, ціною й затримкою</td>
+</tr>
+<tr>
+<td>6. Схвалений запис</td>
+<td>Перший workflow чернетки PR у тестовому середовищі</td>
+<td>Maintainer</td>
+<td>Перевірені approval digest, повтор і звірка</td>
+</tr>
+<tr>
+<td>7. Наступні процеси</td>
+<td>Другий workflow і поступове розгортання</td>
+<td>Product owner</td>
+<td>Є власник, SLO, rollback, критерії перевірки</td>
+</tr>
+</tbody>
+</table>
+<p>Для першого спринту вистачить етапів 1–2 і одного наскрізного mock. Сховища й engine — після вимірів; старт — PostgreSQL і worker на Python. Продакшн-сервіс цей документ не реалізує.</p>
+<p>Джерела · <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Effective agents</a></p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/architecture/Implementation-Roadmap.md</code></p></article></div><template data-body="uk" data-title="Implementation Roadmap" data-astro-cid-iyxugrip><h1 id="implementation-roadmap">Implementation Roadmap</h1>
+<p>Версія 1.0.0 · 2026-11-22 · проєктна рекомендація</p>
+<p>Сім етапів, кожен закінчується перевірюваною умовою. Головне: запис у зовнішні системи з’являється лише на шостому етапі, коли все до нього вже виміряно.</p>
+<pre class="sketch-src">flow
+1 Baseline
+2 Runtime
+3 Read-only пілот
+4 RAG
+5 Делегування
+!6 Схвалений запис
+7 Нові процеси</pre>
+<table>
+<thead>
+<tr>
+<th>Етап</th>
+<th>Результат</th>
+<th>Власник</th>
+<th>Умова завершення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Baseline та fixtures</td>
+<td>Мета, 20 знеособлених кейсів з доказами, ручний baseline</td>
+<td>Product owner</td>
+<td>Людина підтвердила очікувані результати</td>
+</tr>
+<tr>
+<td>2. Runtime</td>
+<td>Task/Step, outbox, leases, gateway, облік бюджету, traces</td>
+<td>Backend lead</td>
+<td>Проходять перевірки на збій і повтор, чужий tenant і бюджет</td>
+</tr>
+<tr>
+<td>3. Read-only пілот</td>
+<td>Адаптери GitHub/CI, звіт готовності релізу, докази, React UI</td>
+<td>Інтеграція + продукт</td>
+<td>Пороги PRD виконані на історичних релізах</td>
+</tr>
+<tr>
+<td>4. RAG</td>
+<td>Версіонований індекс, пошук з ACL, показ джерел</td>
+<td>Власник знань</td>
+<td>Точні посилання, пошук за aliases, тести відкликання доступу</td>
+</tr>
+<tr>
+<td>5. Вибіркове делегування</td>
+<td>Паралельні читачі або Reviewer за заданими правилами</td>
+<td>Maintainer Orchestrator</td>
+<td>A/B проти одного агента за якістю, ціною й затримкою</td>
+</tr>
+<tr>
+<td>6. Схвалений запис</td>
+<td>Перший workflow чернетки PR у тестовому середовищі</td>
+<td>Maintainer</td>
+<td>Перевірені approval digest, повтор і звірка</td>
+</tr>
+<tr>
+<td>7. Наступні процеси</td>
+<td>Другий workflow і поступове розгортання</td>
+<td>Product owner</td>
+<td>Є власник, SLO, rollback, критерії перевірки</td>
+</tr>
+</tbody>
+</table>
+<p>Для першого спринту вистачить етапів 1–2 і одного наскрізного mock. Сховища й engine — після вимірів; старт — PostgreSQL і worker на Python. Продакшн-сервіс цей документ не реалізує.</p>
+<p>Джерела · <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Effective agents</a></p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/architecture/Implementation-Roadmap.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / architecture</p></template><template data-body="en" data-title="Implementation Roadmap" data-astro-cid-iyxugrip><h1 id="implementation-roadmap">Implementation Roadmap</h1>
+<p>Version 1.0.0 · 2026-11-22 · design proposal</p>
+<p>Seven stages, each ending with a checkable condition. The key point: writes to external systems only appear at stage six, once everything before it has been measured.</p>
+<pre class="sketch-src">flow
+1 Baseline
+2 Runtime
+3 Read-only pilot
+4 RAG
+5 Delegation
+!6 Approved writes
+7 New processes</pre>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Result</th>
+<th>Owner</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Baseline and fixtures</td>
+<td>Goal, 20 de-identified cases with evidence, a manual baseline</td>
+<td>Product owner</td>
+<td>A person confirmed the expected results</td>
+</tr>
+<tr>
+<td>2. Runtime</td>
+<td>Task/Step, outbox, leases, gateway, budget ledger, traces</td>
+<td>Backend lead</td>
+<td>Crash/retry, cross-tenant and budget checks pass</td>
+</tr>
+<tr>
+<td>3. Read-only pilot</td>
+<td>GitHub/CI adapters, release-readiness report, evidence, React UI</td>
+<td>Integration + product</td>
+<td>PRD thresholds met on historical releases</td>
+</tr>
+<tr>
+<td>4. RAG</td>
+<td>Versioned index, ACL-aware search, showing sources</td>
+<td>Knowledge owner</td>
+<td>Exact links, alias search, access-revocation tests</td>
+</tr>
+<tr>
+<td>5. Selective delegation</td>
+<td>Parallel readers or a Reviewer under set rules</td>
+<td>Orchestrator maintainer</td>
+<td>A/B against a single agent on quality, cost and latency</td>
+</tr>
+<tr>
+<td>6. Approved writes</td>
+<td>First workflow for a draft PR in a test environment</td>
+<td>Maintainer</td>
+<td>Approval digest, replay and reconciliation verified</td>
+</tr>
+<tr>
+<td>7. Next processes</td>
+<td>A second workflow and gradual rollout</td>
+<td>Product owner</td>
+<td>There’s an owner, SLO, rollback, check criteria</td>
+</tr>
+</tbody>
+</table>
+<p>For the first sprint, stages 1–2 and one end-to-end mock are enough. Storage and engine choices come after measurements; the starting point is PostgreSQL and a Python worker. This document doesn’t implement a production service.</p>
+<p>Sources · <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Effective agents</a></p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/architecture/Implementation-Roadmap.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / architecture</p></template><template data-body="ru" data-title="Implementation Roadmap" data-astro-cid-iyxugrip><h1 id="implementation-roadmap">Implementation Roadmap</h1>
+<p>Версия 1.0.0 · 2026-11-22 · проектная рекомендация</p>
+<p>Семь этапов, каждый заканчивается проверяемым условием. Главное: запись во внешние системы появляется только на шестом этапе, когда всё до него уже измерено.</p>
+<pre class="sketch-src">flow
+1 Baseline
+2 Runtime
+3 Read-only пилот
+4 RAG
+5 Делегирование
+!6 Одобренная запись
+7 Новые процессы</pre>
+<table>
+<thead>
+<tr>
+<th>Этап</th>
+<th>Результат</th>
+<th>Владелец</th>
+<th>Условие завершения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Baseline и fixtures</td>
+<td>Цель, 20 обезличенных кейсов с доказательствами, ручной baseline</td>
+<td>Product owner</td>
+<td>Человек подтвердил ожидаемые результаты</td>
+</tr>
+<tr>
+<td>2. Runtime</td>
+<td>Task/Step, outbox, leases, gateway, учёт бюджета, traces</td>
+<td>Backend lead</td>
+<td>Проходят проверки на сбой и повтор, чужой tenant и бюджет</td>
+</tr>
+<tr>
+<td>3. Read-only пилот</td>
+<td>Адаптеры GitHub/CI, отчёт готовности релиза, доказательства, React UI</td>
+<td>Интеграция + продукт</td>
+<td>Пороги PRD выполнены на исторических релизах</td>
+</tr>
+<tr>
+<td>4. RAG</td>
+<td>Версионированный индекс, поиск с ACL, показ источников</td>
+<td>Владелец знаний</td>
+<td>Точные ссылки, поиск по aliases, тесты отзыва доступа</td>
+</tr>
+<tr>
+<td>5. Выборочное делегирование</td>
+<td>Параллельные читатели или Reviewer по заданным правилам</td>
+<td>Maintainer Orchestrator</td>
+<td>A/B против одного агента по качеству, цене и задержке</td>
+</tr>
+<tr>
+<td>6. Одобренная запись</td>
+<td>Первый workflow черновика PR в тестовой среде</td>
+<td>Maintainer</td>
+<td>Проверены approval digest, повтор и сверка</td>
+</tr>
+<tr>
+<td>7. Следующие процессы</td>
+<td>Второй workflow и постепенное развёртывание</td>
+<td>Product owner</td>
+<td>Есть владелец, SLO, rollback, критерии проверки</td>
+</tr>
+</tbody>
+</table>
+<p>Для первого спринта хватит этапов 1–2 и одного сквозного mock. Хранилища и engine — после замеров; старт — PostgreSQL и worker на Python. Продакшн-сервис этот документ не реализует.</p>
+<p>Источники · <a href="/atlas/notes/claude-academy/courses/ai-native-sdlc-playbook">AI-native SDLC</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Effective agents</a></p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/architecture/Implementation-Roadmap.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / architecture</p></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

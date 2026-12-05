@@ -1,0 +1,863 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>The AI-native SDLC playbook</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#introduction" data-astro-cid-iyxugrip>Introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-changes-and-where-to-start" data-astro-cid-iyxugrip>1. What changes and where to start</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-1-plan" data-astro-cid-iyxugrip>Stage 1: Plan</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-capture-as-intentmd" data-astro-cid-iyxugrip>2. Capture as intent.md</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-2-design" data-astro-cid-iyxugrip>Stage 2: Design</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-requirements-and-design" data-astro-cid-iyxugrip>3. Requirements and design</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-3-build" data-astro-cid-iyxugrip>Stage 3: Build</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-claude-code-plan-mode-as-the-default-starting-point" data-astro-cid-iyxugrip>4. Claude Code plan mode as the default starting point</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-the-claudemd" data-astro-cid-iyxugrip>5. The CLAUDE.md</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-skills-as-institutional-knowledge" data-astro-cid-iyxugrip>6. Skills as institutional knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-parallel-sessions-and-subagents" data-astro-cid-iyxugrip>7. Parallel sessions and subagents</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-4-test" data-astro-cid-iyxugrip>Stage 4: Test</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-give-claude-a-feedback-loop" data-astro-cid-iyxugrip>8. Give Claude a feedback loop</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-continuous-evals-in-ci" data-astro-cid-iyxugrip>9. Continuous evals in CI</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-5-deploy" data-astro-cid-iyxugrip>Stage 5: Deploy</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-ai-in-the-pr-review-loop" data-astro-cid-iyxugrip>10. AI in the PR review loop</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-hooks-as-approval-gates" data-astro-cid-iyxugrip>11. Hooks as approval gates</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-cicd-integration-and-deployment" data-astro-cid-iyxugrip>12. CI/CD integration and deployment</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-6-maintain" data-astro-cid-iyxugrip>Stage 6: Maintain</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-closing-the-loop-on-metrics" data-astro-cid-iyxugrip>13. Closing the loop on metrics</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#closing" data-astro-cid-iyxugrip>Closing</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-closing-thoughts-and-resources" data-astro-cid-iyxugrip>14. Closing thoughts and resources</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="the-ai-native-sdlc-playbook">The AI-native SDLC playbook</h1>
+<p>14 уроків · 90 хв за каталогом · без офіційного quiz · без бейджа
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">Сторінка курсу</a></p>
+<p>AI вже пише код швидко, а процеси навколо коду лишились старими. Цей playbook проходить усі шість етапів розробки і для кожного показує, що змінюється, коли поруч працює Claude. Усі уроки йдуть на одному прикладі: страхова компанія робить для клієнтів сторінку статусу страхових справ.</p>
+<pre class="sketch-src">flow
+Plan
+Design
+Build
+Test
+Deploy
+Maintain
+# шість етапів, дванадцять «plays»</pre>
+<p>Через увесь курс проходить ланцюжок файлів у git: кожен етап лишає документ, з якого починає наступний.</p>
+<pre class="sketch-src">flow
+intent.md
+spec.md
+plan.md
+!код + тести
+PR</pre>
+<p>Для мене це найкорисніший курс з усієї академії: конкретні файли, команди і метрики, а не загальні поради.</p>
+<h2 id="introduction">Introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-changes-and-where-to-start">1. What changes and where to start</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction">Першоджерело</a></p>
+<p>Кожен із 12 plays має однакову будову: що змінюється, з чого почати, кроки, контроль, як міряти.</p>
+<p>Шість plays не потребують нічого попереднього: intent, plan mode, CLAUDE.md, skills, feedback loop і hooks. Якщо не знаєш, з чого почати, — починай з CLAUDE.md. Для нього потрібні тільки репозиторій, Claude Code і один інженер, який знає код.</p>
+<p>Два терміни, які знадобляться далі: <strong>intent.md</strong> — короткий файл у git про те, що хочемо, навіщо і з якими обмеженнями; <strong>control band</strong> — коридор навколо звичного значення метрики на проді.</p>
+<ul>
+<li><strong>Перевірка</strong> · Не вмикай усе одразу. Якщо змінити п’ять етапів за раз, потім не зрозуміло, що саме допомогло. Один play, заміри до і після.</li>
+</ul>
+<h2 id="stage-1-plan">Stage 1: Plan</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-capture-as-intentmd">2. Capture as intent.md</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent">Першоджерело</a></p>
+<p>Ідея, тікет чи алерт перетворюються на intent.md за одну розмову з Claude.</p>
+<pre class="sketch-src">flow
+Ідея, тікет або алерт
+Розмова з Claude: хто, що, обмеження
+!intent.md за шаблоном
+Product owner править
+Коміт у git</pre>
+<p>Шаблон: проблема, бажаний результат, кого і які системи це зачіпає, обмеження, відкриті питання. Для одного продукту найпростіше тримати папку <code>intent/</code> у його репозиторії. Люди без git можуть комітити через GitHub-конектор Claude.</p>
+<p>У прикладі зі страховою оператори витрачають приблизно третину часу дзвінків на питання «а який статус моєї справи?».</p>
+<p>Метрика: скільки часу від першої розмови до закоміченого intent.md. Курс обіцяє: з тижнів до годин.</p>
+<ul>
+<li><strong>Застосування</strong> · Почну класти intent.md у папку кожної нової фічі. Навіть якщо читатиму його тільки я, це дешевше, ніж згадувати через місяць, навіщо я це робив.</li>
+</ul>
+<h2 id="stage-2-design">Stage 2: Design</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-requirements-and-design">3. Requirements and design</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design">Першоджерело</a></p>
+<p>Із затвердженого intent.md Claude за одну сесію робить spec.md: вимоги і дизайн разом. Обмеження компанії (безпека, бренд, compliance, UX) записані як skills, і Claude їх дотримується.</p>
+<p>Найцінніше в прикладі — не вимоги, а те, що Claude <strong>позначив як проблеми</strong>:</p>
+<pre class="sketch-src">hub
+!spec.md
+Вимоги R1–R4
+Дизайн: endpoint за JWT
+Два skills суперечать один одному
+Ліміт 50 rps не перевірений</pre>
+<p>Product owner перевіряє spec, але не пише його.</p>
+<ul>
+<li><strong>Перевірка</strong> · Вимога, яку згенерував Claude і ніхто не підписав, — ще не вимога. Кожна R має мати людину, яка її прийняла.</li>
+</ul>
+<h2 id="stage-3-build">Stage 3: Build</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-claude-code-plan-mode-as-the-default-starting-point">4. Claude Code plan mode as the default starting point</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode">Першоджерело</a></p>
+<p>У plan mode Claude читає код, але нічого не змінює. Йому дають spec і разом доводять план: які файли, в якому порядку, якими тестами довести, що працює. Затверджений план комітять як plan.md.</p>
+<p>Критерій хорошого плану: людина, яка не бачила розмови, може реалізувати все тільки з нього.</p>
+<p>Якщо реалізація відходить від плану, plan.md оновлюють у тому самому коміті. Це може контролювати hook.</p>
+<pre class="sketch-src">ladder
+Plan mode: читає, не пише
+Пише після затвердження плану
+!Auto mode для рутини з guardrails
+# auto mode — тільки коли вже є CLAUDE.md, skills, hooks і тести</pre>
+<p>Для старих систем на кшталт Jira курс дає три варіанти «джерела правди». Почати радять з найпростішого: записи просто посилаються один на одного.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-the-claudemd">5. The CLAUDE.md</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/claude-md">Першоджерело</a></p>
+<p>CLAUDE.md — це те, що треба знати новенькому в перший день. Claude читає його повністю на кожній сесії, тому — не більше сторінки.</p>
+<pre class="sketch-src">checklist
+Команди: build, test, lint
+Головні домовленості коду
+Як влаштована архітектура
+!Що Claude постійно робить не так</pre>
+<p>Робоче правило: якщо Claude двічі зробив ту саму помилку, виправлення йде в CLAUDE.md.</p>
+<p>Із прикладу: не логувати тіла запитів (там персональні дані) і не оновлювати залежності, якими володіє платформна команда.</p>
+<p>Починати з <code>/init</code>, а потім безжально різати.</p>
+<ul>
+<li><strong>Перевірка</strong> · Метрика з курсу хороша: скільки разів Claude повторює помилку, яку файл мав би зловити. Якщо повторює — правило написане незрозуміло або загубилось серед інших.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-skills-as-institutional-knowledge">6. Skills as institutional knowledge</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge">Першоджерело</a></p>
+<p>Skill — для знань, які мають застосовуватись <strong>однаково завжди</strong>: політика безпеки, правила API. Це папка з <code>SKILL.md</code>, у шапці якого сказано, коли він вмикається.</p>
+<p>Ключова думка уроку: skill — лише порада. Те, що має виконуватись завжди, страхують кодом.</p>
+<pre class="sketch-src">flow
+Skill: Claude знає правило
+Hook після Edit/Write: скрипт перевіряє
+!Обов'язкова перевірка в PR
+# три шари, бо кожен попередній можна обійти</pre>
+<p>Чому три? Hook спрацьовує на Edit і Write, але не тоді, коли файл переписали командою в shell. Тому той самий скрипт ще й обов’язковий у PR.</p>
+<p>Hook, що знайшов порушення, повертає код 2 з описом — і Claude сам виправляє.</p>
+<ul>
+<li><strong>Застосування</strong> · Перевірку міграцій зроблю skill, а той самий скрипт поставлю в CI, щоб правило трималось навіть тоді, коли skill не спрацював.</li>
+</ul>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-parallel-sessions-and-subagents">7. Parallel sessions and subagents</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents">Першоджерело</a></p>
+<p>Дві різні речі:</p>
+<pre class="sketch-src">compare
+Паралельна сесія | окремий Claude Code; свій git worktree; своя велика задача
+!Subagent | помічник усередині сесії; свій контекст і інструменти; повторювана дрібна робота</pre>
+<p>Ділити роботу за планом так, щоб задачі не чіпали одні й ті самі файли. Починати з двох-трьох сесій і додавати, тільки поки встигаєш рев’юїти.</p>
+<p>Приклади subagents: спрощувач коду після основного агента, verifier, що запускає застосунок, дослідник, що не засмічує контекст. У verifier інструкція «нічого не виправляй, тільки звітуй».</p>
+<p>Детальніше про subagents — <a href="/atlas/notes/claude-academy/courses/introduction-to-subagents">Introduction to subagents</a>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Обмеження тут не кількість сесій, а моя швидкість рев’ю. Метрика курсу правильна: скільки змін злито за тиждень <strong>разом</strong> з тим, скільки довелось переробляти.</li>
+</ul>
+<h2 id="stage-4-test">Stage 4: Test</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-give-claude-a-feedback-loop">8. Give Claude a feedback loop</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop">Першоджерело</a></p>
+<p>Дай Claude спосіб самому перевірити роботу, і до тебе прийде вже перевірене.</p>
+<pre class="sketch-src">cycle
+Claude змінює код
+make test
+Бачить помилку
+!Виправляє код, не тест</pre>
+<p>Кроки:</p>
+<ol>
+<li>Усі перевірки в одній команді, яка падає з ненульовим кодом.</li>
+<li>У CLAUDE.md — команди і як виглядає нормальний вивід.</li>
+<li>Ціль вимірювана: «усі тести в test_status.py проходять».</li>
+<li>Для багу спершу падаючий тест, потім виправлення. Редагувати тест заборонено, і це стереже hook.</li>
+<li>Для UI — інструмент скриншотів; два-три кола — нормально.</li>
+</ol>
+<p>Доказ — буквальний вивід команди в PR, а не слова «тести пройшли».</p>
+<ul>
+<li><strong>Перевірка</strong> · Зелені тести не доводять, що зроблено те, що просили. Тести можуть перевіряти не те. Звіряй із spec.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-continuous-evals-in-ci">9. Continuous evals in CI</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci">Першоджерело</a></p>
+<p>Evals тут — заміна старого QA між етапами. Набір проганяється щоразу, коли змінюється налаштування агента: модель, промпт, CLAUDE.md, skills, hooks.</p>
+<pre class="sketch-src">flow
+20–50 реальних задач
+Кожна: промпт + перевірки
+Запуск на зміни і щоночі
+!Зміна проходить, лише якщо pass rate тримається
+Кожен інцидент — новий eval</pre>
+<p>Важлива деталь: не запускати з <code>--bare</code>. Цей прапорець пропускає CLAUDE.md, skills і hooks, а саме їх набір і перевіряє.</p>
+<p>Базове про evals — у <a href="/atlas/notes/claude-academy/courses/introduction-to-evals">Introduction to evals</a>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Якщо в наборі є LLM-judge, він сам може «гуляти». Блокувати merge тільки за його оцінкою ризиковано, поки його не звірили з людськими оцінками.</li>
+</ul>
+<h2 id="stage-5-deploy">Stage 5: Deploy</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-ai-in-the-pr-review-loop">10. AI in the PR review loop</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop">Першоджерело</a></p>
+<p>Claude рев’юїть PR за правилами, а люди думають про намір і ризик. Правила в REVIEW.md: три проходи — баги, безпека, відповідність spec і plan. Дрібниць (nits) — не більше п’яти.</p>
+<p>Сильний приклад з уроку: Claude знайшов, що панель робить запит на кожен рендер, хоча plan.md вимагав кеш. Reviewer, який бачить тільки diff, таке пропустить.</p>
+<pre class="sketch-src">compare
+Claude-reviewer | знаходить і пояснює; виправляє за @claude; не апрувить
+!Людина | code owner; затверджує merge; вирішує про ризик</pre>
+<p>Правила безпеки: апрув бота не рахується, code owners — тільки люди, апруви скидаються на нових комітах, обхід вимкнений.</p>
+<ul>
+<li><strong>Застосування</strong> · Дам reviewer не тільки diff, а й intent і plan. Інакше він ловить стиль, а не те, що зроблено не те.</li>
+</ul>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-hooks-as-approval-gates">11. Hooks as approval gates</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates">Першоджерело</a></p>
+<p>Hook може дозволити, спитати або заблокувати дію. Приклад — release-gate для трьох середовищ:</p>
+<pre class="sketch-src">ladder
+dev: можна
+staging: питає, якщо не з main
+!prod: тільки з тікетом CHG і апрувом</pre>
+<p>Hook стоїть з <code>onFailure: block</code>: якщо сам hook зламався, дія не відбувається.</p>
+<p>Курс чесно називає слабкі місця: змінну <code>GITHUB_REF</code> інженер може підмінити локально, імена серверів — це просто мітки, а скрипт працює з оточенням сесії. Для регульованих компаній є managed settings, і найнадійніше розгортати їх через MDM.</p>
+<ul>
+<li><strong>Перевірка</strong> · Спробую викликати release-інструмент напряму, в обхід звичного шляху. Якщо пройшло — це не gate, а табличка.</li>
+</ul>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-cicd-integration-and-deployment">12. CI/CD integration and deployment</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment">Першоджерело</a></p>
+<p>Claude у pipeline: без діалогу, у пісочниці, з короткоживучими токенами. Деплой відкритий йому як MCP-інструменти: release, status, rollback — окремий сервер на кожне середовище.</p>
+<p>Почати з того, що тільки читає: розібрати, чому впав білд. Потім — дії, але через PR, без пушу в main.</p>
+<p>Принцип: агент може дійти до воріт проду, але не пройти їх.</p>
+<p>У прикладі staging-деплою: реліз, через п’ять хвилин статус, і rollback, якщо 5xx більше 1%. Rollback треба репетирувати найчастіше з усього.</p>
+<ul>
+<li><strong>Перевірка</strong> · Якщо pipeline повторився після timeout, дія може виконатись двічі. Потрібен ключ операції і перевірка стану перед повтором.</li>
+</ul>
+<h2 id="stage-6-maintain">Stage 6: Maintain</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-closing-the-loop-on-metrics">13. Closing the loop on metrics</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics">Першоджерело</a></p>
+<p>На проді Claude працює сам: щось його будить (метрика вийшла за коридор, тікет, повідомлення, розклад), а перевірка впевненості вирішує, продовжувати чи кликати людину.</p>
+<p>Коридор — середнє за 30 днів ± відхилення. Чим далі вийшла метрика, тим більше агенту дозволено:</p>
+<pre class="sketch-src">ladder
+1σ: тільки записати
+2σ: діагностика, лише читання
+!3σ: PR або готовий runbook</pre>
+<p>Цифри з курсу, щоб не панікувати даремно: за 720 вимірів на місяць випадково буде близько чотирьох виходів за 1σ на день і приблизно один за 3σ на місяць. Повільний дрейф ловлять правила Western Electric: чотири з п’яти вище 1σ або вісім поспіль вище середнього.</p>
+<p>Приклад: після релізу 5xx виросли до 1.9% при нормі 0.2%. Агент зробив rollback о 14:02, о 14:04 стара версія вже працювала.</p>
+<ul>
+<li><strong>Перевірка</strong> · Середня кількість токенів ховає дорогий хвіст. Дивитись квантилі, а не середнє.</li>
+</ul>
+<h2 id="closing">Closing</h2>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-closing-thoughts-and-resources">14. Closing thoughts and resources</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-thoughts-and-resources">Першоджерело</a></p>
+<p>Фінал: моделі вже дозволяють змінити весь цикл розробки, але рішення, які потребують судження, лишаються за людьми. Далі — список документації Claude Code приблизно в тому порядку, в якому її впроваджувати: налаштування, дозволи, sandbox, hooks, skills, plugins, MCP, моніторинг.</p>
+<ul>
+<li><strong>Застосування</strong> · Мій наступний крок — feedback loop і CLAUDE.md для SkillForge. Через два тижні подивлюсь, чи менше доводиться переробляти.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/ai-native-sdlc-playbook.md</code></p></article></div><template data-body="uk" data-title="The AI-native SDLC playbook" data-astro-cid-iyxugrip><h1 id="the-ai-native-sdlc-playbook">The AI-native SDLC playbook</h1>
+<p>14 уроків · 90 хв за каталогом · без офіційного quiz · без бейджа
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">Сторінка курсу</a></p>
+<p>AI вже пише код швидко, а процеси навколо коду лишились старими. Цей playbook проходить усі шість етапів розробки і для кожного показує, що змінюється, коли поруч працює Claude. Усі уроки йдуть на одному прикладі: страхова компанія робить для клієнтів сторінку статусу страхових справ.</p>
+<pre class="sketch-src">flow
+Plan
+Design
+Build
+Test
+Deploy
+Maintain
+# шість етапів, дванадцять «plays»</pre>
+<p>Через увесь курс проходить ланцюжок файлів у git: кожен етап лишає документ, з якого починає наступний.</p>
+<pre class="sketch-src">flow
+intent.md
+spec.md
+plan.md
+!код + тести
+PR</pre>
+<p>Для мене це найкорисніший курс з усієї академії: конкретні файли, команди і метрики, а не загальні поради.</p>
+<h2 id="introduction">Introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-changes-and-where-to-start">1. What changes and where to start</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction">Першоджерело</a></p>
+<p>Кожен із 12 plays має однакову будову: що змінюється, з чого почати, кроки, контроль, як міряти.</p>
+<p>Шість plays не потребують нічого попереднього: intent, plan mode, CLAUDE.md, skills, feedback loop і hooks. Якщо не знаєш, з чого почати, — починай з CLAUDE.md. Для нього потрібні тільки репозиторій, Claude Code і один інженер, який знає код.</p>
+<p>Два терміни, які знадобляться далі: <strong>intent.md</strong> — короткий файл у git про те, що хочемо, навіщо і з якими обмеженнями; <strong>control band</strong> — коридор навколо звичного значення метрики на проді.</p>
+<ul>
+<li><strong>Перевірка</strong> · Не вмикай усе одразу. Якщо змінити п’ять етапів за раз, потім не зрозуміло, що саме допомогло. Один play, заміри до і після.</li>
+</ul>
+<h2 id="stage-1-plan">Stage 1: Plan</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-capture-as-intentmd">2. Capture as intent.md</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent">Першоджерело</a></p>
+<p>Ідея, тікет чи алерт перетворюються на intent.md за одну розмову з Claude.</p>
+<pre class="sketch-src">flow
+Ідея, тікет або алерт
+Розмова з Claude: хто, що, обмеження
+!intent.md за шаблоном
+Product owner править
+Коміт у git</pre>
+<p>Шаблон: проблема, бажаний результат, кого і які системи це зачіпає, обмеження, відкриті питання. Для одного продукту найпростіше тримати папку <code>intent/</code> у його репозиторії. Люди без git можуть комітити через GitHub-конектор Claude.</p>
+<p>У прикладі зі страховою оператори витрачають приблизно третину часу дзвінків на питання «а який статус моєї справи?».</p>
+<p>Метрика: скільки часу від першої розмови до закоміченого intent.md. Курс обіцяє: з тижнів до годин.</p>
+<ul>
+<li><strong>Застосування</strong> · Почну класти intent.md у папку кожної нової фічі. Навіть якщо читатиму його тільки я, це дешевше, ніж згадувати через місяць, навіщо я це робив.</li>
+</ul>
+<h2 id="stage-2-design">Stage 2: Design</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-requirements-and-design">3. Requirements and design</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design">Першоджерело</a></p>
+<p>Із затвердженого intent.md Claude за одну сесію робить spec.md: вимоги і дизайн разом. Обмеження компанії (безпека, бренд, compliance, UX) записані як skills, і Claude їх дотримується.</p>
+<p>Найцінніше в прикладі — не вимоги, а те, що Claude <strong>позначив як проблеми</strong>:</p>
+<pre class="sketch-src">hub
+!spec.md
+Вимоги R1–R4
+Дизайн: endpoint за JWT
+Два skills суперечать один одному
+Ліміт 50 rps не перевірений</pre>
+<p>Product owner перевіряє spec, але не пише його.</p>
+<ul>
+<li><strong>Перевірка</strong> · Вимога, яку згенерував Claude і ніхто не підписав, — ще не вимога. Кожна R має мати людину, яка її прийняла.</li>
+</ul>
+<h2 id="stage-3-build">Stage 3: Build</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-claude-code-plan-mode-as-the-default-starting-point">4. Claude Code plan mode as the default starting point</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode">Першоджерело</a></p>
+<p>У plan mode Claude читає код, але нічого не змінює. Йому дають spec і разом доводять план: які файли, в якому порядку, якими тестами довести, що працює. Затверджений план комітять як plan.md.</p>
+<p>Критерій хорошого плану: людина, яка не бачила розмови, може реалізувати все тільки з нього.</p>
+<p>Якщо реалізація відходить від плану, plan.md оновлюють у тому самому коміті. Це може контролювати hook.</p>
+<pre class="sketch-src">ladder
+Plan mode: читає, не пише
+Пише після затвердження плану
+!Auto mode для рутини з guardrails
+# auto mode — тільки коли вже є CLAUDE.md, skills, hooks і тести</pre>
+<p>Для старих систем на кшталт Jira курс дає три варіанти «джерела правди». Почати радять з найпростішого: записи просто посилаються один на одного.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-the-claudemd">5. The CLAUDE.md</h3>
+<p>3 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/claude-md">Першоджерело</a></p>
+<p>CLAUDE.md — це те, що треба знати новенькому в перший день. Claude читає його повністю на кожній сесії, тому — не більше сторінки.</p>
+<pre class="sketch-src">checklist
+Команди: build, test, lint
+Головні домовленості коду
+Як влаштована архітектура
+!Що Claude постійно робить не так</pre>
+<p>Робоче правило: якщо Claude двічі зробив ту саму помилку, виправлення йде в CLAUDE.md.</p>
+<p>Із прикладу: не логувати тіла запитів (там персональні дані) і не оновлювати залежності, якими володіє платформна команда.</p>
+<p>Починати з <code>/init</code>, а потім безжально різати.</p>
+<ul>
+<li><strong>Перевірка</strong> · Метрика з курсу хороша: скільки разів Claude повторює помилку, яку файл мав би зловити. Якщо повторює — правило написане незрозуміло або загубилось серед інших.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-skills-as-institutional-knowledge">6. Skills as institutional knowledge</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge">Першоджерело</a></p>
+<p>Skill — для знань, які мають застосовуватись <strong>однаково завжди</strong>: політика безпеки, правила API. Це папка з <code>SKILL.md</code>, у шапці якого сказано, коли він вмикається.</p>
+<p>Ключова думка уроку: skill — лише порада. Те, що має виконуватись завжди, страхують кодом.</p>
+<pre class="sketch-src">flow
+Skill: Claude знає правило
+Hook після Edit/Write: скрипт перевіряє
+!Обов'язкова перевірка в PR
+# три шари, бо кожен попередній можна обійти</pre>
+<p>Чому три? Hook спрацьовує на Edit і Write, але не тоді, коли файл переписали командою в shell. Тому той самий скрипт ще й обов’язковий у PR.</p>
+<p>Hook, що знайшов порушення, повертає код 2 з описом — і Claude сам виправляє.</p>
+<ul>
+<li><strong>Застосування</strong> · Перевірку міграцій зроблю skill, а той самий скрипт поставлю в CI, щоб правило трималось навіть тоді, коли skill не спрацював.</li>
+</ul>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-parallel-sessions-and-subagents">7. Parallel sessions and subagents</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents">Першоджерело</a></p>
+<p>Дві різні речі:</p>
+<pre class="sketch-src">compare
+Паралельна сесія | окремий Claude Code; свій git worktree; своя велика задача
+!Subagent | помічник усередині сесії; свій контекст і інструменти; повторювана дрібна робота</pre>
+<p>Ділити роботу за планом так, щоб задачі не чіпали одні й ті самі файли. Починати з двох-трьох сесій і додавати, тільки поки встигаєш рев’юїти.</p>
+<p>Приклади subagents: спрощувач коду після основного агента, verifier, що запускає застосунок, дослідник, що не засмічує контекст. У verifier інструкція «нічого не виправляй, тільки звітуй».</p>
+<p>Детальніше про subagents — <a href="/atlas/notes/claude-academy/courses/introduction-to-subagents">Introduction to subagents</a>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Обмеження тут не кількість сесій, а моя швидкість рев’ю. Метрика курсу правильна: скільки змін злито за тиждень <strong>разом</strong> з тим, скільки довелось переробляти.</li>
+</ul>
+<h2 id="stage-4-test">Stage 4: Test</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-give-claude-a-feedback-loop">8. Give Claude a feedback loop</h3>
+<p>4 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop">Першоджерело</a></p>
+<p>Дай Claude спосіб самому перевірити роботу, і до тебе прийде вже перевірене.</p>
+<pre class="sketch-src">cycle
+Claude змінює код
+make test
+Бачить помилку
+!Виправляє код, не тест</pre>
+<p>Кроки:</p>
+<ol>
+<li>Усі перевірки в одній команді, яка падає з ненульовим кодом.</li>
+<li>У CLAUDE.md — команди і як виглядає нормальний вивід.</li>
+<li>Ціль вимірювана: «усі тести в test_status.py проходять».</li>
+<li>Для багу спершу падаючий тест, потім виправлення. Редагувати тест заборонено, і це стереже hook.</li>
+<li>Для UI — інструмент скриншотів; два-три кола — нормально.</li>
+</ol>
+<p>Доказ — буквальний вивід команди в PR, а не слова «тести пройшли».</p>
+<ul>
+<li><strong>Перевірка</strong> · Зелені тести не доводять, що зроблено те, що просили. Тести можуть перевіряти не те. Звіряй із spec.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-continuous-evals-in-ci">9. Continuous evals in CI</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci">Першоджерело</a></p>
+<p>Evals тут — заміна старого QA між етапами. Набір проганяється щоразу, коли змінюється налаштування агента: модель, промпт, CLAUDE.md, skills, hooks.</p>
+<pre class="sketch-src">flow
+20–50 реальних задач
+Кожна: промпт + перевірки
+Запуск на зміни і щоночі
+!Зміна проходить, лише якщо pass rate тримається
+Кожен інцидент — новий eval</pre>
+<p>Важлива деталь: не запускати з <code>--bare</code>. Цей прапорець пропускає CLAUDE.md, skills і hooks, а саме їх набір і перевіряє.</p>
+<p>Базове про evals — у <a href="/atlas/notes/claude-academy/courses/introduction-to-evals">Introduction to evals</a>.</p>
+<ul>
+<li><strong>Перевірка</strong> · Якщо в наборі є LLM-judge, він сам може «гуляти». Блокувати merge тільки за його оцінкою ризиковано, поки його не звірили з людськими оцінками.</li>
+</ul>
+<h2 id="stage-5-deploy">Stage 5: Deploy</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-ai-in-the-pr-review-loop">10. AI in the PR review loop</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop">Першоджерело</a></p>
+<p>Claude рев’юїть PR за правилами, а люди думають про намір і ризик. Правила в REVIEW.md: три проходи — баги, безпека, відповідність spec і plan. Дрібниць (nits) — не більше п’яти.</p>
+<p>Сильний приклад з уроку: Claude знайшов, що панель робить запит на кожен рендер, хоча plan.md вимагав кеш. Reviewer, який бачить тільки diff, таке пропустить.</p>
+<pre class="sketch-src">compare
+Claude-reviewer | знаходить і пояснює; виправляє за @claude; не апрувить
+!Людина | code owner; затверджує merge; вирішує про ризик</pre>
+<p>Правила безпеки: апрув бота не рахується, code owners — тільки люди, апруви скидаються на нових комітах, обхід вимкнений.</p>
+<ul>
+<li><strong>Застосування</strong> · Дам reviewer не тільки diff, а й intent і plan. Інакше він ловить стиль, а не те, що зроблено не те.</li>
+</ul>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-hooks-as-approval-gates">11. Hooks as approval gates</h3>
+<p>15 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates">Першоджерело</a></p>
+<p>Hook може дозволити, спитати або заблокувати дію. Приклад — release-gate для трьох середовищ:</p>
+<pre class="sketch-src">ladder
+dev: можна
+staging: питає, якщо не з main
+!prod: тільки з тікетом CHG і апрувом</pre>
+<p>Hook стоїть з <code>onFailure: block</code>: якщо сам hook зламався, дія не відбувається.</p>
+<p>Курс чесно називає слабкі місця: змінну <code>GITHUB_REF</code> інженер може підмінити локально, імена серверів — це просто мітки, а скрипт працює з оточенням сесії. Для регульованих компаній є managed settings, і найнадійніше розгортати їх через MDM.</p>
+<ul>
+<li><strong>Перевірка</strong> · Спробую викликати release-інструмент напряму, в обхід звичного шляху. Якщо пройшло — це не gate, а табличка.</li>
+</ul>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-cicd-integration-and-deployment">12. CI/CD integration and deployment</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment">Першоджерело</a></p>
+<p>Claude у pipeline: без діалогу, у пісочниці, з короткоживучими токенами. Деплой відкритий йому як MCP-інструменти: release, status, rollback — окремий сервер на кожне середовище.</p>
+<p>Почати з того, що тільки читає: розібрати, чому впав білд. Потім — дії, але через PR, без пушу в main.</p>
+<p>Принцип: агент може дійти до воріт проду, але не пройти їх.</p>
+<p>У прикладі staging-деплою: реліз, через п’ять хвилин статус, і rollback, якщо 5xx більше 1%. Rollback треба репетирувати найчастіше з усього.</p>
+<ul>
+<li><strong>Перевірка</strong> · Якщо pipeline повторився після timeout, дія може виконатись двічі. Потрібен ключ операції і перевірка стану перед повтором.</li>
+</ul>
+<h2 id="stage-6-maintain">Stage 6: Maintain</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-closing-the-loop-on-metrics">13. Closing the loop on metrics</h3>
+<p>9 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics">Першоджерело</a></p>
+<p>На проді Claude працює сам: щось його будить (метрика вийшла за коридор, тікет, повідомлення, розклад), а перевірка впевненості вирішує, продовжувати чи кликати людину.</p>
+<p>Коридор — середнє за 30 днів ± відхилення. Чим далі вийшла метрика, тим більше агенту дозволено:</p>
+<pre class="sketch-src">ladder
+1σ: тільки записати
+2σ: діагностика, лише читання
+!3σ: PR або готовий runbook</pre>
+<p>Цифри з курсу, щоб не панікувати даремно: за 720 вимірів на місяць випадково буде близько чотирьох виходів за 1σ на день і приблизно один за 3σ на місяць. Повільний дрейф ловлять правила Western Electric: чотири з п’яти вище 1σ або вісім поспіль вище середнього.</p>
+<p>Приклад: після релізу 5xx виросли до 1.9% при нормі 0.2%. Агент зробив rollback о 14:02, о 14:04 стара версія вже працювала.</p>
+<ul>
+<li><strong>Перевірка</strong> · Середня кількість токенів ховає дорогий хвіст. Дивитись квантилі, а не середнє.</li>
+</ul>
+<h2 id="closing">Closing</h2>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-closing-thoughts-and-resources">14. Closing thoughts and resources</h3>
+<p>2 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-thoughts-and-resources">Першоджерело</a></p>
+<p>Фінал: моделі вже дозволяють змінити весь цикл розробки, але рішення, які потребують судження, лишаються за людьми. Далі — список документації Claude Code приблизно в тому порядку, в якому її впроваджувати: налаштування, дозволи, sandbox, hooks, skills, plugins, MCP, моніторинг.</p>
+<ul>
+<li><strong>Застосування</strong> · Мій наступний крок — feedback loop і CLAUDE.md для SkillForge. Через два тижні подивлюсь, чи менше доводиться переробляти.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/ai-native-sdlc-playbook.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#introduction" data-astro-cid-iyxugrip>Introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-changes-and-where-to-start" data-astro-cid-iyxugrip>1. What changes and where to start</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-1-plan" data-astro-cid-iyxugrip>Stage 1: Plan</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-capture-as-intentmd" data-astro-cid-iyxugrip>2. Capture as intent.md</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-2-design" data-astro-cid-iyxugrip>Stage 2: Design</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-requirements-and-design" data-astro-cid-iyxugrip>3. Requirements and design</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-3-build" data-astro-cid-iyxugrip>Stage 3: Build</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-claude-code-plan-mode-as-the-default-starting-point" data-astro-cid-iyxugrip>4. Claude Code plan mode as the default starting point</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-the-claudemd" data-astro-cid-iyxugrip>5. The CLAUDE.md</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-skills-as-institutional-knowledge" data-astro-cid-iyxugrip>6. Skills as institutional knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-parallel-sessions-and-subagents" data-astro-cid-iyxugrip>7. Parallel sessions and subagents</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-4-test" data-astro-cid-iyxugrip>Stage 4: Test</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-give-claude-a-feedback-loop" data-astro-cid-iyxugrip>8. Give Claude a feedback loop</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-continuous-evals-in-ci" data-astro-cid-iyxugrip>9. Continuous evals in CI</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-5-deploy" data-astro-cid-iyxugrip>Stage 5: Deploy</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-ai-in-the-pr-review-loop" data-astro-cid-iyxugrip>10. AI in the PR review loop</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-hooks-as-approval-gates" data-astro-cid-iyxugrip>11. Hooks as approval gates</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-cicd-integration-and-deployment" data-astro-cid-iyxugrip>12. CI/CD integration and deployment</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-6-maintain" data-astro-cid-iyxugrip>Stage 6: Maintain</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-closing-the-loop-on-metrics" data-astro-cid-iyxugrip>13. Closing the loop on metrics</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#closing" data-astro-cid-iyxugrip>Closing</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-closing-thoughts-and-resources" data-astro-cid-iyxugrip>14. Closing thoughts and resources</a></li></ul></nav></template><template data-body="en" data-title="The AI-native SDLC playbook" data-astro-cid-iyxugrip><h1 id="the-ai-native-sdlc-playbook">The AI-native SDLC playbook</h1>
+<p>14 lessons · 90 min per catalog · no official quiz · no badge
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">Course page</a></p>
+<p>AI already writes code fast, but the processes around the code are still the old ones. This playbook walks through all six stages of development and shows what changes at each one when Claude works alongside you. Every lesson uses one example: an insurance company building a page where customers check the status of their claims.</p>
+<pre class="sketch-src">flow
+Plan
+Design
+Build
+Test
+Deploy
+Maintain
+# six stages, twelve "plays"</pre>
+<p>A chain of files in git runs through the whole course: each stage leaves a document the next one starts from.</p>
+<pre class="sketch-src">flow
+intent.md
+spec.md
+plan.md
+!code + tests
+PR</pre>
+<p>For me this is the most useful course in the whole academy: concrete files, commands and metrics, not general advice.</p>
+<h2 id="introduction">Introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-changes-and-where-to-start">1. What changes and where to start</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction">Source</a></p>
+<p>Each of the 12 plays has the same shape: what changes, where to start, steps, governance, how to measure.</p>
+<p>Six plays need nothing beforehand: intent, plan mode, CLAUDE.md, skills, feedback loop and hooks. If you don’t know where to start, start with CLAUDE.md. All it needs is a repo, Claude Code and one engineer who knows the code.</p>
+<p>Two terms you’ll need later: <strong>intent.md</strong> is a short file in git about what we want, why, and under which constraints; a <strong>control band</strong> is the corridor around a production metric’s normal value.</p>
+<ul>
+<li><strong>Check</strong> · Don’t switch everything on at once. If you change five stages together, you won’t know what actually helped. One play, measurements before and after.</li>
+</ul>
+<h2 id="stage-1-plan">Stage 1: Plan</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-capture-as-intentmd">2. Capture as intent.md</h3>
+<p>4 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent">Source</a></p>
+<p>An idea, a ticket or an alert becomes intent.md in one conversation with Claude.</p>
+<pre class="sketch-src">flow
+Idea, ticket or alert
+Talk with Claude: who, what, constraints
+!intent.md from the template
+Product owner corrects it
+Commit to git</pre>
+<p>The template: the problem, the desired outcome, which people and systems it affects, constraints, open questions. For one product, the simplest home is an <code>intent/</code> folder in its repo. People without git can commit through Claude’s GitHub connector.</p>
+<p>In the insurance example, call handlers spend about a third of call time on “what’s the status of my claim?”.</p>
+<p>The metric: time from the first conversation to a committed intent.md. The course promises: from weeks to hours.</p>
+<ul>
+<li><strong>Application</strong> · I’ll start putting an intent.md in the folder of every new feature. Even if I’m the only reader, it’s cheaper than trying to remember a month later why I built it.</li>
+</ul>
+<h2 id="stage-2-design">Stage 2: Design</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-requirements-and-design">3. Requirements and design</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design">Source</a></p>
+<p>From an approved intent.md, Claude produces spec.md in one session: requirements and design together. Company constraints (security, brand, compliance, UX) are written as skills, and Claude follows them.</p>
+<p>The most valuable part of the example isn’t the requirements but what Claude <strong>flagged as problems</strong>:</p>
+<pre class="sketch-src">hub
+!spec.md
+Requirements R1–R4
+Design: endpoint behind JWT
+Two skills contradict each other
+50 rps limit not verified</pre>
+<p>The product owner reviews the spec but doesn’t write it.</p>
+<ul>
+<li><strong>Check</strong> · A requirement Claude generated and nobody signed off isn’t a requirement yet. Every R needs a person who accepted it.</li>
+</ul>
+<h2 id="stage-3-build">Stage 3: Build</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-claude-code-plan-mode-as-the-default-starting-point">4. Claude Code plan mode as the default starting point</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode">Source</a></p>
+<p>In plan mode Claude reads the code but changes nothing. You give it the spec and refine the plan together: which files, in what order, which tests prove it works. The approved plan is committed as plan.md.</p>
+<p>The test of a good plan: someone who never saw the conversation can implement everything from it alone.</p>
+<p>If the implementation drifts from the plan, plan.md is updated in the same commit. A hook can enforce this.</p>
+<pre class="sketch-src">ladder
+Plan mode: reads, doesn't write
+Writes after the plan is approved
+!Auto mode for routine work with guardrails
+# auto mode only once CLAUDE.md, skills, hooks and tests exist</pre>
+<p>For legacy systems like Jira, the course gives three options for the “source of truth”. It suggests starting with the simplest: records just link to each other.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-the-claudemd">5. The CLAUDE.md</h3>
+<p>3 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/claude-md">Source</a></p>
+<p>CLAUDE.md is what a new joiner needs on day one. Claude reads all of it every session, so keep it to one page.</p>
+<pre class="sketch-src">checklist
+Commands: build, test, lint
+Key code conventions
+How the architecture fits together
+!What Claude keeps getting wrong</pre>
+<p>Working rule: if Claude makes the same mistake twice, the fix goes into CLAUDE.md.</p>
+<p>From the example: don’t log request bodies (they contain personal data), and don’t bump dependencies owned by the platform team.</p>
+<p>Start with <code>/init</code>, then cut ruthlessly.</p>
+<ul>
+<li><strong>Check</strong> · The course’s metric is a good one: how often Claude repeats a mistake the file should have caught. If it does, the rule is unclear or lost among the others.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-skills-as-institutional-knowledge">6. Skills as institutional knowledge</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge">Source</a></p>
+<p>A skill is for knowledge that must be applied <strong>the same way every time</strong>: security policy, API rules. It’s a folder with a <code>SKILL.md</code> whose header says when it kicks in.</p>
+<p>The key point of the lesson: a skill is only advice. Anything that must always hold gets backed by code.</p>
+<pre class="sketch-src">flow
+Skill: Claude knows the rule
+Hook after Edit/Write: a script checks
+!Required check in the PR
+# three layers, because each earlier one can be bypassed</pre>
+<p>Why three? The hook fires on Edit and Write, but not when a file is rewritten by a shell command. So the same script is also required in the PR.</p>
+<p>A hook that finds a violation returns exit code 2 with a description, and Claude fixes it on its own.</p>
+<ul>
+<li><strong>Application</strong> · I’ll turn a migration check into a skill and put the same script in CI, so the rule holds even when the skill doesn’t fire.</li>
+</ul>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-parallel-sessions-and-subagents">7. Parallel sessions and subagents</h3>
+<p>4 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents">Source</a></p>
+<p>Two different things:</p>
+<pre class="sketch-src">compare
+Parallel session | a separate Claude Code; its own git worktree; its own big task
+!Subagent | a helper inside a session; its own context and tools; small recurring jobs</pre>
+<p>Split the work using the plan so tasks don’t touch the same files. Start with two or three sessions and add more only while you can keep up with review.</p>
+<p>Subagent examples: a code simplifier after the main agent, a verifier that runs the app, a researcher that doesn’t flood the context. The verifier’s instruction: “don’t fix anything, just report”.</p>
+<p>More on subagents: <a href="/atlas/notes/claude-academy/courses/introduction-to-subagents">Introduction to subagents</a>.</p>
+<ul>
+<li><strong>Check</strong> · The limit here isn’t the number of sessions, it’s my review speed. The course’s metric is the right one: changes merged per week <strong>together with</strong> how much had to be redone.</li>
+</ul>
+<h2 id="stage-4-test">Stage 4: Test</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-give-claude-a-feedback-loop">8. Give Claude a feedback loop</h3>
+<p>4 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop">Source</a></p>
+<p>Give Claude a way to check its own work, and what reaches you is already checked.</p>
+<pre class="sketch-src">cycle
+Claude changes code
+make test
+Sees the failure
+!Fixes the code, not the test</pre>
+<p>Steps:</p>
+<ol>
+<li>All checks in one command that exits non-zero on failure.</li>
+<li>In CLAUDE.md: the commands and what healthy output looks like.</li>
+<li>A measurable target: “all tests in test_status.py pass”.</li>
+<li>For a bug, a failing test first, then the fix. Editing the test is forbidden, and a hook guards that.</li>
+<li>For UI, a screenshot tool; two or three rounds are normal.</li>
+</ol>
+<p>The evidence is the literal command output in the PR, not the words “tests passed”.</p>
+<ul>
+<li><strong>Check</strong> · Green tests don’t prove the requested thing was done. Tests can check the wrong thing. Compare against the spec.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-continuous-evals-in-ci">9. Continuous evals in CI</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci">Source</a></p>
+<p>Here evals replace the old QA between stages. The suite runs whenever the agent’s setup changes: model, prompt, CLAUDE.md, skills, hooks.</p>
+<pre class="sketch-src">flow
+20–50 real tasks
+Each: prompt + checks
+Runs on changes and nightly
+!A change passes only if the pass rate holds
+Every incident becomes a new eval</pre>
+<p>An important detail: don’t run with <code>--bare</code>. That flag skips CLAUDE.md, skills and hooks, which are exactly what the suite tests.</p>
+<p>Eval basics: <a href="/atlas/notes/claude-academy/courses/introduction-to-evals">Introduction to evals</a>.</p>
+<ul>
+<li><strong>Check</strong> · If the suite has an LLM judge, the judge itself can drift. Blocking a merge on its score alone is risky until it’s been compared with human grades.</li>
+</ul>
+<h2 id="stage-5-deploy">Stage 5: Deploy</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-ai-in-the-pr-review-loop">10. AI in the PR review loop</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop">Source</a></p>
+<p>Claude reviews PRs against the rules, and people think about intent and risk. The rules live in REVIEW.md: three passes — bugs, security, compliance with spec and plan. No more than five nits.</p>
+<p>A strong example from the lesson: Claude found that a panel makes a request on every render, while plan.md required a cache. A reviewer that only sees the diff would miss it.</p>
+<pre class="sketch-src">compare
+Claude reviewer | finds and explains; fixes on @claude; doesn't approve
+!Person | code owner; approves the merge; decides on risk</pre>
+<p>Safety rules: a bot’s approval doesn’t count, code owners are people only, approvals reset on new commits, bypass is off.</p>
+<ul>
+<li><strong>Application</strong> · I’ll give the reviewer not just the diff but the intent and plan too. Otherwise it catches style, not the fact that the wrong thing got built.</li>
+</ul>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-hooks-as-approval-gates">11. Hooks as approval gates</h3>
+<p>15 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates">Source</a></p>
+<p>A hook can allow, ask, or block an action. The example is a release gate for three environments:</p>
+<pre class="sketch-src">ladder
+dev: allowed
+staging: asks unless from main
+!prod: only with a CHG ticket and approval</pre>
+<p>The hook uses <code>onFailure: block</code>: if the hook itself breaks, the action doesn’t happen.</p>
+<p>The course is honest about weak spots: an engineer can fake <code>GITHUB_REF</code> locally, server names are just labels, and the script runs with the session’s environment. Regulated companies have managed settings, and the most reliable way to roll them out is MDM.</p>
+<ul>
+<li><strong>Check</strong> · I’ll try calling the release tool directly, around the usual path. If it goes through, it’s not a gate, it’s a sign on the door.</li>
+</ul>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-cicd-integration-and-deployment">12. CI/CD integration and deployment</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment">Source</a></p>
+<p>Claude in the pipeline: no dialogue, in a sandbox, with short-lived tokens. Deployment is exposed to it as MCP tools: release, status, rollback, with a separate server per environment.</p>
+<p>Start with read-only steps: figure out why the build failed. Then actions, but through PRs, with no push to main.</p>
+<p>The principle: the agent can walk up to the production gate but can’t go through it.</p>
+<p>The staging deploy example: release, status after five minutes, and rollback if 5xx goes above 1%. Rollback should be the most rehearsed path of all.</p>
+<ul>
+<li><strong>Check</strong> · If the pipeline retries after a timeout, the action can run twice. You need an operation key and a state check before retrying.</li>
+</ul>
+<h2 id="stage-6-maintain">Stage 6: Maintain</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-closing-the-loop-on-metrics">13. Closing the loop on metrics</h3>
+<p>9 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics">Source</a></p>
+<p>In production Claude works on its own: something wakes it up (a metric leaves its band, a ticket, a message, a schedule), and a confidence check decides whether to carry on or call a person.</p>
+<p>The band is the 30-day mean ± deviation. The further the metric drifts, the more the agent is allowed to do:</p>
+<pre class="sketch-src">ladder
+1σ: just log it
+2σ: diagnosis, read-only
+!3σ: a PR or a pre-approved runbook</pre>
+<p>Numbers from the course, so you don’t panic for nothing: with 720 readings a month, chance alone gives about four readings above 1σ a day and roughly one above 3σ a month. Slow drift is caught by the Western Electric rules: four of five above 1σ, or eight in a row above the mean.</p>
+<p>Example: after a release, 5xx rose to 1.9% against a normal 0.2%. The agent rolled back at 14:02; by 14:04 the old version was live again.</p>
+<ul>
+<li><strong>Check</strong> · Average token count hides the expensive tail. Look at quantiles, not the mean.</li>
+</ul>
+<h2 id="closing">Closing</h2>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-closing-thoughts-and-resources">14. Closing thoughts and resources</h3>
+<p>2 min · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-thoughts-and-resources">Source</a></p>
+<p>The closing: models now make it possible to change the whole development cycle, but decisions that need judgment stay with people. Then a list of Claude Code docs in roughly the order to roll them out: setup, permissions, sandbox, hooks, skills, plugins, MCP, monitoring.</p>
+<ul>
+<li><strong>Application</strong> · My next step is a feedback loop and a CLAUDE.md for SkillForge. In two weeks I’ll check whether I’m redoing less.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/ai-native-sdlc-playbook.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#introduction" data-astro-cid-iyxugrip>Introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-changes-and-where-to-start" data-astro-cid-iyxugrip>1. What changes and where to start</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-1-plan" data-astro-cid-iyxugrip>Stage 1: Plan</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-capture-as-intentmd" data-astro-cid-iyxugrip>2. Capture as intent.md</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-2-design" data-astro-cid-iyxugrip>Stage 2: Design</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-requirements-and-design" data-astro-cid-iyxugrip>3. Requirements and design</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-3-build" data-astro-cid-iyxugrip>Stage 3: Build</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-claude-code-plan-mode-as-the-default-starting-point" data-astro-cid-iyxugrip>4. Claude Code plan mode as the default starting point</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-the-claudemd" data-astro-cid-iyxugrip>5. The CLAUDE.md</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-skills-as-institutional-knowledge" data-astro-cid-iyxugrip>6. Skills as institutional knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-parallel-sessions-and-subagents" data-astro-cid-iyxugrip>7. Parallel sessions and subagents</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-4-test" data-astro-cid-iyxugrip>Stage 4: Test</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-give-claude-a-feedback-loop" data-astro-cid-iyxugrip>8. Give Claude a feedback loop</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-continuous-evals-in-ci" data-astro-cid-iyxugrip>9. Continuous evals in CI</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-5-deploy" data-astro-cid-iyxugrip>Stage 5: Deploy</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-ai-in-the-pr-review-loop" data-astro-cid-iyxugrip>10. AI in the PR review loop</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-hooks-as-approval-gates" data-astro-cid-iyxugrip>11. Hooks as approval gates</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-cicd-integration-and-deployment" data-astro-cid-iyxugrip>12. CI/CD integration and deployment</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-6-maintain" data-astro-cid-iyxugrip>Stage 6: Maintain</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-closing-the-loop-on-metrics" data-astro-cid-iyxugrip>13. Closing the loop on metrics</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#closing" data-astro-cid-iyxugrip>Closing</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-closing-thoughts-and-resources" data-astro-cid-iyxugrip>14. Closing thoughts and resources</a></li></ul></nav></template><template data-body="ru" data-title="The AI-native SDLC playbook" data-astro-cid-iyxugrip><h1 id="the-ai-native-sdlc-playbook">The AI-native SDLC playbook</h1>
+<p>14 уроков · 90 мин по каталогу · без официального quiz · без бейджа
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">Страница курса</a></p>
+<p>AI уже пишет код быстро, а процессы вокруг кода остались старыми. Этот playbook проходит все шесть этапов разработки и для каждого показывает, что меняется, когда рядом работает Claude. Все уроки идут на одном примере: страховая компания делает для клиентов страницу статуса страховых дел.</p>
+<pre class="sketch-src">flow
+Plan
+Design
+Build
+Test
+Deploy
+Maintain
+# шесть этапов, двенадцать «plays»</pre>
+<p>Через весь курс проходит цепочка файлов в git: каждый этап оставляет документ, с которого начинает следующий.</p>
+<pre class="sketch-src">flow
+intent.md
+spec.md
+plan.md
+!код + тесты
+PR</pre>
+<p>Для меня это самый полезный курс во всей академии: конкретные файлы, команды и метрики, а не общие советы.</p>
+<h2 id="introduction">Introduction</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-changes-and-where-to-start">1. What changes and where to start</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction">Первоисточник</a></p>
+<p>Каждый из 12 plays устроен одинаково: что меняется, с чего начать, шаги, контроль, как мерить.</p>
+<p>Шести plays ничего предварительного не нужно: intent, plan mode, CLAUDE.md, skills, feedback loop и hooks. Если не знаешь, с чего начать, — начинай с CLAUDE.md. Для него нужны только репозиторий, Claude Code и один инженер, который знает код.</p>
+<p>Два термина, которые понадобятся дальше: <strong>intent.md</strong> — короткий файл в git о том, что хотим, зачем и с какими ограничениями; <strong>control band</strong> — коридор вокруг привычного значения метрики на проде.</p>
+<ul>
+<li><strong>Проверка</strong> · Не включай всё сразу. Если поменять пять этапов за раз, потом непонятно, что именно помогло. Один play, замеры до и после.</li>
+</ul>
+<h2 id="stage-1-plan">Stage 1: Plan</h2>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-capture-as-intentmd">2. Capture as intent.md</h3>
+<p>4 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent">Первоисточник</a></p>
+<p>Идея, тикет или алерт превращаются в intent.md за один разговор с Claude.</p>
+<pre class="sketch-src">flow
+Идея, тикет или алерт
+Разговор с Claude: кто, что, ограничения
+!intent.md по шаблону
+Product owner правит
+Коммит в git</pre>
+<p>Шаблон: проблема, желаемый результат, кого и какие системы это затрагивает, ограничения, открытые вопросы. Для одного продукта проще всего держать папку <code>intent/</code> в его репозитории. Люди без git могут коммитить через GitHub-коннектор Claude.</p>
+<p>В примере со страховой операторы тратят примерно треть времени звонков на вопрос «а какой статус моего дела?».</p>
+<p>Метрика: сколько времени от первого разговора до закоммиченного intent.md. Курс обещает: с недель до часов.</p>
+<ul>
+<li><strong>Применение</strong> · Начну класть intent.md в папку каждой новой фичи. Даже если читать его буду только я, это дешевле, чем вспоминать через месяц, зачем я это делал.</li>
+</ul>
+<h2 id="stage-2-design">Stage 2: Design</h2>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-requirements-and-design">3. Requirements and design</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design">Первоисточник</a></p>
+<p>Из утверждённого intent.md Claude за одну сессию делает spec.md: требования и дизайн вместе. Ограничения компании (безопасность, бренд, compliance, UX) записаны как skills, и Claude их соблюдает.</p>
+<p>Самое ценное в примере — не требования, а то, что Claude <strong>пометил как проблемы</strong>:</p>
+<pre class="sketch-src">hub
+!spec.md
+Требования R1–R4
+Дизайн: endpoint за JWT
+Два skills противоречат друг другу
+Лимит 50 rps не проверен</pre>
+<p>Product owner проверяет spec, но не пишет его.</p>
+<ul>
+<li><strong>Проверка</strong> · Требование, которое сгенерировал Claude и никто не подписал, — ещё не требование. У каждого R должен быть человек, который его принял.</li>
+</ul>
+<h2 id="stage-3-build">Stage 3: Build</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-claude-code-plan-mode-as-the-default-starting-point">4. Claude Code plan mode as the default starting point</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode">Первоисточник</a></p>
+<p>В plan mode Claude читает код, но ничего не меняет. Ему дают spec и вместе доводят план: какие файлы, в каком порядке, какими тестами доказать, что работает. Утверждённый план коммитят как plan.md.</p>
+<p>Критерий хорошего плана: человек, который не видел разговора, может реализовать всё только по нему.</p>
+<p>Если реализация отходит от плана, plan.md обновляют в том же коммите. Это может контролировать hook.</p>
+<pre class="sketch-src">ladder
+Plan mode: читает, не пишет
+Пишет после утверждения плана
+!Auto mode для рутины с guardrails
+# auto mode — только когда уже есть CLAUDE.md, skills, hooks и тесты</pre>
+<p>Для старых систем вроде Jira курс даёт три варианта «источника правды». Начать советуют с самого простого: записи просто ссылаются друг на друга.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-the-claudemd">5. The CLAUDE.md</h3>
+<p>3 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/claude-md">Первоисточник</a></p>
+<p>CLAUDE.md — это то, что нужно знать новичку в первый день. Claude читает его целиком на каждой сессии, поэтому — не больше страницы.</p>
+<pre class="sketch-src">checklist
+Команды: build, test, lint
+Главные договорённости по коду
+Как устроена архитектура
+!Что Claude постоянно делает не так</pre>
+<p>Рабочее правило: если Claude дважды сделал одну и ту же ошибку, исправление идёт в CLAUDE.md.</p>
+<p>Из примера: не логировать тела запросов (там персональные данные) и не обновлять зависимости, которыми владеет платформенная команда.</p>
+<p>Начинать с <code>/init</code>, а потом безжалостно резать.</p>
+<ul>
+<li><strong>Проверка</strong> · Метрика из курса хорошая: сколько раз Claude повторяет ошибку, которую файл должен был поймать. Если повторяет — правило написано непонятно или потерялось среди других.</li>
+</ul>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-skills-as-institutional-knowledge">6. Skills as institutional knowledge</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge">Первоисточник</a></p>
+<p>Skill — для знаний, которые должны применяться <strong>одинаково всегда</strong>: политика безопасности, правила API. Это папка с <code>SKILL.md</code>, в шапке которого сказано, когда он включается.</p>
+<p>Ключевая мысль урока: skill — только совет. То, что должно выполняться всегда, страхуют кодом.</p>
+<pre class="sketch-src">flow
+Skill: Claude знает правило
+Hook после Edit/Write: скрипт проверяет
+!Обязательная проверка в PR
+# три слоя, потому что каждый предыдущий можно обойти</pre>
+<p>Почему три? Hook срабатывает на Edit и Write, но не тогда, когда файл переписали командой в shell. Поэтому тот же скрипт ещё и обязателен в PR.</p>
+<p>Hook, нашедший нарушение, возвращает код 2 с описанием — и Claude сам исправляет.</p>
+<ul>
+<li><strong>Применение</strong> · Проверку миграций сделаю skill, а тот же скрипт поставлю в CI, чтобы правило держалось даже тогда, когда skill не сработал.</li>
+</ul>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-parallel-sessions-and-subagents">7. Parallel sessions and subagents</h3>
+<p>4 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents">Первоисточник</a></p>
+<p>Две разные вещи:</p>
+<pre class="sketch-src">compare
+Параллельная сессия | отдельный Claude Code; свой git worktree; своя большая задача
+!Subagent | помощник внутри сессии; свой контекст и инструменты; повторяющаяся мелкая работа</pre>
+<p>Делить работу по плану так, чтобы задачи не трогали одни и те же файлы. Начинать с двух-трёх сессий и добавлять, только пока успеваешь ревьюить.</p>
+<p>Примеры subagents: упрощатель кода после основного агента, verifier, который запускает приложение, исследователь, который не засоряет контекст. У verifier инструкция «ничего не исправляй, только докладывай».</p>
+<p>Подробнее про subagents — <a href="/atlas/notes/claude-academy/courses/introduction-to-subagents">Introduction to subagents</a>.</p>
+<ul>
+<li><strong>Проверка</strong> · Ограничение тут не количество сессий, а моя скорость ревью. Метрика курса правильная: сколько изменений смёржено за неделю <strong>вместе</strong> с тем, сколько пришлось переделывать.</li>
+</ul>
+<h2 id="stage-4-test">Stage 4: Test</h2>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-give-claude-a-feedback-loop">8. Give Claude a feedback loop</h3>
+<p>4 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop">Первоисточник</a></p>
+<p>Дай Claude способ самому проверить работу, и к тебе придёт уже проверенное.</p>
+<pre class="sketch-src">cycle
+Claude меняет код
+make test
+Видит ошибку
+!Исправляет код, не тест</pre>
+<p>Шаги:</p>
+<ol>
+<li>Все проверки в одной команде, которая падает с ненулевым кодом.</li>
+<li>В CLAUDE.md — команды и как выглядит нормальный вывод.</li>
+<li>Цель измеримая: «все тесты в test_status.py проходят».</li>
+<li>Для бага сначала падающий тест, потом исправление. Редактировать тест запрещено, и это стережёт hook.</li>
+<li>Для UI — инструмент скриншотов; два-три круга — нормально.</li>
+</ol>
+<p>Доказательство — буквальный вывод команды в PR, а не слова «тесты прошли».</p>
+<ul>
+<li><strong>Проверка</strong> · Зелёные тесты не доказывают, что сделано то, что просили. Тесты могут проверять не то. Сверяй со spec.</li>
+</ul>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-continuous-evals-in-ci">9. Continuous evals in CI</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci">Первоисточник</a></p>
+<p>Evals тут — замена старого QA между этапами. Набор прогоняется каждый раз, когда меняется настройка агента: модель, промпт, CLAUDE.md, skills, hooks.</p>
+<pre class="sketch-src">flow
+20–50 реальных задач
+Каждая: промпт + проверки
+Запуск на изменения и каждую ночь
+!Изменение проходит, только если pass rate держится
+Каждый инцидент — новый eval</pre>
+<p>Важная деталь: не запускать с <code>--bare</code>. Этот флаг пропускает CLAUDE.md, skills и hooks, а именно их набор и проверяет.</p>
+<p>Основы evals — в <a href="/atlas/notes/claude-academy/courses/introduction-to-evals">Introduction to evals</a>.</p>
+<ul>
+<li><strong>Проверка</strong> · Если в наборе есть LLM-judge, он сам может «гулять». Блокировать merge только по его оценке рискованно, пока его не сверили с человеческими оценками.</li>
+</ul>
+<h2 id="stage-5-deploy">Stage 5: Deploy</h2>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-ai-in-the-pr-review-loop">10. AI in the PR review loop</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop">Первоисточник</a></p>
+<p>Claude ревьюит PR по правилам, а люди думают о намерении и риске. Правила в REVIEW.md: три прохода — баги, безопасность, соответствие spec и plan. Мелочей (nits) — не больше пяти.</p>
+<p>Сильный пример из урока: Claude нашёл, что панель делает запрос на каждый рендер, хотя plan.md требовал кеш. Reviewer, который видит только diff, такое пропустит.</p>
+<pre class="sketch-src">compare
+Claude-reviewer | находит и объясняет; исправляет по @claude; не апрувит
+!Человек | code owner; утверждает merge; решает про риск</pre>
+<p>Правила безопасности: апрув бота не считается, code owners — только люди, апрувы сбрасываются на новых коммитах, обход выключен.</p>
+<ul>
+<li><strong>Применение</strong> · Дам reviewer не только diff, но и intent с plan. Иначе он ловит стиль, а не то, что сделано не то.</li>
+</ul>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-hooks-as-approval-gates">11. Hooks as approval gates</h3>
+<p>15 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates">Первоисточник</a></p>
+<p>Hook может разрешить, спросить или заблокировать действие. Пример — release-gate для трёх сред:</p>
+<pre class="sketch-src">ladder
+dev: можно
+staging: спрашивает, если не из main
+!prod: только с тикетом CHG и апрувом</pre>
+<p>Hook стоит с <code>onFailure: block</code>: если сам hook сломался, действие не происходит.</p>
+<p>Курс честно называет слабые места: переменную <code>GITHUB_REF</code> инженер может подменить локально, имена серверов — просто метки, а скрипт работает с окружением сессии. Для регулируемых компаний есть managed settings, и надёжнее всего разворачивать их через MDM.</p>
+<ul>
+<li><strong>Проверка</strong> · Попробую вызвать release-инструмент напрямую, в обход обычного пути. Если прошло — это не gate, а табличка.</li>
+</ul>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-cicd-integration-and-deployment">12. CI/CD integration and deployment</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment">Первоисточник</a></p>
+<p>Claude в pipeline: без диалога, в песочнице, с короткоживущими токенами. Деплой открыт ему как MCP-инструменты: release, status, rollback — отдельный сервер на каждую среду.</p>
+<p>Начать с того, что только читает: разобрать, почему упал билд. Потом — действия, но через PR, без пуша в main.</p>
+<p>Принцип: агент может дойти до ворот прода, но не пройти их.</p>
+<p>В примере staging-деплоя: релиз, через пять минут статус и rollback, если 5xx больше 1%. Rollback нужно репетировать чаще всего остального.</p>
+<ul>
+<li><strong>Проверка</strong> · Если pipeline повторился после timeout, действие может выполниться дважды. Нужен ключ операции и проверка состояния перед повтором.</li>
+</ul>
+<h2 id="stage-6-maintain">Stage 6: Maintain</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-closing-the-loop-on-metrics">13. Closing the loop on metrics</h3>
+<p>9 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics">Первоисточник</a></p>
+<p>На проде Claude работает сам: что-то его будит (метрика вышла за коридор, тикет, сообщение, расписание), а проверка уверенности решает, продолжать или звать человека.</p>
+<p>Коридор — среднее за 30 дней ± отклонение. Чем дальше ушла метрика, тем больше агенту разрешено:</p>
+<pre class="sketch-src">ladder
+1σ: только записать
+2σ: диагностика, только чтение
+!3σ: PR или готовый runbook</pre>
+<p>Цифры из курса, чтобы не паниковать зря: при 720 замерах в месяц случайно будет около четырёх выходов за 1σ в день и примерно один за 3σ в месяц. Медленный дрейф ловят правила Western Electric: четыре из пяти выше 1σ или восемь подряд выше среднего.</p>
+<p>Пример: после релиза 5xx выросли до 1.9% при норме 0.2%. Агент сделал rollback в 14:02, в 14:04 старая версия уже работала.</p>
+<ul>
+<li><strong>Проверка</strong> · Среднее количество токенов прячет дорогой хвост. Смотреть квантили, а не среднее.</li>
+</ul>
+<h2 id="closing">Closing</h2>
+<p><a id="lesson-14"></a></p>
+<h3 id="14-closing-thoughts-and-resources">14. Closing thoughts and resources</h3>
+<p>2 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-thoughts-and-resources">Первоисточник</a></p>
+<p>Финал: модели уже позволяют изменить весь цикл разработки, но решения, которым нужно суждение, остаются за людьми. Дальше — список документации Claude Code примерно в том порядке, в котором её внедрять: настройки, разрешения, sandbox, hooks, skills, plugins, MCP, мониторинг.</p>
+<ul>
+<li><strong>Применение</strong> · Мой следующий шаг — feedback loop и CLAUDE.md для SkillForge. Через две недели посмотрю, меньше ли приходится переделывать.</li>
+</ul><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/ai-native-sdlc-playbook.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#introduction" data-astro-cid-iyxugrip>Introduction</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-changes-and-where-to-start" data-astro-cid-iyxugrip>1. What changes and where to start</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-1-plan" data-astro-cid-iyxugrip>Stage 1: Plan</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-capture-as-intentmd" data-astro-cid-iyxugrip>2. Capture as intent.md</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-2-design" data-astro-cid-iyxugrip>Stage 2: Design</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-requirements-and-design" data-astro-cid-iyxugrip>3. Requirements and design</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-3-build" data-astro-cid-iyxugrip>Stage 3: Build</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-claude-code-plan-mode-as-the-default-starting-point" data-astro-cid-iyxugrip>4. Claude Code plan mode as the default starting point</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-the-claudemd" data-astro-cid-iyxugrip>5. The CLAUDE.md</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-skills-as-institutional-knowledge" data-astro-cid-iyxugrip>6. Skills as institutional knowledge</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-parallel-sessions-and-subagents" data-astro-cid-iyxugrip>7. Parallel sessions and subagents</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-4-test" data-astro-cid-iyxugrip>Stage 4: Test</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-give-claude-a-feedback-loop" data-astro-cid-iyxugrip>8. Give Claude a feedback loop</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-continuous-evals-in-ci" data-astro-cid-iyxugrip>9. Continuous evals in CI</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-5-deploy" data-astro-cid-iyxugrip>Stage 5: Deploy</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-ai-in-the-pr-review-loop" data-astro-cid-iyxugrip>10. AI in the PR review loop</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-hooks-as-approval-gates" data-astro-cid-iyxugrip>11. Hooks as approval gates</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-cicd-integration-and-deployment" data-astro-cid-iyxugrip>12. CI/CD integration and deployment</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#stage-6-maintain" data-astro-cid-iyxugrip>Stage 6: Maintain</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-closing-the-loop-on-metrics" data-astro-cid-iyxugrip>13. Closing the loop on metrics</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#closing" data-astro-cid-iyxugrip>Closing</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#14-closing-thoughts-and-resources" data-astro-cid-iyxugrip>14. Closing thoughts and resources</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>

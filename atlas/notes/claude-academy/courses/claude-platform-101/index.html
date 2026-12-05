@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="uk" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Claude Platform 101</title><meta name="description" content="Oleksandr Riasnyi — full-stack engineer and product builder. Builds with human–agent teams."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11z' fill='none' stroke='%239A9FA7' stroke-width='1.6'/%3E%3Cpath d='M16 13l4 2.3v4.4L16 22l-4-2.3v-4.4z' fill='%23FF2A2A'/%3E%3C/svg%3E"><link rel="stylesheet" href="/_astro/Base.DTlwoT2m.css"><link rel="stylesheet" href="/_astro/_..BYjHrXkE.css"><style>.atlas-nav[data-astro-cid-7leze3h6]{z-index:5;padding:0 var(--gutter);position:relative}.atlas-nav[data-astro-cid-7leze3h6].overlay{position:absolute;top:80px;left:0;right:0}.in[data-astro-cid-7leze3h6]{max-width:var(--max);scrollbar-width:none;align-items:center;gap:12px;margin:0 auto;padding:14px 0;display:flex;overflow-x:auto}.in[data-astro-cid-7leze3h6]::-webkit-scrollbar{display:none}.root[data-astro-cid-7leze3h6]{font-family:var(--f-display);letter-spacing:-.04em;color:var(--red);font-size:.95rem;font-weight:800;font-stretch:112%;text-decoration:none}.sep[data-astro-cid-7leze3h6]{color:var(--text-3);font-family:var(--f-code)}.tabs[data-astro-cid-7leze3h6]{gap:4px;display:flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]{white-space:nowrap;font-family:var(--f-code);color:var(--text-2);border:1px solid #0000;border-radius:9px;align-items:baseline;gap:8px;padding:8px 12px;font-size:.74rem;font-stretch:88%;text-decoration:none;transition:color .2s,border-color .2s,background .2s;display:inline-flex}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6]:hover{color:var(--text);border-color:var(--edge-2);background:#0a0a0cb3}.n[data-astro-cid-7leze3h6]{color:var(--text-3);font-size:.62rem}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page]{color:#fff;border-color:var(--red);box-shadow:0 0 24px -8px var(--red-glow);background:#78000059}.tabs[data-astro-cid-7leze3h6] a[data-astro-cid-7leze3h6][aria-current=page] .n[data-astro-cid-7leze3h6]{color:#ffb3b3}
+</style></head><body data-astro-cid-hkbrpulz><header class="top" data-astro-cid-hkbrpulz><div class="top-in" data-astro-cid-hkbrpulz><a href="/" class="mark" aria-label="Home" data-astro-cid-hkbrpulz><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" data-astro-cid-hkbrpulz><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="#3a3d42" stroke-width="1.4" data-astro-cid-hkbrpulz></path><path d="M16 3v13M5 9.5L16 16l11-6.5" fill="none" stroke="#2a2c31" stroke-width="1.2" data-astro-cid-hkbrpulz></path><path class="core" d="M16 12.5l4 2.3v4.6L16 21.7l-4-2.3v-4.6z" data-astro-cid-hkbrpulz></path></svg><span class="name" data-astro-cid-hkbrpulz>xand0dev</span></a><nav aria-label="Main" data-astro-cid-hkbrpulz><a href="/#work" data-astro-cid-hkbrpulz>Work</a><a href="/atlas" aria-current="page" data-astro-cid-hkbrpulz>Atlas</a><a href="/certificates" data-astro-cid-hkbrpulz>Certs</a><a class="hire" href="mailto:oleksandr.riasnyi.dev@gmail.com" data-astro-cid-hkbrpulz>Contact</a></nav></div></header><main class="m" data-astro-cid-hkbrpulz><div class="progress" aria-hidden="true" data-astro-cid-iyxugrip><i id="read-bar" data-astro-cid-iyxugrip></i></div><nav class="atlas-nav" aria-label="Atlas" data-astro-cid-7leze3h6><div class="in" data-astro-cid-7leze3h6><a class="root" href="/atlas" data-astro-cid-7leze3h6>Atlas</a><span class="sep" aria-hidden="true" data-astro-cid-7leze3h6>/</span><div class="tabs" data-astro-cid-7leze3h6><a href="/atlas" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Галактика</span><span class="n" data-astro-cid-7leze3h6>316</span></a><a href="/atlas/sdd" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>SDD-конвеєр</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas/team" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Human–agent team</span><span class="n" data-astro-cid-7leze3h6>7</span></a><a href="/atlas/patterns" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Патерни</span><span class="n" data-astro-cid-7leze3h6>6</span></a><a href="/atlas#notes" aria-current="page" data-astro-cid-7leze3h6><span class="l" data-astro-cid-7leze3h6>Конспекти</span><span class="n" data-astro-cid-7leze3h6>58</span></a></div></div></nav><div class="wrap layout" data-astro-cid-iyxugrip><aside class="toc" data-astro-cid-iyxugrip><div class="langs" role="group" aria-label="Language" data-astro-cid-iyxugrip><button type="button" data-lang="uk" aria-pressed="true" data-astro-cid-iyxugrip>UA</button><button type="button" data-lang="en" aria-pressed="false" data-astro-cid-iyxugrip>EN</button><button type="button" data-lang="ru" aria-pressed="false" data-astro-cid-iyxugrip>RU</button></div><div id="toc-slot" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#what-is-the-claude-platform" data-astro-cid-iyxugrip>What is the Claude Platform?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-is-the-claude-platform" data-astro-cid-iyxugrip>1. What is the Claude Platform?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-your-first-api-call" data-astro-cid-iyxugrip>2. Your first API call</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-choosing-the-right-model" data-astro-cid-iyxugrip>3. Choosing the right model</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#teaching-your-agent" data-astro-cid-iyxugrip>Teaching your agent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-the-agent-loop-explained" data-astro-cid-iyxugrip>4. The agent loop explained</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-what-is-tool-use" data-astro-cid-iyxugrip>5. What is tool use?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-what-is-thinking" data-astro-cid-iyxugrip>6. What is thinking?</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#extending-your-agent" data-astro-cid-iyxugrip>Extending your agent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-built-in-tools" data-astro-cid-iyxugrip>7. Built-in tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-skills" data-astro-cid-iyxugrip>8. Skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-mcp" data-astro-cid-iyxugrip>9. MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-context-management" data-astro-cid-iyxugrip>10. Context management</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#managed-agents" data-astro-cid-iyxugrip>Managed Agents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-what-are-managed-agents" data-astro-cid-iyxugrip>11. What are managed agents?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-building-your-first-managed-agent" data-astro-cid-iyxugrip>12. Building your first managed agent</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#building-with-claude-code" data-astro-cid-iyxugrip>Building with Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-building-with-claude-code" data-astro-cid-iyxugrip>13. Building with Claude Code</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></div></aside><article class="prose" id="note-body" data-astro-cid-iyxugrip><h1 id="claude-platform-101">Claude Platform 101</h1>
+<p>13 уроків · 90 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101">Сторінка курсу</a></p>
+<p>Короткий і сучасний огляд платформи для розробників: від першого виклику API до managed agents. На відміну від <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api">Building with the Claude API</a>, тут уже нові моделі й можливості: adaptive thinking, tool runner, серверна компакція, Managed Agents.</p>
+<pre class="sketch-src">flow
+Перший виклик
+!Цикл агента
+Інструменти, skills, MCP
+Контекст
+Managed Agents</pre>
+<h2 id="what-is-the-claude-platform">What is the Claude Platform?</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-is-the-claude-platform">1. What is the Claude Platform?</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-the-claude-platform">Першоджерело</a></p>
+<p>Платформа — це API, SDK, CLI і Console. Три шари:</p>
+<pre class="sketch-src">ladder
+Примітиви: Messages API, tools, файли, MCP, skills
+Інфраструктура: managed agents, черги, спостереження
+!Контроль: дашборди, evals</pre>
+<p>Приклад: кнопка «чернетка відповіді» в хелпдеску, один виклик <code>messages.create</code> з тоном у system prompt.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-your-first-api-call">2. Your first API call</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/your-first-api-call">Першоджерело</a></p>
+<p>Ключ на platform.claude.com, кредит на балансі, ключ у <code>.env.local</code>, і цей файл — у <code>.gitignore</code>. Приклад на TypeScript: Claude як «стислий senior-рев’юер» знаходить баг у функції <code>add</code>, яка віднімає. Відповідь — масив блоків, перевіряй <code>type</code> кожного.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-choosing-the-right-model">3. Choosing the right model</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/choosing-the-right-model">Першоджерело</a></p>
+<pre class="sketch-src">ladder
+Haiku: класифікація, маршрутизація
+Sonnet: рекомендований баланс
+Opus: глибокі міркування
+!Fable: найпотужніша й найдорожча</pre>
+<p>Порада: eval на 20–30 реальних прикладів, почати з Haiku і підніматись, лише якщо якості бракує. Нові моделі думають за замовчуванням, і токени міркувань входять у <code>max_tokens</code>.</p>
+<h2 id="teaching-your-agent">Teaching your agent</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-the-agent-loop-explained">4. The agent loop explained</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/the-agent-loop-explained">Першоджерело</a></p>
+<p>Агент — це Claude у циклі: запит з інструментами → виконати потрібні → повернути результат → знову.</p>
+<pre class="sketch-src">cycle
+Запит з tools
+Claude: tool_use
+Твій код виконує
+!Результат назад
+# end_turn — стоп</pre>
+<p>Важлива деталь: зупинятись на будь-якій іншій причині, наприклад <code>max_tokens</code>, а не крутити цикл далі, бо повторна відправка — це повторна оплата.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-what-is-tool-use">5. What is tool use?</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-tool-use">Першоджерело</a></p>
+<p>Інструмент — твоя функція з <code>name</code>, <code>description</code>, <code>input_schema</code>. Курс називає розмиті описи головною причиною промахів. Новинка — tool runner (бета): у TypeScript <code>betaZodTool()</code> і <code>client.beta.messages.toolRunner</code> замінюють ручний цикл.</p>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-what-is-thinking">6. What is thinking?</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-thinking">Першоджерело</a></p>
+<p>На Opus 5 thinking адаптивний і ввімкнений за замовчуванням, без бюджету токенів. Глибину задає <code>effort</code>: від low до max. <code>display: "summarized"</code> повертає короткий підсумок міркувань.</p>
+<p>Коли варто: математика, багатокрокова логіка, дебаг, аналіз правил. Коли ні: проста класифікація чи витяг даних.</p>
+<h2 id="extending-your-agent">Extending your agent</h2>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-built-in-tools">7. Built-in tools</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/built-in-tools">Першоджерело</a></p>
+<pre class="sketch-src">compare
+Серверні tools | web search, code execution, web fetch; виконує Anthropic; результат у тій самій відповіді
+!Клієнтські tools | memory, bash; схема вбудована; виконує твій код</pre>
+<ul>
+<li><strong>Перевірка</strong> · Курс сам попереджає: результат, «перевірений пошуком», усе одно треба перевіряти.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-skills">8. Skills</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/skills">Першоджерело</a></p>
+<p>Tools відповідають на «що», skills — на «як». Skill завантажується через <code>client.skills.create(...)</code>, отримує ID і підключається в <code>container.skills</code> разом з code execution. На старті вантажаться лише назва й опис.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-mcp">9. MCP</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/mcp">Першоджерело</a></p>
+<p>Правило з уроку: tools — для твоїх систем, skills — для твоїх процесів, MCP — для сторонніх сервісів. Підключення в API: запис у <code>mcp_servers</code> і <code>mcp_toolset</code> у <code>tools</code>. Доступ можна звузити: вимкнути все за замовчуванням і ввімкнути лише потрібні інструменти.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-context-management">10. Context management</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/context-management">Першоджерело</a></p>
+<p>Контекст — усе, що Claude бачить у кожному ході. Переповнений контекст = запит падає. Чотири прийоми:</p>
+<pre class="sketch-src">checklist
+!Контекст вчасно: вантажити через tools, коли треба
+Серверна компакція
+Кешування промпту
+Memory tool: Claude пише нотатки, сховище твоє</pre>
+<h2 id="managed-agents">Managed Agents</h2>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-what-are-managed-agents">11. What are managed agents?</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-are-managed-agents">Першоджерело</a></p>
+<p>Managed Agents — API для агентів на інфраструктурі Anthropic: ізольований контейнер з файлами, bash і пошуком. Цикл, повтори й спостереження вже зроблені.</p>
+<p>Приклади з демо: агент піднімає оцінку Lighthouse до 96 при цілі «вище 90» за відгуками оцінювача; щотижневе дослідження цін з пам’яттю; координатор інцидентів, який чекає схвалення людини перед публікацією.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-building-your-first-managed-agent">12. Building your first managed agent</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/building-your-first-managed-agent">Першоджерело</a></p>
+<p>Чотири примітиви: Agent, Environment, Session, Events.</p>
+<pre class="sketch-src">flow
+agents.create
+environments.create: мережа limited
+sessions.create
+!Відкрити stream, потім send</pre>
+<p>Порядок важливий: спершу відкрити потік подій, потім надіслати повідомлення, інакше частину подій пропустиш.</p>
+<ul>
+<li><strong>Застосування</strong> · Для нічних перевірок релізу це міг би бути зручніший варіант, ніж власний сервер з циклом агента.</li>
+</ul>
+<h2 id="building-with-claude-code">Building with Claude Code</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-building-with-claude-code">13. Building with Claude Code</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/building-with-claude-code">Першоджерело</a></p>
+<p>Claude Code дописує інтеграцію з API із заготовки. Вбудований skill Claude API підхоплюється сам або через <code>/claude-api</code>. Хороший запит називає файл, патерн і кінцевий стан.</p>
+<h2 id="quiz">Quiz</h2>
+<p>Офіційний quiz є, після нього бейдж.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-platform-101.md</code></p></article></div><template data-body="uk" data-title="Claude Platform 101" data-astro-cid-iyxugrip><h1 id="claude-platform-101">Claude Platform 101</h1>
+<p>13 уроків · 90 хв за каталогом · 1 офіційний quiz · бейдж доступний
+Версія 1.0.0 · перевірено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101">Сторінка курсу</a></p>
+<p>Короткий і сучасний огляд платформи для розробників: від першого виклику API до managed agents. На відміну від <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api">Building with the Claude API</a>, тут уже нові моделі й можливості: adaptive thinking, tool runner, серверна компакція, Managed Agents.</p>
+<pre class="sketch-src">flow
+Перший виклик
+!Цикл агента
+Інструменти, skills, MCP
+Контекст
+Managed Agents</pre>
+<h2 id="what-is-the-claude-platform">What is the Claude Platform?</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-is-the-claude-platform">1. What is the Claude Platform?</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-the-claude-platform">Першоджерело</a></p>
+<p>Платформа — це API, SDK, CLI і Console. Три шари:</p>
+<pre class="sketch-src">ladder
+Примітиви: Messages API, tools, файли, MCP, skills
+Інфраструктура: managed agents, черги, спостереження
+!Контроль: дашборди, evals</pre>
+<p>Приклад: кнопка «чернетка відповіді» в хелпдеску, один виклик <code>messages.create</code> з тоном у system prompt.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-your-first-api-call">2. Your first API call</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/your-first-api-call">Першоджерело</a></p>
+<p>Ключ на platform.claude.com, кредит на балансі, ключ у <code>.env.local</code>, і цей файл — у <code>.gitignore</code>. Приклад на TypeScript: Claude як «стислий senior-рев’юер» знаходить баг у функції <code>add</code>, яка віднімає. Відповідь — масив блоків, перевіряй <code>type</code> кожного.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-choosing-the-right-model">3. Choosing the right model</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/choosing-the-right-model">Першоджерело</a></p>
+<pre class="sketch-src">ladder
+Haiku: класифікація, маршрутизація
+Sonnet: рекомендований баланс
+Opus: глибокі міркування
+!Fable: найпотужніша й найдорожча</pre>
+<p>Порада: eval на 20–30 реальних прикладів, почати з Haiku і підніматись, лише якщо якості бракує. Нові моделі думають за замовчуванням, і токени міркувань входять у <code>max_tokens</code>.</p>
+<h2 id="teaching-your-agent">Teaching your agent</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-the-agent-loop-explained">4. The agent loop explained</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/the-agent-loop-explained">Першоджерело</a></p>
+<p>Агент — це Claude у циклі: запит з інструментами → виконати потрібні → повернути результат → знову.</p>
+<pre class="sketch-src">cycle
+Запит з tools
+Claude: tool_use
+Твій код виконує
+!Результат назад
+# end_turn — стоп</pre>
+<p>Важлива деталь: зупинятись на будь-якій іншій причині, наприклад <code>max_tokens</code>, а не крутити цикл далі, бо повторна відправка — це повторна оплата.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-what-is-tool-use">5. What is tool use?</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-tool-use">Першоджерело</a></p>
+<p>Інструмент — твоя функція з <code>name</code>, <code>description</code>, <code>input_schema</code>. Курс називає розмиті описи головною причиною промахів. Новинка — tool runner (бета): у TypeScript <code>betaZodTool()</code> і <code>client.beta.messages.toolRunner</code> замінюють ручний цикл.</p>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-what-is-thinking">6. What is thinking?</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-thinking">Першоджерело</a></p>
+<p>На Opus 5 thinking адаптивний і ввімкнений за замовчуванням, без бюджету токенів. Глибину задає <code>effort</code>: від low до max. <code>display: "summarized"</code> повертає короткий підсумок міркувань.</p>
+<p>Коли варто: математика, багатокрокова логіка, дебаг, аналіз правил. Коли ні: проста класифікація чи витяг даних.</p>
+<h2 id="extending-your-agent">Extending your agent</h2>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-built-in-tools">7. Built-in tools</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/built-in-tools">Першоджерело</a></p>
+<pre class="sketch-src">compare
+Серверні tools | web search, code execution, web fetch; виконує Anthropic; результат у тій самій відповіді
+!Клієнтські tools | memory, bash; схема вбудована; виконує твій код</pre>
+<ul>
+<li><strong>Перевірка</strong> · Курс сам попереджає: результат, «перевірений пошуком», усе одно треба перевіряти.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-skills">8. Skills</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/skills">Першоджерело</a></p>
+<p>Tools відповідають на «що», skills — на «як». Skill завантажується через <code>client.skills.create(...)</code>, отримує ID і підключається в <code>container.skills</code> разом з code execution. На старті вантажаться лише назва й опис.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-mcp">9. MCP</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/mcp">Першоджерело</a></p>
+<p>Правило з уроку: tools — для твоїх систем, skills — для твоїх процесів, MCP — для сторонніх сервісів. Підключення в API: запис у <code>mcp_servers</code> і <code>mcp_toolset</code> у <code>tools</code>. Доступ можна звузити: вимкнути все за замовчуванням і ввімкнути лише потрібні інструменти.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-context-management">10. Context management</h3>
+<p>6 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/context-management">Першоджерело</a></p>
+<p>Контекст — усе, що Claude бачить у кожному ході. Переповнений контекст = запит падає. Чотири прийоми:</p>
+<pre class="sketch-src">checklist
+!Контекст вчасно: вантажити через tools, коли треба
+Серверна компакція
+Кешування промпту
+Memory tool: Claude пише нотатки, сховище твоє</pre>
+<h2 id="managed-agents">Managed Agents</h2>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-what-are-managed-agents">11. What are managed agents?</h3>
+<p>7 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-are-managed-agents">Першоджерело</a></p>
+<p>Managed Agents — API для агентів на інфраструктурі Anthropic: ізольований контейнер з файлами, bash і пошуком. Цикл, повтори й спостереження вже зроблені.</p>
+<p>Приклади з демо: агент піднімає оцінку Lighthouse до 96 при цілі «вище 90» за відгуками оцінювача; щотижневе дослідження цін з пам’яттю; координатор інцидентів, який чекає схвалення людини перед публікацією.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-building-your-first-managed-agent">12. Building your first managed agent</h3>
+<p>8 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/building-your-first-managed-agent">Першоджерело</a></p>
+<p>Чотири примітиви: Agent, Environment, Session, Events.</p>
+<pre class="sketch-src">flow
+agents.create
+environments.create: мережа limited
+sessions.create
+!Відкрити stream, потім send</pre>
+<p>Порядок важливий: спершу відкрити потік подій, потім надіслати повідомлення, інакше частину подій пропустиш.</p>
+<ul>
+<li><strong>Застосування</strong> · Для нічних перевірок релізу це міг би бути зручніший варіант, ніж власний сервер з циклом агента.</li>
+</ul>
+<h2 id="building-with-claude-code">Building with Claude Code</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-building-with-claude-code">13. Building with Claude Code</h3>
+<p>5 хв · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/building-with-claude-code">Першоджерело</a></p>
+<p>Claude Code дописує інтеграцію з API із заготовки. Вбудований skill Claude API підхоплюється сам або через <code>/claude-api</code>. Хороший запит називає файл, патерн і кінцевий стан.</p>
+<h2 id="quiz">Quiz</h2>
+<p>Офіційний quiz є, після нього бейдж.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-platform-101.md</code></p></template><template data-toc="uk" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекти</a> / claude-academy / courses</p><nav aria-label="Зміст" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#what-is-the-claude-platform" data-astro-cid-iyxugrip>What is the Claude Platform?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-is-the-claude-platform" data-astro-cid-iyxugrip>1. What is the Claude Platform?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-your-first-api-call" data-astro-cid-iyxugrip>2. Your first API call</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-choosing-the-right-model" data-astro-cid-iyxugrip>3. Choosing the right model</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#teaching-your-agent" data-astro-cid-iyxugrip>Teaching your agent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-the-agent-loop-explained" data-astro-cid-iyxugrip>4. The agent loop explained</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-what-is-tool-use" data-astro-cid-iyxugrip>5. What is tool use?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-what-is-thinking" data-astro-cid-iyxugrip>6. What is thinking?</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#extending-your-agent" data-astro-cid-iyxugrip>Extending your agent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-built-in-tools" data-astro-cid-iyxugrip>7. Built-in tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-skills" data-astro-cid-iyxugrip>8. Skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-mcp" data-astro-cid-iyxugrip>9. MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-context-management" data-astro-cid-iyxugrip>10. Context management</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#managed-agents" data-astro-cid-iyxugrip>Managed Agents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-what-are-managed-agents" data-astro-cid-iyxugrip>11. What are managed agents?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-building-your-first-managed-agent" data-astro-cid-iyxugrip>12. Building your first managed agent</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#building-with-claude-code" data-astro-cid-iyxugrip>Building with Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-building-with-claude-code" data-astro-cid-iyxugrip>13. Building with Claude Code</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template><template data-body="en" data-title="Claude Platform 101" data-astro-cid-iyxugrip><h1 id="claude-platform-101">Claude Platform 101</h1>
+<p>13 lessons · 90 min per catalog · 1 official quiz · badge available
+Version 1.0.0 · checked 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101">Course page</a></p>
+<p>A short, up-to-date tour of the developer platform: from the first API call to managed agents. Unlike <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api">Building with the Claude API</a>, this one already covers new models and features: adaptive thinking, the tool runner, server-side compaction, Managed Agents.</p>
+<pre class="sketch-src">flow
+First call
+!The agent loop
+Tools, skills, MCP
+Context
+Managed Agents</pre>
+<h2 id="what-is-the-claude-platform">What is the Claude Platform?</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-is-the-claude-platform">1. What is the Claude Platform?</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-the-claude-platform">Source</a></p>
+<p>The platform is the API, SDKs, CLIs and the Console. Three layers:</p>
+<pre class="sketch-src">ladder
+Primitives: Messages API, tools, files, MCP, skills
+Infrastructure: managed agents, queues, observability
+!Controls: dashboards, evals</pre>
+<p>Example: a “draft reply” button in a help desk, a single <code>messages.create</code> call with the tone in the system prompt.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-your-first-api-call">2. Your first API call</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/your-first-api-call">Source</a></p>
+<p>A key at platform.claude.com, credit on the balance, the key in <code>.env.local</code>, and that file in <code>.gitignore</code>. A TypeScript example: Claude as a “terse senior reviewer” finds the bug in an <code>add</code> function that subtracts. The response is an array of blocks; check each one’s <code>type</code>.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-choosing-the-right-model">3. Choosing the right model</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/choosing-the-right-model">Source</a></p>
+<pre class="sketch-src">ladder
+Haiku: classification, routing
+Sonnet: the recommended balance
+Opus: deep reasoning
+!Fable: the most capable and most expensive</pre>
+<p>Tip: an eval of 20–30 real examples, start with Haiku and step up only if quality falls short. New models think by default, and thinking tokens count toward <code>max_tokens</code>.</p>
+<h2 id="teaching-your-agent">Teaching your agent</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-the-agent-loop-explained">4. The agent loop explained</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/the-agent-loop-explained">Source</a></p>
+<p>An agent is Claude in a loop: a request with tools → run the requested ones → return the result → again.</p>
+<pre class="sketch-src">cycle
+Request with tools
+Claude: tool_use
+Your code runs it
+!Result goes back
+# end_turn — stop</pre>
+<p>An important detail: stop on any other reason too, such as <code>max_tokens</code>, instead of looping on, because re-sending means paying again.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-what-is-tool-use">5. What is tool use?</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-tool-use">Source</a></p>
+<p>A tool is your function with <code>name</code>, <code>description</code>, <code>input_schema</code>. The course calls vague descriptions the main cause of misfires. New: the tool runner (beta): in TypeScript <code>betaZodTool()</code> and <code>client.beta.messages.toolRunner</code> replace the manual loop.</p>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-what-is-thinking">6. What is thinking?</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-thinking">Source</a></p>
+<p>On Opus 5 thinking is adaptive and on by default, with no token budget. Depth is set by <code>effort</code>: from low to max. <code>display: "summarized"</code> returns a short summary of the reasoning.</p>
+<p>When it’s worth it: math, multi-step logic, debugging, rule analysis. When not: simple classification or extraction.</p>
+<h2 id="extending-your-agent">Extending your agent</h2>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-built-in-tools">7. Built-in tools</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/built-in-tools">Source</a></p>
+<pre class="sketch-src">compare
+Server tools | web search, code execution, web fetch; Anthropic runs them; the result comes in the same response
+!Client tools | memory, bash; the schema is built in; your code runs them</pre>
+<ul>
+<li><strong>Check</strong> · The course itself warns: a result “verified by search” still needs checking.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-skills">8. Skills</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/skills">Source</a></p>
+<p>Tools answer “what”, skills answer “how”. A skill is uploaded with <code>client.skills.create(...)</code>, gets an ID and is attached in <code>container.skills</code> together with code execution. Only the name and description load at startup.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-mcp">9. MCP</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/mcp">Source</a></p>
+<p>The lesson’s rule: tools for your systems, skills for your processes, MCP for third-party services. Connecting in the API: an entry in <code>mcp_servers</code> and an <code>mcp_toolset</code> in <code>tools</code>. Access can be narrowed: turn everything off by default and enable only the tools you need.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-context-management">10. Context management</h3>
+<p>6 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/context-management">Source</a></p>
+<p>Context is everything Claude sees on each turn. An overflowing context means the request fails. Four techniques:</p>
+<pre class="sketch-src">checklist
+!Just-in-time context: load through tools when needed
+Server-side compaction
+Prompt caching
+Memory tool: Claude writes notes, you own the storage</pre>
+<h2 id="managed-agents">Managed Agents</h2>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-what-are-managed-agents">11. What are managed agents?</h3>
+<p>7 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-are-managed-agents">Source</a></p>
+<p>Managed Agents is an API for agents on Anthropic’s infrastructure: an isolated container with files, bash and search. The loop, retries and observability are already done.</p>
+<p>Demo examples: an agent raises a Lighthouse score to 96 against a “above 90” target using grader feedback; a weekly price research agent with memory; an incident coordinator that waits for a person’s approval before posting.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-building-your-first-managed-agent">12. Building your first managed agent</h3>
+<p>8 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/building-your-first-managed-agent">Source</a></p>
+<p>Four primitives: Agent, Environment, Session, Events.</p>
+<pre class="sketch-src">flow
+agents.create
+environments.create: limited network
+sessions.create
+!Open the stream, then send</pre>
+<p>Order matters: open the event stream first, then send the message, or you’ll miss some events.</p>
+<ul>
+<li><strong>Application</strong> · For nightly release checks this could be handier than my own server running an agent loop.</li>
+</ul>
+<h2 id="building-with-claude-code">Building with Claude Code</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-building-with-claude-code">13. Building with Claude Code</h3>
+<p>5 min · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/building-with-claude-code">Source</a></p>
+<p>Claude Code fills in an API integration from a stub. The built-in Claude API skill kicks in by itself or via <code>/claude-api</code>. A good request names the file, the pattern and the end state.</p>
+<h2 id="quiz">Quiz</h2>
+<p>There’s an official quiz, and a badge after it.</p><p class="src muted" data-astro-cid-iyxugrip>File: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-platform-101.md</code></p></template><template data-toc="en" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Notes</a> / claude-academy / courses</p><nav aria-label="Contents" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#what-is-the-claude-platform" data-astro-cid-iyxugrip>What is the Claude Platform?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-is-the-claude-platform" data-astro-cid-iyxugrip>1. What is the Claude Platform?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-your-first-api-call" data-astro-cid-iyxugrip>2. Your first API call</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-choosing-the-right-model" data-astro-cid-iyxugrip>3. Choosing the right model</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#teaching-your-agent" data-astro-cid-iyxugrip>Teaching your agent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-the-agent-loop-explained" data-astro-cid-iyxugrip>4. The agent loop explained</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-what-is-tool-use" data-astro-cid-iyxugrip>5. What is tool use?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-what-is-thinking" data-astro-cid-iyxugrip>6. What is thinking?</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#extending-your-agent" data-astro-cid-iyxugrip>Extending your agent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-built-in-tools" data-astro-cid-iyxugrip>7. Built-in tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-skills" data-astro-cid-iyxugrip>8. Skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-mcp" data-astro-cid-iyxugrip>9. MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-context-management" data-astro-cid-iyxugrip>10. Context management</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#managed-agents" data-astro-cid-iyxugrip>Managed Agents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-what-are-managed-agents" data-astro-cid-iyxugrip>11. What are managed agents?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-building-your-first-managed-agent" data-astro-cid-iyxugrip>12. Building your first managed agent</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#building-with-claude-code" data-astro-cid-iyxugrip>Building with Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-building-with-claude-code" data-astro-cid-iyxugrip>13. Building with Claude Code</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template><template data-body="ru" data-title="Claude Platform 101" data-astro-cid-iyxugrip><h1 id="claude-platform-101">Claude Platform 101</h1>
+<p>13 уроков · 90 мин по каталогу · 1 официальный quiz · бейдж доступен
+Версия 1.0.0 · проверено 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101">Страница курса</a></p>
+<p>Короткий и современный обзор платформы для разработчиков: от первого вызова API до managed agents. В отличие от <a href="/atlas/notes/claude-academy/courses/building-with-the-claude-api">Building with the Claude API</a>, тут уже новые модели и возможности: adaptive thinking, tool runner, серверная компакция, Managed Agents.</p>
+<pre class="sketch-src">flow
+Первый вызов
+!Цикл агента
+Инструменты, skills, MCP
+Контекст
+Managed Agents</pre>
+<h2 id="what-is-the-claude-platform">What is the Claude Platform?</h2>
+<p><a id="lesson-01"></a></p>
+<h3 id="1-what-is-the-claude-platform">1. What is the Claude Platform?</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-the-claude-platform">Первоисточник</a></p>
+<p>Платформа — это API, SDK, CLI и Console. Три слоя:</p>
+<pre class="sketch-src">ladder
+Примитивы: Messages API, tools, файлы, MCP, skills
+Инфраструктура: managed agents, очереди, наблюдаемость
+!Контроль: дашборды, evals</pre>
+<p>Пример: кнопка «черновик ответа» в хелпдеске, один вызов <code>messages.create</code> с тоном в system prompt.</p>
+<p><a id="lesson-02"></a></p>
+<h3 id="2-your-first-api-call">2. Your first API call</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/your-first-api-call">Первоисточник</a></p>
+<p>Ключ на platform.claude.com, кредит на балансе, ключ в <code>.env.local</code>, и этот файл — в <code>.gitignore</code>. Пример на TypeScript: Claude как «лаконичный senior-ревьюер» находит баг в функции <code>add</code>, которая вычитает. Ответ — массив блоков, проверяй <code>type</code> каждого.</p>
+<p><a id="lesson-03"></a></p>
+<h3 id="3-choosing-the-right-model">3. Choosing the right model</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/choosing-the-right-model">Первоисточник</a></p>
+<pre class="sketch-src">ladder
+Haiku: классификация, маршрутизация
+Sonnet: рекомендованный баланс
+Opus: глубокие рассуждения
+!Fable: самая мощная и самая дорогая</pre>
+<p>Совет: eval на 20–30 реальных примеров, начать с Haiku и подниматься, только если качества не хватает. Новые модели думают по умолчанию, и токены рассуждений входят в <code>max_tokens</code>.</p>
+<h2 id="teaching-your-agent">Teaching your agent</h2>
+<p><a id="lesson-04"></a></p>
+<h3 id="4-the-agent-loop-explained">4. The agent loop explained</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/the-agent-loop-explained">Первоисточник</a></p>
+<p>Агент — это Claude в цикле: запрос с инструментами → выполнить нужные → вернуть результат → снова.</p>
+<pre class="sketch-src">cycle
+Запрос с tools
+Claude: tool_use
+Твой код выполняет
+!Результат обратно
+# end_turn — стоп</pre>
+<p>Важная деталь: останавливаться и на любой другой причине, например <code>max_tokens</code>, а не крутить цикл дальше, потому что повторная отправка — повторная оплата.</p>
+<p><a id="lesson-05"></a></p>
+<h3 id="5-what-is-tool-use">5. What is tool use?</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-tool-use">Первоисточник</a></p>
+<p>Инструмент — твоя функция с <code>name</code>, <code>description</code>, <code>input_schema</code>. Курс называет размытые описания главной причиной промахов. Новинка — tool runner (бета): в TypeScript <code>betaZodTool()</code> и <code>client.beta.messages.toolRunner</code> заменяют ручной цикл.</p>
+<p><a id="lesson-06"></a></p>
+<h3 id="6-what-is-thinking">6. What is thinking?</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-is-thinking">Первоисточник</a></p>
+<p>На Opus 5 thinking адаптивный и включён по умолчанию, без бюджета токенов. Глубину задаёт <code>effort</code>: от low до max. <code>display: "summarized"</code> возвращает короткий итог рассуждений.</p>
+<p>Когда стоит: математика, многошаговая логика, дебаг, анализ правил. Когда нет: простая классификация или извлечение данных.</p>
+<h2 id="extending-your-agent">Extending your agent</h2>
+<p><a id="lesson-07"></a></p>
+<h3 id="7-built-in-tools">7. Built-in tools</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/built-in-tools">Первоисточник</a></p>
+<pre class="sketch-src">compare
+Серверные tools | web search, code execution, web fetch; выполняет Anthropic; результат в том же ответе
+!Клиентские tools | memory, bash; схема встроена; выполняет твой код</pre>
+<ul>
+<li><strong>Проверка</strong> · Курс сам предупреждает: результат, «проверенный поиском», всё равно нужно проверять.</li>
+</ul>
+<p><a id="lesson-08"></a></p>
+<h3 id="8-skills">8. Skills</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/skills">Первоисточник</a></p>
+<p>Tools отвечают на «что», skills — на «как». Skill загружается через <code>client.skills.create(...)</code>, получает ID и подключается в <code>container.skills</code> вместе с code execution. На старте грузятся только название и описание.</p>
+<p><a id="lesson-09"></a></p>
+<h3 id="9-mcp">9. MCP</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/mcp">Первоисточник</a></p>
+<p>Правило из урока: tools — для твоих систем, skills — для твоих процессов, MCP — для сторонних сервисов. Подключение в API: запись в <code>mcp_servers</code> и <code>mcp_toolset</code> в <code>tools</code>. Доступ можно сузить: выключить всё по умолчанию и включить только нужные инструменты.</p>
+<p><a id="lesson-10"></a></p>
+<h3 id="10-context-management">10. Context management</h3>
+<p>6 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/context-management">Первоисточник</a></p>
+<p>Контекст — всё, что Claude видит в каждом ходе. Переполненный контекст = запрос падает. Четыре приёма:</p>
+<pre class="sketch-src">checklist
+!Контекст вовремя: грузить через tools, когда нужно
+Серверная компакция
+Кеширование промпта
+Memory tool: Claude пишет заметки, хранилище твоё</pre>
+<h2 id="managed-agents">Managed Agents</h2>
+<p><a id="lesson-11"></a></p>
+<h3 id="11-what-are-managed-agents">11. What are managed agents?</h3>
+<p>7 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/what-are-managed-agents">Первоисточник</a></p>
+<p>Managed Agents — API для агентов на инфраструктуре Anthropic: изолированный контейнер с файлами, bash и поиском. Цикл, повторы и наблюдаемость уже сделаны.</p>
+<p>Примеры из демо: агент поднимает оценку Lighthouse до 96 при цели «выше 90» по отзывам оценщика; еженедельное исследование цен с памятью; координатор инцидентов, который ждёт одобрения человека перед публикацией.</p>
+<p><a id="lesson-12"></a></p>
+<h3 id="12-building-your-first-managed-agent">12. Building your first managed agent</h3>
+<p>8 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/building-your-first-managed-agent">Первоисточник</a></p>
+<p>Четыре примитива: Agent, Environment, Session, Events.</p>
+<pre class="sketch-src">flow
+agents.create
+environments.create: сеть limited
+sessions.create
+!Открыть stream, потом send</pre>
+<p>Порядок важен: сначала открыть поток событий, потом отправить сообщение, иначе часть событий пропустишь.</p>
+<ul>
+<li><strong>Применение</strong> · Для ночных проверок релиза это мог бы быть более удобный вариант, чем собственный сервер с циклом агента.</li>
+</ul>
+<h2 id="building-with-claude-code">Building with Claude Code</h2>
+<p><a id="lesson-13"></a></p>
+<h3 id="13-building-with-claude-code">13. Building with Claude Code</h3>
+<p>5 мин · 2026-11-22 · <a href="https://academy.claude.com/courses/claude-platform-101/building-with-claude-code">Первоисточник</a></p>
+<p>Claude Code дописывает интеграцию с API из заготовки. Встроенный skill Claude API подхватывается сам или через <code>/claude-api</code>. Хороший запрос называет файл, паттерн и конечное состояние.</p>
+<h2 id="quiz">Quiz</h2>
+<p>Официальный quiz есть, после него бейдж.</p><p class="src muted" data-astro-cid-iyxugrip>Файл: <code data-astro-cid-iyxugrip>knowledge/Claude-Academy/courses/claude-platform-101.md</code></p></template><template data-toc="ru" data-astro-cid-iyxugrip><p class="crumb" data-astro-cid-iyxugrip><a href="/atlas#notes" data-astro-cid-iyxugrip>Конспекты</a> / claude-academy / courses</p><nav aria-label="Содержание" data-astro-cid-iyxugrip><ul data-astro-cid-iyxugrip><li class="d2" data-astro-cid-iyxugrip><a href="#what-is-the-claude-platform" data-astro-cid-iyxugrip>What is the Claude Platform?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#1-what-is-the-claude-platform" data-astro-cid-iyxugrip>1. What is the Claude Platform?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#2-your-first-api-call" data-astro-cid-iyxugrip>2. Your first API call</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#3-choosing-the-right-model" data-astro-cid-iyxugrip>3. Choosing the right model</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#teaching-your-agent" data-astro-cid-iyxugrip>Teaching your agent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#4-the-agent-loop-explained" data-astro-cid-iyxugrip>4. The agent loop explained</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#5-what-is-tool-use" data-astro-cid-iyxugrip>5. What is tool use?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#6-what-is-thinking" data-astro-cid-iyxugrip>6. What is thinking?</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#extending-your-agent" data-astro-cid-iyxugrip>Extending your agent</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#7-built-in-tools" data-astro-cid-iyxugrip>7. Built-in tools</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#8-skills" data-astro-cid-iyxugrip>8. Skills</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#9-mcp" data-astro-cid-iyxugrip>9. MCP</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#10-context-management" data-astro-cid-iyxugrip>10. Context management</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#managed-agents" data-astro-cid-iyxugrip>Managed Agents</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#11-what-are-managed-agents" data-astro-cid-iyxugrip>11. What are managed agents?</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#12-building-your-first-managed-agent" data-astro-cid-iyxugrip>12. Building your first managed agent</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#building-with-claude-code" data-astro-cid-iyxugrip>Building with Claude Code</a></li><li class="d3" data-astro-cid-iyxugrip><a href="#13-building-with-claude-code" data-astro-cid-iyxugrip>13. Building with Claude Code</a></li><li class="d2" data-astro-cid-iyxugrip><a href="#quiz" data-astro-cid-iyxugrip>Quiz</a></li></ul></nav></template></main><footer class="foot" data-astro-cid-hkbrpulz><div class="wrap" data-astro-cid-hkbrpulz><p class="big" data-astro-cid-hkbrpulz>Got a building<br data-astro-cid-hkbrpulz>for the colony?</p><div class="mail" data-astro-cid-hkbrpulz><a href="mailto:oleksandr.riasnyi.dev@gmail.com" class="addr" data-astro-cid-hkbrpulz>oleksandr.riasnyi.dev@gmail.com</a><button type="button" class="copy" id="copy-mail" data-astro-cid-hkbrpulz>Copy</button></div><p class="note" data-astro-cid-hkbrpulz>Open to full-stack and backend roles, and to projects where agents do real work. I answer in English, Ukrainian or Russian.</p><div class="btns" data-astro-cid-hkbrpulz><a class="btn" href="https://www.linkedin.com/in/oleksandr-riasnyi/" data-astro-cid-hkbrpulz>LinkedIn</a><a class="btn" href="https://github.com/xand0dev" data-astro-cid-hkbrpulz>GitHub</a><a class="btn" href="https://t.me/xand_dev" data-astro-cid-hkbrpulz>Telegram</a></div><p class="sig" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>Think deeply. Build simply.</span><span data-astro-cid-hkbrpulz>Kyiv. Built with Astro and Three.js, agents in the loop, me on the merge button.</span></p></div></footer><script>
+      document.getElementById('copy-mail')?.addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        navigator.clipboard?.writeText('oleksandr.riasnyi.dev@gmail.com').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+      });
+    </script></body></html><script type="module" src="/_astro/_...id_.astro_astro_type_script_index_0_lang.DzxvL_S2.js"></script>
