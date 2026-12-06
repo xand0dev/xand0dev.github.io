@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASE Workspace — Privacy Policy</title>
+<meta name="description" content="Privacy policy of BASE Workspace, a personal desktop app that runs only on its owner's Mac.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #050506; color: #D5D8DD; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { color: #F2F3F5; font-size: 30px; letter-spacing: -.6px; margin: 0 0 6px; }
+  h2 { color: #F2F3F5; font-size: 19px; margin: 34px 0 8px; }
+  p, li { max-width: 68ch; }
+  ul { padding-left: 20px; }
+  .meta { color: #9A9FA7; font-size: 14px; margin: 0 0 28px; }
+  a { color: #F2F3F5; }
+  code { background: #16171A; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+  hr { border: 0; border-top: 1px solid #222327; margin: 44px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>BASE Workspace — Privacy Policy</h1>
+<p class="meta">Last updated: 6 December 2026 · Developer: Oleksandr Riasnyi (<a href="https://xand0dev.github.io">xand0dev.github.io</a>)</p>
+
+<p>BASE Workspace is a personal desktop application. It runs only on its owner's Mac, listens only on
+<code>127.0.0.1</code> (it is not reachable from the internet) and is used by its developer for his own data.
+There are no servers, accounts, advertising or analytics.</p>
+
+<h2>Google data the app accesses</h2>
+<ul>
+  <li><b>Google Sheets</b> (<code>spreadsheets</code>): reads spreadsheets the user opens in the app; writes only to
+    sheets the user has explicitly enabled for editing, only when the user saves a change. Formula cells and
+    protected ranges are never changed.</li>
+  <li><b>Google Calendar</b> (<code>calendar.events</code>): reads events to show the calendar; creates an event only
+    when the user fills in the form and confirms it.</li>
+  <li><b>Google Docs</b> (<code>documents.readonly</code>): reads documents the user opens. Never modifies them.</li>
+  <li><b>Google Drive metadata</b> (<code>drive.metadata.readonly</code>): reads file names and modification times to
+    find the user's spreadsheets and documents. Never reads or changes file contents through Drive.</li>
+</ul>
+
+<h2>How the data is used and stored</h2>
+<ul>
+  <li>Google data is used only to display and edit the user's own spreadsheets, documents and calendar inside the app.</li>
+  <li>It is processed on the user's Mac. It is not sold, not shared with or transferred to any third party,
+    not used for advertising, and not used to train AI or machine-learning models.</li>
+  <li>The OAuth refresh token and client credentials are stored in the macOS Keychain. Access tokens are kept only
+    in memory. A local log on the Mac records the user's own cell edits (cell, previous and new value) for conflict detection.</li>
+  <li>The app's use of information received from Google APIs adheres to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+    including the Limited Use requirements.</li>
+</ul>
+
+<h2>Revoking access and deleting data</h2>
+<p>Use “Disconnect Google” in the app (System section) to revoke the token and remove it from the Keychain, or remove
+access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Local data is stored
+in the user's own Application Support folder and can be deleted at any time.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:oleksandr.riasnyi.dev@gmail.com">oleksandr.riasnyi.dev@gmail.com</a></p>
+
+<hr>
+
+<h2>Коротко українською</h2>
+<p>BASE Workspace — особистий застосунок, що працює лише на Mac власника (адреса <code>127.0.0.1</code>). Дані Google
+(таблиці, календар, документи, назви файлів Drive) показуються й редагуються лише в самому застосунку, нікому не
+передаються й не продаються. Запис у таблиці — тільки в листи, які користувач явно дозволив. Токени зберігаються у
+Зв’язці ключів macOS. Доступ можна відкликати кнопкою «Відключити Google» або на
+<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+</main>
+</body>
+</html>
